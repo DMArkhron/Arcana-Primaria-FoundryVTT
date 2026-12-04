@@ -1,4 +1,4 @@
-/* 0.1.3.5 — clean illustrated adventurer record, scoped to actor sheets. */
+/* Illustrated adventurer record, scoped to actor sheets. */
 .arcana .ap-sheet.ap-paper-sheet {
   --ap-ink:#181818; --ap-muted:#555; --ap-wash:#f3f3f3; --ap-rule:#a4a4a4;
   gap:14px; padding:16px 20px; min-height:100%; height:auto; overflow:visible;
