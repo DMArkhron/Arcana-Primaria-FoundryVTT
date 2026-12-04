@@ -14,3 +14,9 @@ Terceiros podem reutilizar o código original conforme a MIT e o conteúdo abert
 Não incluímos os PDFs, ilustrações ou textos editoriais completos dos livros neste repositório.
 
 Fontes: Guia do Aventureiro v1.1 (pp. 146–147), Tomo Metafísico v1.1, Feitiçaria Indomável e Deuses Furiosos v1.0, Devorador de Destinos e Cabeça D'Ogro.
+
+## Recursos de identidade visual (0.1.3.4)
+
+O logotipo `assets/sheet/official-logo.png` e os arquivos `assets/fonts/benguiat-book.ttf` e `assets/fonts/old-english.ttf` são provenientes do pacote **Logos e Fonts** disponibilizado pelas Edições Arcanas para criadores independentes na página [Recursos](https://arcanaprimaria.com/recursos). Não fazem parte da licença MIT do código; permanecem sujeitos aos direitos dos respectivos titulares. Não foram extraídas ilustrações internas dos livros. Os demais ornamentos desta revisão são artes originais produzidas para a implementação.
+
+@arcanaprimaria · https://arcanaprimaria.com/bem-vindos

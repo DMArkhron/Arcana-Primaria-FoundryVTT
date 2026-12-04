@@ -1,5 +1,14 @@
 # Histórico de alterações
 
+## 0.1.3.4 — 2026-12-04
+
+- Ficha de papel ilustrada: margens orgânicas, linhas de tinta, pergaminhos e ornamentação estrutural.
+- Logo oficial e fontes do pacote público de recursos de criação independente das Edições Arcanas.
+- PV, CA, BN e movimento ocupam áreas próprias, sem encobrir o emblema de machados cruzados.
+- Moedas dentro do pergaminho, inventário com friso de objetos e anotações com decoração de masmorra.
+- 19 PNGs originais adicionais, mais o logo oficial; equipamentos, armas e criaturas disponíveis na pasta de assets.
+- Todos os campos, ações, cards e cálculos anteriores permanecem inalterados.
+
 ## 0.1.3.3 — 2026-12-04
 
 - Cards unificados no padrão visual das magias, incluindo ataque/dano, testes de proteção e testes de atributo.

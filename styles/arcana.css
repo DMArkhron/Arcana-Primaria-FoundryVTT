@@ -291,3 +291,87 @@
 .ap-card-roll-details .dice-roll{width:100%;margin:3px 0 7px}
 .ap-card-roll-details .dice-formula{overflow-wrap:anywhere;white-space:normal}
 .ap-feature-card .ap-card-description{min-height:28px}
+
+/* 0.1.3.4 — illustrated sheet as paper, rather than a dashboard with icons. */
+@font-face{font-family:APBenguiat;src:url("../assets/fonts/benguiat-book.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:APOldEnglish;src:url("../assets/fonts/old-english.ttf") format("truetype");font-weight:400;font-display:swap}
+.arcana .ap-paper-sheet{font-family:APBenguiat,Georgia,"Times New Roman",serif;background:#fff;border:0;padding:12px 16px 14px;gap:10px}
+.arcana .ap-paper-sheet h3{font-family:APOldEnglish,Georgia,serif;font-weight:400;font-variant:normal;letter-spacing:.035em;font-size:21px}
+.arcana .ap-paper-sheet label,.arcana .ap-paper-sheet input,.arcana .ap-paper-sheet textarea,.arcana .ap-paper-sheet button,.arcana .ap-paper-sheet .ap-tab-link{font-family:APBenguiat,Georgia,serif}
+.arcana .ap-paper-sheet .ap-official-title{height:112px;grid-template-columns:76px minmax(0,1fr) 76px;border:0;background:url("../assets/sheet/ink-rule.png") bottom center/100% 5px no-repeat;padding-bottom:9px}
+.arcana .ap-paper-sheet .ap-official-title .ap-title-skull,.arcana .ap-paper-sheet .ap-official-title .ap-title-helmet{width:74px;height:76px;align-self:end}
+.arcana .ap-paper-sheet .ap-logo-scroll{width:min(100%,340px);height:102px;display:grid;place-items:center;background:url("../assets/sheet/torn-banner.png") center / 100% 100% no-repeat}
+.arcana .ap-paper-sheet .ap-official-title .ap-official-logo{width:auto;max-width:64%;height:70px;max-height:73%;object-fit:contain}
+.arcana .ap-paper-sheet .ap-header{border:0;background:url("../assets/sheet/ink-rule.png") bottom/100% 4px no-repeat;padding:0 0 9px}
+.arcana .ap-paper-sheet .ap-name{font-family:APBenguiat,Georgia,serif;font-weight:bold}
+.arcana .ap-paper-sheet .ap-kicker{font-family:APBenguiat,Georgia,serif;font-size:10px}
+.arcana .ap-paper-sheet .ap-identity-fields input{border:0;border-bottom:1px solid #222;padding:1px 3px;background:#fff}
+.arcana .ap-paper-sheet .ap-tabs{border:0;gap:5px;background:url("../assets/sheet/ink-rule.png") bottom/100% 4px no-repeat;padding-bottom:5px}
+.arcana .ap-paper-sheet .ap-tab-link{border:0;background:transparent;font-size:15px;font-weight:bold;padding:6px 4px;color:#161616}
+.arcana .ap-paper-sheet .ap-tab-link.active{background:#111;color:#fff;border-radius:1px 6px 2px 4px}
+.arcana .ap-paper-sheet .ap-tab-link:hover{background:#222;color:#fff}
+.arcana .ap-paper-sheet .ap-tab-link i{display:none}
+.arcana .ap-paper-sheet .ap-ledger-overview{border:solid transparent;border-width:18px 21px 22px; border-image-source:url("../assets/sheet/writing-sheet.png");border-image-slice:61 72 58 72 fill;border-image-repeat:stretch;gap:7px;background:#fff}
+.arcana .ap-paper-sheet .ap-attribute-block{border:0;border-right:2px solid #222;padding-right:5px}
+.arcana .ap-paper-sheet .ap-attribute{min-height:54px;grid-template-columns:41px minmax(42px,1fr) 32px minmax(60px,1fr);border:0;padding:4px 2px;background:url("../assets/sheet/ink-rule.png") bottom/100% 3px no-repeat}
+.arcana .ap-paper-sheet .ap-attribute:last-child{background:none}
+.arcana .ap-paper-sheet .ap-attribute .ap-roll-label{font-family:APOldEnglish,Georgia,serif;font-size:17px;font-weight:400}
+.arcana .ap-paper-sheet .ap-attribute input{font-family:APBenguiat,Georgia,serif;font-size:22px;border:0;border-bottom:1px solid #111}
+.arcana .ap-paper-sheet .ap-attribute strong{font-family:APBenguiat,Georgia,serif;border-left:0;font-size:18px}
+.arcana .ap-paper-sheet .ap-attribute small{font-family:APBenguiat,Georgia,serif;font-size:10px;line-height:1.15;text-transform:none}
+.arcana .ap-paper-sheet .ap-battle-upper{grid-template-columns:minmax(0,1fr) minmax(90px,25%);gap:6px}
+.arcana .ap-paper-sheet .ap-shrine{position:relative;isolation:auto;grid-template-columns:64px minmax(65px,1fr) 64px;grid-template-rows:auto minmax(116px,1fr) auto;align-items:center;gap:2px;min-height:240px;padding:0}
+.arcana .ap-paper-sheet .ap-shrine .ap-axes-art{position:static;grid-column:2;grid-row:2;width:100%;height:112px;transform:none;z-index:auto;opacity:1;object-fit:contain;align-self:center;justify-self:center}
+.arcana .ap-paper-sheet .ap-shrine .ap-vital{background:none;border:0;padding:1px 0;gap:2px;min-height:0}
+.arcana .ap-paper-sheet .ap-shrine .ap-health{grid-column:1/-1;grid-row:1;width:140px;justify-self:center;align-self:center}
+.arcana .ap-paper-sheet .ap-shrine .ap-ac{grid-column:1;grid-row:2;justify-self:stretch;width:auto}
+.arcana .ap-paper-sheet .ap-shrine .ap-bn{grid-column:3;grid-row:2;justify-self:stretch;width:auto}
+.arcana .ap-paper-sheet .ap-shrine .ap-mov{grid-column:1/-1;grid-row:3;justify-self:center;width:100px}
+.arcana .ap-paper-sheet .ap-shrine .ap-caption{font-family:APOldEnglish,Georgia,serif;font-weight:400;font-size:19px;letter-spacing:0}
+.arcana .ap-paper-sheet .ap-vital strong,.arcana .ap-paper-sheet .ap-vital>input{font-family:APBenguiat,Georgia,serif;font-size:25px}
+.arcana .ap-paper-sheet .ap-hp-values input{border:0;border-bottom:1px solid #111;box-shadow:none}
+.arcana .ap-paper-sheet .ap-health-track{height:3px}
+.arcana .ap-paper-sheet .ap-protection-block{border-left:0}
+.arcana .ap-paper-sheet .ap-protection{border:0;background:url("../assets/sheet/ink-rule.png") bottom/100% 4px no-repeat;padding-bottom:4px}
+.arcana .ap-paper-sheet .ap-protection .ap-roll-label{font-family:APOldEnglish,Georgia,serif;font-size:15px;font-weight:400;letter-spacing:.02em;text-transform:none;border-radius:1px 4px 3px 2px}
+.arcana .ap-paper-sheet .ap-protection .ap-roll-label i{display:none}
+.arcana .ap-paper-sheet .ap-protection strong{font-family:APBenguiat,Georgia,serif}
+.arcana .ap-paper-sheet .ap-section-heading{border:0;background:url("../assets/sheet/ink-rule.png") bottom/100% 4px no-repeat;padding:4px 0 7px;min-height:30px}
+.arcana .ap-paper-sheet .ap-equipment-heading{border:0;margin-top:7px;padding:3px 0 6px}
+.arcana .ap-paper-sheet .ap-equipment-heading h3{font-size:18px}
+.arcana .ap-paper-sheet .ap-ink-ledger{border:0}
+.arcana .ap-paper-sheet .ap-equip-row{background:url("../assets/sheet/ink-rule.png") bottom/100% 3px no-repeat;border:0;padding-bottom:3px}
+.arcana .ap-paper-sheet .ap-equip-head{background:none;font-family:APOldEnglish,Georgia,serif;font-weight:400;font-size:13px;text-transform:none}
+.arcana .ap-paper-sheet .ap-equip-row>*{border:0}
+.arcana .ap-paper-sheet .ap-equip-name{background:none;border:0}
+.arcana .ap-paper-sheet .ap-paper-frame{display:grid;grid-template-columns:minmax(0,1fr) 78px;grid-template-rows:auto auto;gap:6px 12px;align-items:start;border:solid transparent;border-width:24px 32px 26px;border-image-source:url("../assets/sheet/writing-sheet.png");border-image-slice:65 82 65 82 fill;border-image-repeat:stretch;background:#fff;min-height:245px;padding:2px 0 0}
+.arcana .ap-paper-sheet .ap-paper-content{display:flex;flex-direction:column;gap:9px;min-width:0;grid-column:1;grid-row:1}
+.arcana .ap-paper-sheet .ap-art-margin{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:11px;min-height:100%;padding:8px 0 4px;pointer-events:none}
+.arcana .ap-paper-sheet .ap-margin-piece{display:block;max-width:74px;height:77px;object-fit:contain;border:0;opacity:1}
+.arcana .ap-paper-sheet .ap-margin-piece:nth-child(2){transform:rotate(-8deg);height:84px}
+.arcana .ap-paper-sheet .ap-margin-piece:nth-child(3){transform:rotate(5deg);height:72px}
+.arcana .ap-paper-sheet .ap-scene-footer{grid-column:1/-1;grid-row:2;min-width:0;line-height:0;margin:-4px -9px -10px;pointer-events:none}
+.arcana .ap-paper-sheet .ap-scene-footer .ap-frieze{width:100%;max-height:130px;object-fit:contain;object-position:left bottom;border:0}
+.arcana .ap-paper-sheet .ap-treasury{display:flex;flex-direction:column;align-items:center;gap:4px}
+.arcana .ap-paper-sheet .ap-treasury-paper{width:min(100%,500px);min-height:143px;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:21px 15% 24px;background:url("../assets/sheet/coin-scroll.png") center / 100% 100% no-repeat}
+.arcana .ap-paper-sheet .ap-treasury-paper h3{margin:0;text-align:center}
+.arcana .ap-paper-sheet .ap-currency-line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.arcana .ap-paper-sheet .ap-currency-line label{font-family:APOldEnglish,Georgia,serif;text-align:center;letter-spacing:0;font-size:15px}
+.arcana .ap-paper-sheet .ap-currency-line input{border:0;border-bottom:1px solid #111;background:none;font-family:APBenguiat,Georgia,serif;font-size:17px;height:27px}
+.arcana .ap-paper-sheet .ap-load-line{width:100%;text-align:center}
+.arcana .ap-paper-sheet .ap-load-line .ap-readout{display:flex;gap:3px;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:baseline}
+.arcana .ap-paper-sheet .ap-item-table{border:0;background:none}
+.arcana .ap-paper-sheet .ap-item{border:0;background:url("../assets/sheet/ink-rule.png") bottom/100% 3px no-repeat;padding:5px 1px 8px}
+.arcana .ap-paper-sheet .ap-item-name{font-weight:bold}
+.arcana .ap-paper-sheet .ap-item-name small{font-size:12px}
+.arcana .ap-paper-sheet .ap-item img{background:transparent}
+.arcana .ap-paper-sheet .ap-fields{border:0;background:none;gap:14px;padding:0}
+.arcana .ap-paper-sheet .ap-fields input{border:0;border-bottom:1px solid #111}
+.arcana .ap-paper-sheet .ap-badge{border:0;border-radius:0;background:#eee;color:#222;padding:3px}
+.arcana .ap-paper-sheet .ap-ink-notes{background:#fff url("../assets/sheet/inkwell.png") right 4px bottom 6px / 70px auto no-repeat;border:0;box-shadow:none;min-height:250px;padding:11px 80px 12px 8px;line-height:1.7;resize:vertical}
+.arcana .ap-paper-sheet .ap-ink-notes:focus{outline:1px dashed #555}
+.arcana .ap-paper-sheet .ap-footer{border:0;background:url("../assets/sheet/ink-rule.png") top/100% 4px no-repeat;padding-top:8px;font-family:APBenguiat,Georgia,serif}
+.ap-spell-card .ap-card-title h3,.ap-spell-card .ap-card-description{font-family:APBenguiat,Georgia,serif}
+@container(max-width:690px){.arcana .ap-paper-sheet .ap-ledger-overview{grid-template-columns:1fr}.arcana .ap-paper-sheet .ap-attribute-block{border-right:0;border-bottom:2px solid #111;padding-right:0;padding-bottom:4px}.arcana .ap-paper-sheet .ap-attributes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.arcana .ap-paper-sheet .ap-attribute:nth-child(odd){border-right:1px solid #111}.arcana .ap-paper-sheet .ap-shrine .ap-axes-art{height:134px}}
+@container(max-width:535px){.arcana .ap-paper-sheet .ap-official-title{height:83px;grid-template-columns:48px minmax(0,1fr) 48px}.arcana .ap-paper-sheet .ap-logo-scroll{height:76px}.arcana .ap-paper-sheet .ap-official-title .ap-official-logo{height:51px}.arcana .ap-paper-sheet .ap-official-title .ap-title-skull,.arcana .ap-paper-sheet .ap-official-title .ap-title-helmet{width:48px;height:50px}.arcana .ap-paper-sheet .ap-paper-frame{grid-template-columns:1fr;border-width:18px 21px 20px;gap:4px}.arcana .ap-paper-sheet .ap-art-margin{display:none}.arcana .ap-paper-sheet .ap-tab-link{font-size:12px}.arcana .ap-paper-sheet .ap-attributes{grid-template-columns:1fr}.arcana .ap-paper-sheet .ap-attribute:nth-child(odd){border-right:0}.arcana .ap-paper-sheet .ap-treasury-paper{padding:16px 13% 20px;min-height:120px}.arcana .ap-paper-sheet .ap-ink-notes{padding-right:65px;background-size:56px auto}}
+@container(max-width:360px){.arcana .ap-paper-sheet .ap-battle-upper{grid-template-columns:1fr}.arcana .ap-paper-sheet .ap-protections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.arcana .ap-paper-sheet .ap-protection{min-width:0}.arcana .ap-paper-sheet .ap-shrine{grid-template-columns:44px minmax(50px,1fr) 44px}}
