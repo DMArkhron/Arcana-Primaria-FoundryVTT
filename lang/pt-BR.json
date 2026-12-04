@@ -1,0 +1,16 @@
+{
+  "TYPES": {
+    "Actor": {
+      "character": "Aventureiro",
+      "funnel": "Personagem de funil",
+      "monster": "Monstro"
+    },
+    "Item": {
+      "weapon": "Arma",
+      "armor": "Armadura",
+      "equipment": "Equipamento",
+      "spell": "Magia",
+      "feature": "Habilidade"
+    }
+  }
+}
