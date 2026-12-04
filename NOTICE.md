@@ -1,0 +1,16 @@
+# Créditos e escopo das licenças
+
+Arcana Primária é criação de Alexandre Katz e Victor Troiani, Edições Arcanas. A implementação para Foundry VTT é não oficial, mantida por DM Arkhron e autorizada pelos autores.
+
+## Código e conteúdo
+
+- **MIT:** código de implementação original criado para este repositório, na medida em que seus direitos pertençam aos contribuidores. Não abrange material de terceiros incorporado.
+- **OGL 1.0a:** conteúdo de jogo derivado das porções identificadas como Open Game Content no Guia do Aventureiro. As regras abertas referentes a carga e combate, na medida em que derivadas desse conteúdo, permanecem sob a OGL. O texto da licença e avisos de copyright estão em OGL-1.0a.txt.
+- **Identidade de produto:** nome Arcana Primária, conteúdo específico de classes, tabelas e mecânicas de classe, ancestralidades, magias e demais materiais reservados no Guia do Aventureiro não são disponibilizados para sublicenciamento pela MIT ou pela OGL. Sua utilização neste projeto decorre da autorização dos titulares. Dados de regras embutidos nos arquivos de código mantêm sua classificação conforme a fonte; a implementação de software não altera essa classificação.
+- **Documentação:** textos originais do projeto podem ser reutilizados sob CC BY 4.0, excluindo conteúdo de terceiros e declarações de licenciamento.
+
+Terceiros podem reutilizar o código original conforme a MIT e o conteúdo aberto conforme a OGL, preservando os avisos aplicáveis. Para usar marcas ou conteúdo reservado em outro projeto, consultem os titulares.
+
+Não incluímos os PDFs, ilustrações ou textos editoriais completos dos livros neste repositório.
+
+Fontes: Guia do Aventureiro v1.1 (pp. 146–147), Tomo Metafísico v1.1, Feitiçaria Indomável e Deuses Furiosos v1.0, Devorador de Destinos e Cabeça D'Ogro.
