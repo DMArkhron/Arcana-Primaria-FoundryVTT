@@ -261,3 +261,33 @@
 .ap-attack-card .ap-card-check .dice-roll{margin:5px 0}
 .ap-attack-card .ap-attack-single{grid-template-columns:1fr}
 .ap-attack-card .ap-card-status{margin:5px}
+
+/* 0.1.3.3: hand-ink spot illustrations, integrated as section ornaments. */
+.arcana .ap-engraved {background:#fff;padding:10px 16px 16px;border-left:6px double #111;border-right:6px double #111}
+.arcana .ap-engraved::after{content:none}
+.arcana .ap-engraved .ap-ink-title{height:77px;grid-template-columns:74px minmax(0,1fr) 74px;gap:10px;border-bottom:3px double #111;isolation:auto;padding-bottom:4px}
+.arcana .ap-engraved .ap-ink-title img{position:static;width:70px;height:68px;object-fit:contain;z-index:auto;transform:none;pointer-events:none}
+.arcana .ap-engraved .ap-ink-title h2{font:bold 32px/1.05 Georgia,serif;text-align:center;letter-spacing:.015em}
+.arcana .ap-engraved .ap-title-skull{justify-self:start}
+.arcana .ap-engraved .ap-title-helmet{justify-self:end}
+.arcana .ap-engraved .ap-sword-art{opacity:.95;width:85%;height:84%;top:50%}
+.arcana .ap-engraved .ap-illustrated-heading{display:flex;align-items:center;gap:8px;min-width:0}
+.arcana .ap-engraved .ap-heading-art{width:46px;height:45px;object-fit:contain;border:0;flex:none}
+.arcana .ap-engraved .ap-equipment-heading .ap-heading-art{width:30px;height:28px}
+.arcana .ap-engraved .ap-section-heading:has(.ap-heading-art){min-height:36px;padding:3px 0}
+.arcana .ap-engraved .ap-equipment-heading:has(.ap-heading-art){padding:3px 5px}
+.arcana .ap-engraved .ap-item>img,.arcana .ap-engraved .ap-equip-name img{object-fit:contain;background:#fff;border:0}
+.arcana .ap-engraved .ap-ink-notes{background:#fff url("../assets/sheet/inkwell.png") right 10px bottom 9px / 84px auto no-repeat;padding:12px 105px 12px 12px;min-height:240px;line-height:1.6}
+.arcana .ap-engraved .ap-attribute small{overflow-wrap:normal;hyphens:none;font-size:9px;line-height:1.2}
+.arcana .ap-engraved .ap-attribute .ap-roll-label{font-variant:small-caps}
+@container(max-width:530px){.arcana .ap-engraved .ap-ink-title{grid-template-columns:46px minmax(0,1fr) 46px;height:54px}.arcana .ap-engraved .ap-ink-title img{width:46px;height:46px}.arcana .ap-engraved .ap-ink-title h2{font-size:24px}.arcana .ap-engraved .ap-heading-art{width:32px;height:32px}.arcana .ap-engraved .ap-ink-notes{background-size:60px auto;padding-right:75px}}
+/* The headline values remain legible at narrow chat widths. Native dice are in a full-width details block. */
+.ap-attack-card .ap-attack-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ap-attack-card .ap-card-check{margin:8px;border:1px solid #111}
+.ap-card-roll-details{border-top:1px solid #aaa;background:#fff;color:#111}
+.ap-card-roll-details summary{cursor:pointer;padding:7px 8px;font:700 10px/1.3 Arial,sans-serif;text-transform:uppercase;letter-spacing:.045em;color:#111}
+.ap-card-roll-details .ap-card-dice{padding:5px 8px}
+.ap-card-roll-details .ap-card-dice>small{display:block;font:700 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;margin:5px 0}
+.ap-card-roll-details .dice-roll{width:100%;margin:3px 0 7px}
+.ap-card-roll-details .dice-formula{overflow-wrap:anywhere;white-space:normal}
+.ap-feature-card .ap-card-description{min-height:28px}

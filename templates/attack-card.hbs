@@ -1,10 +1,9 @@
-<article class="ap-spell-card ap-attack-card">
-  <header class="ap-card-ribbon"><span>Arcana Primária</span><span>Ataque</span></header>
+<article class="ap-spell-card ap-attack-card" aria-label="Card de ataque">
+  <div class="ap-card-ribbon"><span>Ataque</span><span>{{attackType}}</span></div>
   <div class="ap-card-title"><img src="{{img}}" alt=""><div><h3>{{name}}</h3><small>{{caster}}</small></div></div>
-  {{#if critical}}<div class="ap-card-status ap-card-success">Acerto crítico</div>{{/if}}
-  {{#if fumble}}<div class="ap-card-status ap-card-failed">Falha crítica · Sem dano</div>{{/if}}
-  <div class="ap-card-check {{#unless hasDamage}}ap-attack-single{{/unless}}">
-    <section><small>Ataque</small>{{{attackHtml}}}</section>
-    {{#if hasDamage}}<section><small>Dano{{#if critical}} crítico{{/if}}</small>{{{damageHtml}}}</section>{{/if}}
-  </div>
+  <div class="ap-card-meta ap-attack-meta"><div><small>Alcance</small><b>{{range}}</b></div><div><small>Tipo</small><b>{{attackType}}</b></div></div>
+  <div class="ap-card-check"><div><small>ATAQUE</small><b>{{attackTotal}}</b></div><div><small>DANO</small><b>{{#if hasDamage}}{{damageTotal}}{{else}}—{{/if}}</b></div></div>
+  {{#if fumble}}<div class="ap-card-status ap-card-failed">✕ Falha crítica · Sem dano</div>{{else}}<div class="ap-card-status ap-card-success">◆ {{#if critical}}Acerto crítico{{else}}Ataque realizado{{/if}}</div>{{/if}}
+  <div class="ap-card-footer"><span>Rolagem de combate</span><span>{{#if critical}}Dano crítico{{else}}Arcana Primária{{/if}}</span></div>
+  <details class="ap-card-roll-details"><summary><i class="fa-solid fa-dice-d20"></i> Dados da rolagem</summary><div class="ap-card-dice"><small>Ataque</small>{{{attackHtml}}}{{#if hasDamage}}<small>Dano</small>{{{damageHtml}}}{{/if}}</div></details>
 </article>

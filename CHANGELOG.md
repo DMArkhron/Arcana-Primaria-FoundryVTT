@@ -1,5 +1,13 @@
 # Histórico de alterações
 
+## 0.1.3.3 — 2026-12-04
+
+- Cards unificados no padrão visual das magias, incluindo ataque/dano, testes de proteção e testes de atributo.
+- Habilidades podem ser enviadas ao chat diretamente da aba ou da ficha do item.
+- Nove ilustrações em tinta preta e hachuras, com transparência e sem tons de cinza, integradas ao cabeçalho, emblema de combate, inventário, grimório, habilidades, anotações e ajustes.
+- Ícones de tipo para novos itens e fallback visual para ícones genéricos, preservando retratos personalizados.
+- As fórmulas, CDs, uso de BN e regras de crítico permanecem inalterados.
+
 ## 0.1.3.2 — 2026-12-04
 
 - Nova composição da aba Ficha: atributos, emblema de combate, proteções e equipamentos equipados.

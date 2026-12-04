@@ -1,0 +1,9 @@
+<article class="ap-spell-card ap-test-card" aria-label="Card de teste">
+  <div class="ap-card-ribbon"><span>Teste de {{kind}}</span><span>CD {{dc}}</span></div>
+  <div class="ap-card-title"><img src="{{img}}" alt=""><div><h3>{{label}}</h3><small>{{caster}}</small></div></div>
+  <div class="ap-card-meta"><div><small>d20</small><b>{{natural}}</b></div><div><small>Modificador</small><b>{{modifier}}</b></div><div><small>BN aplicado</small><b>{{bn}}</b></div></div>
+  <div class="ap-card-check"><div><small>Total</small><b>{{total}}</b></div><div><small>Dificuldade</small><b>{{dc}}</b></div></div>
+  <div class="ap-card-status {{#if success}}ap-card-success{{else}}ap-card-failed{{/if}}">{{#if success}}◆{{else}}✕{{/if}} {{status}}</div>
+  <div class="ap-card-footer"><span>{{comparison}}</span><span>{{kind}}</span></div>
+  <details class="ap-card-roll-details"><summary><i class="fa-solid fa-dice-d20"></i> Dados da rolagem</summary><div class="ap-card-dice">{{{rollHtml}}}</div></details>
+</article>
