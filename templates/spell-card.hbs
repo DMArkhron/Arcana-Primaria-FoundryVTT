@@ -1,0 +1,12 @@
+<article class="ap-spell-card" aria-label="Card de magia">
+  <div class="ap-card-ribbon"><span>{{modeLabel}}</span><span>{{circle}}º círculo</span></div>
+  <div class="ap-card-title"><img src="{{img}}" alt=""><div><h3>{{name}}</h3><small>{{caster}}</small></div></div>
+  <div class="ap-card-meta"><div><small>Alcance</small><b>{{range}}</b></div><div><small>Duração</small><b>{{duration}}</b></div><div><small>Área de efeito</small><b>{{area}}</b></div></div>
+  {{#if description}}<div class="ap-card-description">{{description}}</div>{{/if}}
+  {{#if alternative}}
+  <div class="ap-card-check"><div><small>Total</small><b>{{total}}</b><small>d20 ({{natural}}) · BN {{bn}} · {{attribute}} {{modifier}}</small></div><div><small>CD efetiva</small><b>{{dc}}</b><small>{{baseDC}} + fadiga {{fatigue}}</small></div></div>
+  {{/if}}
+  <div class="ap-card-status {{#if success}}ap-card-success{{else}}ap-card-failed{{/if}}">{{#if success}}◆{{else}}✕{{/if}} {{status}}</div>
+  {{#if alternative}}<div class="ap-card-footer"><span>Fadiga {{fatigue}} → {{nextFatigue}}</span><span>FC: 1–{{criticalLimit}}</span></div>{{else}}<div class="ap-card-footer"><span>Uso marcado</span><span>Conjuração clássica</span></div>{{/if}}
+  {{#if rollHtml}}<div class="ap-card-dice">{{{rollHtml}}}</div>{{/if}}
+</article>
