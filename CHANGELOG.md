@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.1.3.6 - 2026-12-04
+
+- Ilustrações restauradas em tinta preta, sem opacidade artificial.
+- Cabeçalho em formulário, atributos em cartões, PV com controles integrados e proteções lado a lado.
+
 ## 0.1.3.5 - 2026-12-04
 
 - Cabeçalho, retrato e apresentação do logo oficial reorganizados.
