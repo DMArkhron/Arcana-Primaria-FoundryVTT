@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 0.1.3.1 — 2026-12-04
+
+- Identidade visual monocromática em estilo de ficha Old School, com fundo branco e linhas em tinta preta.
+- Atributos e jogadas de proteção em coluna lateral permanente, com recursos, estatísticas e abas no painel principal.
+- Redimensionamento responsivo em janelas menores e nomes localizados dos tipos de ator e item.
+- Campos de edição e ações de rolagem preservados; sem alterações mecânicas.
+
 ## 0.1.3 — 2026-12-04
 
 - Registro explícito das fichas nativas de todos os tipos de ator e item pela API do Foundry V14.
