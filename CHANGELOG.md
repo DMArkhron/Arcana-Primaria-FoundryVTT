@@ -1,5 +1,13 @@
 # Histórico de alterações
 
+## 0.1.2.1 — 2026-12-04
+
+- Cards de conjuração clássica e alternativa no chat, em preto e branco.
+- Nome, círculo, imagem, alcance, duração, área e descrição.
+- Exibição de CD efetiva, resultado, fadiga, limiar de falha crítica e dados nativos na variante mágica.
+- Campo opcional de área de efeito em itens de magia.
+- Sem alteração nas fórmulas ou no consumo de magias.
+
 ## 0.1.2 — 2026-12-04
 
 - Redesign das fichas de aventureiro, funil e monstro em estilo editorial Old School.
