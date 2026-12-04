@@ -1,5 +1,6 @@
 import {attributes,ancestry,bonus,levelBonus,classes,protections,capacity} from './rules.mjs';
 import {createOriginalSheet,registerOriginalSetting} from './official-sheet.mjs';
+import {languageState,serializeLanguages,escapeMarkup} from './languages.mjs';
 const {ActorSheetV2,ItemSheetV2}=foundry.applications.sheets;
 const {HandlebarsApplicationMixin}=foundry.applications.api;
 const f=foundry.data.fields;
@@ -10,7 +11,7 @@ const bool=()=>new f.BooleanField({initial:false});
 const schema=o=>new f.SchemaField(o);
 class CharacterData extends foundry.abstract.TypeDataModel {
  static defineSchema(){return {ancestry:str('Humano'),playerName:str(),profession:str(),className:str(),level:num(1),xp:num(),attributes:schema(Object.fromEntries(Object.keys(attributes).map(k=>[k,num(10)]))),hp:schema({value:num(1),max:num(1)}),acModifier:num(),movement:num(30),coins:schema({gold:num(),silver:num(),copper:num()}),fortune:num(),castingFatigue:num(),spellUses:schema(Object.fromEntries(Array.from({length:9},(_,i)=>['circle'+(i+1),schema({max:nonneg(),value:nonneg()})]))),bio:str(),languages:str()};}
- prepareDerivedData(){const s=this;const a=this.parent;const level=a.type==='funnel'?0:s.level;s.bn=levelBonus(level);s.mods=Object.fromEntries(Object.keys(attributes).map(k=>[k,bonus(s.attributes[k])]));const [v,r,m]=protections(s.className,level);s.saves={vigor:v,reflexos:r,magia:m};const armor=a.items.filter(i=>i.type==='armor'&&i.system.equipped);const body=armor.filter(i=>!i.system.shield);const shields=armor.filter(i=>i.system.shield);s.ac=Math.max(10,...body.map(i=>i.system.ac))+(body.some(i=>i.system.metal)||level===0?0:s.mods.des)+Math.max(0,...shields.map(i=>i.system.ac))+s.acModifier+(level>0&&s.className==='Legionário'?1:0);s.weight=Object.values(s.coins).reduce((a,b)=>a+b,0)+a.items.reduce((n,i)=>n+i.system.weight*i.system.quantity,0);s.capacity=capacity(s.attributes.for);s.effectiveMovement=game.settings.get('arcana-primaria','encumbrance')?(s.weight>=2*s.capacity?0:s.weight>s.capacity?s.movement/2:s.movement):s.movement;s.initiative=s.mods.des;}
+ prepareDerivedData(){const s=this;const a=this.parent;const level=a.type==='funnel'?0:s.level;s.bn=levelBonus(level);s.mods=Object.fromEntries(Object.keys(attributes).map(k=>[k,bonus(s.attributes[k])]));const [v,r,m]=protections(s.className,level);s.saves={vigor:v,reflexos:r,magia:m};const armor=a.items.filter(i=>i.type==='armor'&&i.system.equipped);const body=armor.filter(i=>!i.system.shield);const shields=armor.filter(i=>i.system.shield);s.ac=Math.max(10,...body.map(i=>i.system.ac))+(body.some(i=>i.system.metal)||level===0?0:s.mods.des)+Math.max(0,...shields.map(i=>i.system.ac))+s.acModifier+(level>0&&s.className==='Legionário'?1:0);s.weight=Object.values(s.coins).reduce((a,b)=>a+b,0)+a.items.filter(i=>['weapon','armor','equipment'].includes(i.type)).reduce((n,i)=>n+i.system.weight*i.system.quantity,0);s.capacity=capacity(s.attributes.for);s.effectiveMovement=game.settings.get('arcana-primaria','encumbrance')?(s.weight>=2*s.capacity?0:s.weight>s.capacity?s.movement/2:s.movement):s.movement;s.initiative=s.mods.des;}
 }
 class FunnelData extends CharacterData {static defineSchema(){const s=super.defineSchema();s.level=num(0);return s;}}
 class MonsterData extends foundry.abstract.TypeDataModel {static defineSchema(){return {hp:schema({value:num(1),max:num(1)}),ac:num(10),hd:str('1d8'),bn:num(1),initiative:num(),attacks:num(1),saves:schema({vigor:num(15),reflexos:num(15),magia:num(15)}),movement:num(30),morale:num(7),size:str('Médio'),vision:str(),treasure:str(),xp:num(),bio:str()};}}
@@ -64,7 +65,7 @@ async function weaponCard(actor,item){
  await ChatMessage.create(data);
 }
 class ArcanaSheet extends HandlebarsApplicationMixin(ActorSheetV2){
- static DEFAULT_OPTIONS={classes:['arcana','actor'],position:{width:850,height:760},form:{submitOnChange:true},actions:{test:ArcanaSheet.test,save:ArcanaSheet.save,rollItem:ArcanaSheet.rollItem,editItem:ArcanaSheet.editItem,addItem:ArcanaSheet.addItem,generate:ArcanaSheet.generate,morale:ArcanaSheet.morale,rest:ArcanaSheet.rest,shareFeature:ArcanaSheet.shareFeature,toggleEquip:ArcanaSheet.toggleEquip,adjustHp:ArcanaSheet.adjustHp}};
+ static DEFAULT_OPTIONS={classes:['arcana','actor'],position:{width:850,height:760},form:{submitOnChange:true},actions:{test:ArcanaSheet.test,save:ArcanaSheet.save,rollItem:ArcanaSheet.rollItem,editItem:ArcanaSheet.editItem,addItem:ArcanaSheet.addItem,generate:ArcanaSheet.generate,morale:ArcanaSheet.morale,rest:ArcanaSheet.rest,shareFeature:ArcanaSheet.shareFeature,toggleEquip:ArcanaSheet.toggleEquip,adjustHp:ArcanaSheet.adjustHp,chooseLanguages:ArcanaSheet.chooseLanguages,removeLanguage:ArcanaSheet.removeLanguage,portraitMenu:ArcanaSheet.portraitMenu}};
  static TABS={sheet:{initial:'overview',tabs:[{id:'overview',label:'Ficha',icon:'fa-solid fa-scroll'},{id:'inventory',label:'Inventário',icon:'fa-solid fa-suitcase'},{id:'magic',label:'Magias',icon:'fa-solid fa-book-open'},{id:'features',label:'Habilidades',icon:'fa-solid fa-star'},{id:'notes',label:'Anotações',icon:'fa-solid fa-feather-pointed'},{id:'settings',label:'Ajustes',icon:'fa-solid fa-gear'}]}};
  static PARTS={main:{template:'systems/arcana-primaria/templates/actor.hbs'}};
  async _prepareContext(options){
@@ -75,7 +76,46 @@ class ArcanaSheet extends HandlebarsApplicationMixin(ActorSheetV2){
   const usage={for:'Corpo a corpo · Arremesso',des:'À distância · Finesse',con:'Regeneração',int:'Magias arcanas · Línguas',sab:'Magias divinas · Resistência',car:'Social · Seguidores'};
   const equippedItems=items.filter(i=>i.equipped&&['weapon','armor','equipment'].includes(i.type));
   const hpPercent=s.hp.max>0?Math.max(0,Math.min(100,Math.round(100*s.hp.value/s.hp.max))):0;
-  return {...c,actor:a,s,monster:a.type==='monster',funnel:a.type==='funnel',attributes:Object.entries(attributes).map(([key,label])=>({key,label,abbr:key.toUpperCase(),usage:usage[key],value:s.attributes?.[key],mod:signed(s.mods?.[key])})),classes:Object.keys(classes),ancestries:ancestry,equippedItems,inventory:items.filter(i=>['weapon','armor','equipment'].includes(i.type)),spells:items.filter(i=>i.type==='spell'),features:items.filter(i=>i.type==='feature'),protections:Object.entries(s.saves??{}).map(([key,value])=>({key,value,label:{vigor:'Vigor',reflexos:'Reflexos',magia:'Magia'}[key],mod:s.mods?signed(s.mods[{vigor:'con',reflexos:'des',magia:'sab'}[key]]):null})),hpPercent,magicVariant:game.settings.get('arcana-primaria','magicVariant'),encumbrance:game.settings.get('arcana-primaria','encumbrance')};
+  return {...c,actor:a,s,canEdit:this.isEditable,languageInfo:languageState(s),monster:a.type==='monster',funnel:a.type==='funnel',attributes:Object.entries(attributes).map(([key,label])=>({key,label,abbr:key.toUpperCase(),usage:usage[key],value:s.attributes?.[key],mod:signed(s.mods?.[key])})),classes:Object.keys(classes),ancestries:ancestry,equippedItems,inventory:items.filter(i=>['weapon','armor','equipment'].includes(i.type)),spells:items.filter(i=>i.type==='spell'),features:items.filter(i=>i.type==='feature'),protections:Object.entries(s.saves??{}).map(([key,value])=>({key,value,label:{vigor:'Vigor',reflexos:'Reflexos',magia:'Magia'}[key],mod:s.mods?signed(s.mods[{vigor:'con',reflexos:'des',magia:'sab'}[key]]):null})),hpPercent,magicVariant:game.settings.get('arcana-primaria','magicVariant'),encumbrance:game.settings.get('arcana-primaria','encumbrance')};
+ }
+ static async chooseLanguages(){
+  const actor=this.document;
+  if(!this.isEditable||!actor.isOwner||actor.type==='monster')return;
+  const state=languageState(actor.system);
+  const choices=state.choices.map(x=>'<label class="ap-language-choice"><input type="checkbox" name="language" value="'+escapeMarkup(x.name)+'" '+(x.checked?'checked ':'')+(x.locked?'disabled ':'')+'><span>'+escapeMarkup(x.name)+'</span>'+(x.locked?'<small>Automático</small>':x.custom?'<small>Personalizado</small>':'')+'</label>').join('');
+  const picked=await foundry.applications.api.DialogV2.prompt({
+    window:{title:'Idiomas conhecidos'},position:{width:460},
+    content:'<div class="ap-language-dialog"><p>Selecione os idiomas adicionais. Comum, a língua da ancestralidade e os idiomas de classe são automáticos.</p><p><strong>Bônus de INT:</strong> '+state.additionalLimit+' idioma(s) adicional(is).</p><div class="ap-language-choices">'+choices+'</div></div>',
+    ok:{label:'Salvar idiomas',callback:(event,button)=>Array.from(button.form.querySelectorAll('input[name="language"]:checked:not(:disabled)'),el=>el.value)},rejectClose:false
+  });
+  if(Array.isArray(picked))await actor.update({'system.languages':serializeLanguages(picked,actor.system)});
+ }
+ static async removeLanguage(event,target){
+  const actor=this.document;if(!this.isEditable||!actor.isOwner||actor.type==='monster')return;
+  const state=languageState(actor.system),name=target.dataset.language;
+  if(!state.extras.includes(name))return;
+  await actor.update({'system.languages':serializeLanguages(state.extras.filter(x=>x!==name),actor.system)});
+ }
+ static async portraitMenu(){
+  const actor=this.document,buttons=[];
+  if(this.isEditable&&actor.isOwner)buttons.push({action:'change',label:'Trocar imagem',icon:'fa-solid fa-upload',callback:()=> 'change'});
+  if(actor.img){
+    buttons.push({action:'view',label:'Visualizar',icon:'fa-solid fa-eye',callback:()=> 'view'});
+    if(game.user.isGM)buttons.push({action:'share',label:'Mostrar aos jogadores',icon:'fa-solid fa-users',callback:()=> 'share'});
+  }
+  if(!buttons.length)return;
+  const action=await foundry.applications.api.DialogV2.wait({window:{title:'Retrato do personagem'},content:'<p>O que deseja fazer com o retrato?</p>',buttons,rejectClose:false});
+  if(action==='change'&&this.isEditable&&actor.isOwner){
+    const Picker=foundry.applications.apps.FilePicker.implementation??foundry.applications.apps.FilePicker;
+    const picker=new Picker({type:'image',current:actor.img,allowUpload:true,document:actor,callback:async path=>{
+      if(path&&actor.isOwner)await actor.update({img:path});
+    }});
+    picker.render({force:true});
+  }else if(action==='view'||(action==='share'&&game.user.isGM)){
+    const popout=new foundry.applications.apps.ImagePopout({src:actor.img,uuid:actor.uuid,window:{title:actor.name}});
+    await popout.render({force:true});
+    if(action==='share')popout.shareImage();
+  }
  }
  static async test(e,t){const a=this.document,k=t.dataset.key;const result=await foundry.applications.api.DialogV2.prompt({window:{title:attributes[k]},content:'<label>CD <input type="number" name="dc" value="10"></label><label><input type="checkbox" name="bn"> Aplicar bônus de nível</label>',ok:{label:'Rolar',callback:(ev,button)=>({dc:Number(button.form.elements.dc.value),bn:button.form.elements.bn.checked})},rejectClose:false});if(result){const modifier=a.system.mods[k],bn=result.bn?a.system.bn:0;await testCard(a,{kind:'Atributo',label:attributes[k],formula:`1d20 + ${modifier} + ${bn}`,dc:result.dc,modifier,bn,strict:true});}}
  static async save(e,t){const a=this.document,k=t.dataset.key,s=a.system;const mod=s.mods?.[{vigor:'con',reflexos:'des',magia:'sab'}[k]]??0;await testCard(a,{kind:'Proteção',label:{vigor:'Vigor',reflexos:'Reflexos',magia:'Magia'}[k],formula:`1d20 + ${mod}`,dc:s.saves[k],modifier:mod,failOnOne:true});}

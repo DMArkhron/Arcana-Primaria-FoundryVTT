@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 0.1.3.10 - 2026-12-04
+
+- Cards de sucesso verdes e falha vermelhos; bordas dos cartões de atributos e proteções corrigidas.
+- Habilidades possuem editor próprio, sem quantidade, peso, preço ou equipado. Somente itens físicos contam para a carga.
+- Seletor visual de idiomas do Guia do Aventureiro, com línguas automáticas por ancestralidade e classe e registro dos adicionais.
+- Menu de retrato em ambas as fichas: trocar arquivo pelo seletor nativo, visualizar e, para o mestre, mostrar aos jogadores.
+
 ## 0.1.3.9 - 2026-12-04
 
 - Segundo modelo selecionável: ficha clássica, baseada no PDF editável v2 original fornecido pelo mestre.

@@ -121,7 +121,7 @@
 
   <section class="tab ap-original-panel ap-original-manager {{tabs.manage.cssClass}}" data-group="sheet" data-tab="manage">
     <div class="ap-original-manager-head">
-      <img src="{{actor.img}}" alt="Retrato de {{actor.name}}" data-edit="img" title="Alterar retrato">
+      <button type="button" class="ap-portrait-button" data-action="portraitMenu" aria-label="Opções do retrato de {{actor.name}}" title="Opções do retrato"><img src="{{actor.img}}" alt="Retrato de {{actor.name}}"></button>
       <div><h2>{{actor.name}}</h2><p>Ferramentas complementares da ficha clássica. Os dados são compartilhados com o modelo interativo.</p></div>
     </div>
     {{#unless paper}}
@@ -180,7 +180,11 @@
       <button type="button" data-action="adjustHp" data-delta="1">+1 PV</button>
     </div>{{/if}}
     <h3>Idiomas e histórico</h3>
-    <label>Idiomas<input name="system.languages" value="{{s.languages}}" {{#unless canEdit}}readonly{{/unless}}></label>
+    <div class="ap-language-panel">
+  <div class="ap-language-heading"><strong>Idiomas conhecidos</strong>{{#if canEdit}}<button type="button" data-action="chooseLanguages"><i class="fa-solid fa-plus"></i> Selecionar idiomas</button>{{/if}}</div>
+  <div class="ap-language-tags">{{#each languageInfo.known}}<span class="ap-language-tag {{#if automatic}}ap-language-fixed{{/if}}" title="{{#if automatic}}Idioma automático{{else}}Idioma adicional{{/if}}">{{#if automatic}}<i class="fa-solid fa-lock" aria-hidden="true"></i>{{/if}} {{name}}{{#unless automatic}}{{#if ../canEdit}}<button type="button" class="ap-language-remove" data-action="removeLanguage" data-language="{{name}}" aria-label="Remover {{name}}" title="Remover {{name}}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>{{/if}}{{/unless}}</span>{{/each}}</div>
+  <small class="ap-language-hint">Idiomas adicionais: {{languageInfo.additionalCount}} · Bônus de INT: {{languageInfo.additionalLimit}}. Comum, ancestralidade e classe são automáticos.</small>
+</div>
     <textarea name="system.bio" rows="8" aria-label="Histórico e anotações" {{#unless canEdit}}readonly{{/unless}}>{{s.bio}}</textarea>
   </section>
 </section>

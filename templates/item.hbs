@@ -1,5 +1,9 @@
-<section class="ap-sheet ap-item-sheet ap-item-ledger">
+<section class="ap-sheet ap-item-sheet ap-item-ledger {{#if feature}}ap-feature-sheet{{/if}}">
   <header class="ap-header"><img class="ap-portrait" src="{{item.img}}" data-edit="img" alt="Ícone" title="Alterar imagem"><div><span class="ap-kicker">ARCANA PRIMÁRIA ◆ {{typeLabel}}</span><label>Nome<input class="ap-name" name="name" value="{{item.name}}" aria-label="Nome"></label></div></header>
+  {{#if feature}}
+  <div class="ap-section-heading"><h3>Detalhes da habilidade</h3></div>
+  <div class="ap-grid ap-fields ap-feature-detail"><label>Alcance (se aplicável)<input name="system.range" value="{{s.range}}"></label></div>
+  {{else}}
   <div class="ap-section-heading"><h3>Propriedades</h3></div><div class="ap-grid ap-fields">
     <label>Quantidade<input type="number" name="system.quantity" value="{{s.quantity}}"></label>
     <label>Peso (moedas)<input type="number" name="system.weight" value="{{s.weight}}"></label>
@@ -7,6 +11,7 @@
     <label class="ap-item-check"><input type="checkbox" name="system.equipped" {{checked s.equipped}}> Equipado</label>
     {{#unless weapon}}{{#unless spell}}<label>Alcance<input name="system.range" value="{{s.range}}"></label>{{/unless}}{{/unless}}
   </div>
+  {{/if}}
   {{#if weapon}}<div class="ap-section-heading"><h3>Características da arma</h3></div><div class="ap-grid ap-fields">
     <label>Dano<input name="system.damage" value="{{s.damage}}"></label>
     <label>Tipo de ataque<select name="system.attackType">{{selectOptions attackTypes selected=s.attackType}}</select></label>

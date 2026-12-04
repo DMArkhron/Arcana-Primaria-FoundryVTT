@@ -1,7 +1,7 @@
 <section class="ap-sheet ap-actor ap-engraved ap-paper-sheet {{#if monster}}ap-monster{{/if}}">
   <div class="ap-scroll-title ap-ink-title ap-official-title"><img class="ap-title-skull" src="systems/arcana-primaria/assets/sheet/skull.png" alt="" aria-hidden="true"><div class="ap-logo-scroll"><img class="ap-official-logo" src="systems/arcana-primaria/assets/sheet/official-logo.png" alt="Arcana Primária"></div><img class="ap-title-helmet" src="systems/arcana-primaria/assets/sheet/helmet.png" alt="" aria-hidden="true"></div>
   <header class="ap-header">
-    <div class="ap-portrait-frame"><img class="ap-portrait" src="{{actor.img}}" data-edit="img" alt="Retrato de {{actor.name}}" title="Alterar retrato"><span>RETRATO</span></div>
+    <div class="ap-portrait-frame"><button type="button" class="ap-portrait-button" data-action="portraitMenu" title="Opções do retrato" aria-label="Opções do retrato de {{actor.name}}"><img class="ap-portrait" src="{{actor.img}}" alt="Retrato de {{actor.name}}"></button><span>RETRATO</span></div>
     <div class="ap-identity">
       <span class="ap-kicker">{{#if monster}}BESTIÁRIO{{else}}{{#if funnel}}FUNIL · NÍVEL ZERO{{else}}FICHA DE AVENTUREIRO{{/if}}{{/if}}</span>
       <label class="ap-name-field">Nome do aventureiro<input class="ap-name" name="name" value="{{actor.name}}" aria-label="Nome"></label>
@@ -72,7 +72,11 @@
     </section>
     <section class="tab ap-panel {{tabs.notes.cssClass}}" data-group="sheet" data-tab="notes">
       <div class="ap-paper-frame ap-notes-paper"><div class="ap-paper-content">
-      <div class="ap-section-heading"><h3>Histórico e anotações</h3></div><textarea class="ap-notes ap-ink-notes" name="system.bio" rows="12" placeholder="A história ainda está sendo escrita...">{{s.bio}}</textarea>{{#unless monster}}<div class="ap-section-heading"><h3>Idiomas</h3></div><input name="system.languages" value="{{s.languages}}" placeholder="Comum e outros idiomas">{{/unless}}
+      <div class="ap-section-heading"><h3>Histórico e anotações</h3></div><textarea class="ap-notes ap-ink-notes" name="system.bio" rows="12" placeholder="A história ainda está sendo escrita...">{{s.bio}}</textarea>{{#unless monster}}<div class="ap-section-heading"><h3>Idiomas</h3></div><div class="ap-language-panel">
+  <div class="ap-language-heading"><strong>Idiomas conhecidos</strong>{{#if canEdit}}<button type="button" data-action="chooseLanguages"><i class="fa-solid fa-plus"></i> Selecionar idiomas</button>{{/if}}</div>
+  <div class="ap-language-tags">{{#each languageInfo.known}}<span class="ap-language-tag {{#if automatic}}ap-language-fixed{{/if}}" title="{{#if automatic}}Idioma automático{{else}}Idioma adicional{{/if}}">{{#if automatic}}<i class="fa-solid fa-lock" aria-hidden="true"></i>{{/if}} {{name}}{{#unless automatic}}{{#if ../canEdit}}<button type="button" class="ap-language-remove" data-action="removeLanguage" data-language="{{name}}" aria-label="Remover {{name}}" title="Remover {{name}}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>{{/if}}{{/unless}}</span>{{/each}}</div>
+  <small class="ap-language-hint">Idiomas adicionais: {{languageInfo.additionalCount}} · Bônus de INT: {{languageInfo.additionalLimit}}. Comum, ancestralidade e classe são automáticos.</small>
+</div>{{/unless}}
 
       </div><aside class="ap-art-margin" aria-hidden="true"><img class="ap-margin-piece" src="systems/arcana-primaria/assets/sheet/bat.png" alt="" aria-hidden="true"><img class="ap-margin-piece" src="systems/arcana-primaria/assets/sheet/beetle.png" alt="" aria-hidden="true"><img class="ap-margin-piece" src="systems/arcana-primaria/assets/sheet/rat.png" alt="" aria-hidden="true"></aside><div class="ap-scene-footer"><img class="ap-frieze" src="systems/arcana-primaria/assets/sheet/dungeon-frieze.png" alt="" aria-hidden="true"></div></div>
     </section>
