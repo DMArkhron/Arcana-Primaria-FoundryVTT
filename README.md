@@ -18,7 +18,13 @@ Arcana Primária é um RPG brasileiro de fantasia Old School criado por Alexandr
 
 ## Instalação
 
-Baixe o código-fonte, extraia-o para uma pasta chamada `arcana-primaria` dentro do diretório `Data/systems` do Foundry VTT e reinicie o aplicativo. Use um mundo de teste.
+No Foundry VTT, abra **Sistemas de jogo → Instalar sistema** e cole o manifesto:
+
+```text
+https://raw.githubusercontent.com/DMArkhron/Arcana-Primaria-FoundryVTT/main/system.json
+```
+
+Esta URL acompanha a branch de desenvolvimento, não uma release estável. Para instalação manual, baixe o código-fonte, extraia-o para uma pasta chamada `arcana-primaria` dentro do diretório `Data/systems` do Foundry VTT e reinicie o aplicativo. Use um mundo de teste.
 
 ## Desenvolvimento
 
