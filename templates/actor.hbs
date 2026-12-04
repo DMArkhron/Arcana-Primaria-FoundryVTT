@@ -1,10 +1,10 @@
 <section class="ap-sheet ap-actor ap-engraved ap-paper-sheet {{#if monster}}ap-monster{{/if}}">
   <div class="ap-scroll-title ap-ink-title ap-official-title"><img class="ap-title-skull" src="systems/arcana-primaria/assets/sheet/skull.png" alt="" aria-hidden="true"><div class="ap-logo-scroll"><img class="ap-official-logo" src="systems/arcana-primaria/assets/sheet/official-logo.png" alt="Arcana Primária"></div><img class="ap-title-helmet" src="systems/arcana-primaria/assets/sheet/helmet.png" alt="" aria-hidden="true"></div>
   <header class="ap-header">
-    <div class="ap-portrait-frame"><img class="ap-portrait" src="{{actor.img}}" data-edit="img" alt="Retrato de {{actor.name}}"></div>
+    <div class="ap-portrait-frame"><img class="ap-portrait" src="{{actor.img}}" data-edit="img" alt="Retrato de {{actor.name}}" title="Alterar retrato"><span>RETRATO</span></div>
     <div class="ap-identity">
       <span class="ap-kicker">{{#if monster}}BESTIÁRIO{{else}}{{#if funnel}}FUNIL · NÍVEL ZERO{{else}}FICHA DE AVENTUREIRO{{/if}}{{/if}}</span>
-      <input class="ap-name" name="name" value="{{actor.name}}" aria-label="Nome">
+      <label class="ap-name-field">Nome do aventureiro<input class="ap-name" name="name" value="{{actor.name}}" aria-label="Nome"></label>
       {{#unless monster}}
       <div class="ap-identity-fields">
         <label>Jogador <input name="system.playerName" value="{{s.playerName}}"></label>
@@ -24,7 +24,7 @@
   <div class="ap-tab-body">
     <section class="tab ap-panel {{tabs.overview.cssClass}}" data-group="sheet" data-tab="overview">
       <div class="ap-engraved-grid ap-ledger-overview">
-        {{#unless monster}}<div class="ap-attribute-block">
+        {{#unless monster}}<div class="ap-attribute-block"><h3>Atributos</h3>
       <div class="ap-attributes">{{#each attributes}}<div class="ap-attribute"><button type="button" class="ap-roll-label" data-action="test" data-key="{{key}}" title="Testar {{label}}"><i class="fa-solid fa-dice-d20"></i> {{abbr}}</button><input type="number" name="system.attributes.{{key}}" value="{{value}}" min="0" max="18" aria-label="{{label}}"><strong>{{mod}}</strong><small>{{usage}}</small></div>{{/each}}</div>
 </div>{{/unless}}
         <div class="ap-battle-block"><div class="ap-battle-upper">
@@ -35,7 +35,7 @@
     <div class="ap-vital ap-mov"><span class="ap-caption">MOV</span><strong>{{#if monster}}{{s.movement}}{{else}}{{s.effectiveMovement}}{{/if}}′</strong><small>por rodada</small></div>
   </div>
 
-          <div class="ap-protection-block">      
+          <div class="ap-protection-block"><h3>Proteções</h3>
       <div class="ap-protections">{{#each protections}}<div class="ap-protection"><button type="button" class="ap-roll-label" data-action="save" data-key="{{key}}"><i class="fa-solid fa-dice-d20"></i> {{label}}</button>{{#if ../monster}}<input type="number" name="system.saves.{{key}}" value="{{value}}" aria-label="CD {{label}}">{{else}}<strong>{{value}}</strong><small>Ajuste {{mod}}</small>{{/if}}</div>{{/each}}</div>
 </div>
         </div>
