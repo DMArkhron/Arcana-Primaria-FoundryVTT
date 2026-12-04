@@ -2,7 +2,7 @@
   "id": "arcana-primaria",
   "title": "Arcana Primária",
   "description": "Implementação não oficial de Arcana Primária RPG para Foundry VTT, autorizada pelos autores.",
-  "version": "0.1.2",
+  "version": "0.1.2.1",
   "compatibility": {
     "minimum": "14",
     "verified": "14.370"
