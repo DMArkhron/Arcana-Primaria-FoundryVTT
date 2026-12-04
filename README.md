@@ -6,7 +6,7 @@ Arcana Primária é um RPG brasileiro de fantasia Old School criado por Alexandr
 
 - [Site do RPG](https://arcanaprimaria.com/)
 - **Foundry VTT:** V14
-- **Versão:** 0.1.2.1 (protótipo experimental)
+- **Versão:** 0.1.3 (protótipo experimental)
 - **Idioma:** Português brasileiro
 
 ## Recursos iniciais
@@ -24,7 +24,18 @@ No Foundry VTT, abra **Sistemas de jogo → Instalar sistema** e cole o manifest
 https://raw.githubusercontent.com/DMArkhron/Arcana-Primaria-FoundryVTT/main/system.json
 ```
 
-Esta URL acompanha a branch de desenvolvimento, não uma release estável. Para instalação manual, baixe o código-fonte, extraia-o para uma pasta chamada `arcana-primaria` dentro do diretório `Data/systems` do Foundry VTT e reinicie o aplicativo. Use um mundo de teste.
+O endereço do manifesto é permanente. Para atualizar, volte à tela de configuração do Foundry, abra **Sistemas de jogo** e clique em **Verificar atualização** no Arcana Primária. O manifesto aponta para um ZIP versionado de distribuição. Não é necessário desinstalar o sistema nem o mundo.
+
+Para testar as fichas, abra um mundo de Arcana Primária, acesse **Atores → Criar ator** e selecione aventureiro (`character`), funil (`funnel`) ou monstro (`monster`). A ficha nativa é a padrão para os três tipos.
+
+### Publicação de atualizações
+
+1. Use versões crescentes no formato `MAJOR.MINOR.PATCH`.
+2. Prepare os arquivos e o `system.json`, com `download` apontando para o ZIP da branch `release-X.Y.Z`.
+3. Crie a branch de distribuição e confirme que seu manifesto contém a nova versão e o mesmo URL de download.
+4. Só depois publique esse manifesto na branch `main` para disponibilizar a atualização no Foundry.
+
+Não modifique branches de distribuição já publicadas; use uma nova versão para cada atualização. Para instalação manual, extraia o ZIP para `Data/systems/arcana-primaria`. Use um mundo de teste.
 
 ## Desenvolvimento
 
