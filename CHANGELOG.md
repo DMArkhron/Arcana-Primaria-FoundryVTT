@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.1.3 — 2026-12-04
+
+- Registro explícito das fichas nativas de todos os tipos de ator e item pela API do Foundry V14.
+- Manifesto permanente e ZIP da versão de distribuição, separado do código em desenvolvimento.
+- Numeração de versões em três componentes para o instalador nativo.
+
 ## 0.1.2.1 — 2026-12-04
 
 - Cards de conjuração clássica e alternativa no chat, em preto e branco.
