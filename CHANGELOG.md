@@ -1,5 +1,13 @@
 # Histórico de alterações
 
+## 0.1.2 — 2026-12-04
+
+- Redesign das fichas de aventureiro, funil e monstro em estilo editorial Old School.
+- Navegação em abas: ficha, inventário, magias, habilidades e anotações.
+- Painel permanente de PV, CA, BN e movimento, barra de vida e cartões de atributos e proteções.
+- Formulários de itens reorganizados, nomes localizados e criação contextual.
+- Mantidas as fórmulas e rolagens existentes; templates verificados com Handlebars. Teste integrado em Foundry pendente.
+
 ## 0.1.1 — 2026-12-04
 
 - Corrigida a declaração de compatibilidade do manifesto para Foundry V14 Build 370.
