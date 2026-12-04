@@ -1,0 +1,186 @@
+<section class="ap-original-sheet">
+  <header class="ap-original-toolbar">
+    <nav class="tabs ap-original-tabs" data-group="sheet" aria-label="Páginas da ficha clássica">
+      {{#each tabs as |tab|}}<a class="ap-original-tab {{tab.cssClass}}" data-action="tab" data-group="sheet" data-tab="{{tab.id}}"><i class="{{tab.icon}}" aria-hidden="true"></i> {{tab.label}}</a>{{/each}}
+    </nav>
+    {{#if canConfigure}}
+      <button type="button" class="ap-original-import" data-action="chooseOriginalPdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> {{#if hasOriginalPdf}}Trocar PDF{{else}}Importar PDF{{/if}}</button>
+    {{/if}}
+  </header>
+
+  {{#unless paper}}
+    <div class="ap-original-setup">
+      <h2>Ficha clássica do Arcana Primária</h2>
+      {{#if artError}}<p class="ap-original-error">{{artError}}</p>{{/if}}
+      {{#if canConfigure}}
+        <p>Importe o arquivo <strong>Arcana Primária Ficha Editável v2.pdf</strong>, de duas páginas, do pacote de fichas disponibilizado pelas Edições Arcanas. O PDF será usado como fundo original dentro deste mundo.</p>
+        <div class="ap-original-actions">
+          <button type="button" data-action="chooseOriginalPdf"><i class="fa-solid fa-upload" aria-hidden="true"></i> Selecionar PDF v2</button>
+          {{#if hasOriginalPdf}}<button type="button" data-action="retryOriginalPdf">Tentar novamente</button>{{/if}}
+          <a href="https://arcanaprimaria.com/recursos" target="_blank" rel="noopener noreferrer">Recursos oficiais</a>
+        </div>
+      {{else}}<p>O mestre precisa importar o PDF original neste mundo. Enquanto isso, utilize a página Gerenciar.</p>{{/if}}
+    </div>
+  {{/unless}}
+
+  <section class="tab ap-original-panel {{tabs.overview.cssClass}}" data-group="sheet" data-tab="overview">
+    {{#if paper}}
+      {{#if paper.overviewControls}}
+      <div class="ap-original-pagination" aria-label="Páginas das listas">
+        {{#each paper.overviewControls}}<div>
+          <span>{{label}}: {{current}}/{{total}}</span>
+          <button type="button" data-action="originalListPage" data-list="{{kind}}" data-step="-1" {{#unless hasPrevious}}disabled{{/unless}} title="Anterior" aria-label="Página anterior de {{label}}">‹</button>
+          <button type="button" data-action="originalListPage" data-list="{{kind}}" data-step="1" {{#unless hasNext}}disabled{{/unless}} title="Próxima" aria-label="Próxima página de {{label}}">›</button>
+        </div>{{/each}}
+      </div>
+      {{/if}}
+      <div class="ap-original-page" style="{{paper.firstStyle}}">
+        <img class="ap-original-background" src="{{paper.firstURL}}" alt="Ficha de aventureiro original de Arcana Primária" draggable="false">
+
+        <input class="ap-or-field ap-or-name" style="{{paper.field.name}}" name="name" value="{{actor.name}}" aria-label="Personagem" title="Nome do personagem" autocomplete="off" {{#unless canEdit}}readonly{{/unless}}>
+        <input class="ap-or-field" style="{{paper.field.player}}" name="system.playerName" value="{{s.playerName}}" aria-label="Jogador" title="Jogador" autocomplete="off" {{#unless canEdit}}readonly{{/unless}}>
+        <div class="ap-or-combined ap-or-class" style="{{paper.field.classAncestry}}">
+          {{#if funnel}}
+            <input name="system.profession" value="{{s.profession}}" aria-label="Ofício" title="Ofício" autocomplete="off" {{#unless canEdit}}readonly{{/unless}}>
+          {{else}}
+            <input name="system.className" value="{{s.className}}" list="ap-original-classes-{{actor.id}}" aria-label="Classe" title="Classe" autocomplete="off" {{#unless canEdit}}readonly{{/unless}}>
+          {{/if}}
+          <span aria-hidden="true">/</span>
+          <input name="system.ancestry" value="{{s.ancestry}}" list="ap-original-ancestries-{{actor.id}}" aria-label="Ancestralidade" title="Ancestralidade" autocomplete="off" {{#unless canEdit}}readonly{{/unless}}>
+        </div>
+        <datalist id="ap-original-classes-{{actor.id}}">{{#each classes}}<option value="{{this}}"></option>{{/each}}</datalist>
+        <datalist id="ap-original-ancestries-{{actor.id}}">{{#each ancestries}}<option value="{{this}}"></option>{{/each}}</datalist>
+        <input class="ap-or-field ap-or-number" style="{{paper.field.level}}" type="number" name="system.level" value="{{s.level}}" min="{{#if funnel}}0{{else}}1{{/if}}" aria-label="Nível" title="Nível" {{#if funnel}}readonly{{else}}{{#unless canEdit}}readonly{{/unless}}{{/if}}>
+        <input class="ap-or-field ap-or-number" style="{{paper.field.xp}}" type="number" name="system.xp" value="{{s.xp}}" min="0" aria-label="Experiência" title="Experiência (XP)" {{#unless canEdit}}readonly{{/unless}}>
+
+        {{#each paper.attributes}}
+          <button class="ap-or-hit" style="{{rollStyle}}" type="button" data-action="test" data-key="{{key}}" aria-label="Rolar {{label}}" title="Rolar {{label}}"></button>
+          <input class="ap-or-field ap-or-attribute ap-or-number" style="{{valueStyle}}" type="number" name="system.attributes.{{key}}" value="{{value}}" min="0" max="18" aria-label="{{label}}" title="{{label}}" {{#unless ../canEdit}}readonly{{/unless}}>
+          <button class="ap-or-value ap-or-mod ap-or-number" style="{{modStyle}}" type="button" data-action="test" data-key="{{key}}" aria-label="Rolar {{label}}: ajuste {{mod}}" title="Ajuste {{mod}} — rolar {{label}}">{{mod}}</button>
+        {{/each}}
+
+        <div class="ap-or-combined ap-or-hp" style="{{paper.field.hp}}">
+          <input type="number" name="system.hp.value" value="{{s.hp.value}}" min="0" aria-label="PV atuais" title="PV atuais" {{#unless canEdit}}readonly{{/unless}}>
+          <span aria-hidden="true">/</span>
+          <input type="number" name="system.hp.max" value="{{s.hp.max}}" min="0" aria-label="PV máximos" title="PV máximos" {{#unless canEdit}}readonly{{/unless}}>
+        </div>
+        <span class="ap-or-value ap-or-vital" style="{{paper.field.ac}}" title="Classe de Armadura calculada">{{s.ac}}</span>
+        <span class="ap-or-value ap-or-vital" style="{{paper.field.bn}}" title="Bônus de nível calculado">+{{s.bn}}</span>
+        <span class="ap-or-value ap-or-vital" style="{{paper.field.movement}}" title="Movimento efetivo">{{s.effectiveMovement}}’</span>
+        {{#each paper.protections}}
+          <button class="ap-or-hit" style="{{rollStyle}}" type="button" data-action="save" data-key="{{key}}" aria-label="Rolar proteção {{label}}" title="Rolar proteção {{label}}"></button>
+          <button class="ap-or-value ap-or-vital" style="{{valueStyle}}" type="button" data-action="save" data-key="{{key}}" aria-label="{{label}} {{value}}, rolar proteção" title="Rolar {{label}} (ajuste {{mod}})">{{value}}</button>
+        {{/each}}
+
+        {{#if canEdit}}
+          <button class="ap-or-hit" type="button" style="{{paper.hit.weapons}}" data-action="addItem" data-types="weapon" aria-label="Adicionar arma" title="Adicionar arma"></button>
+          <button class="ap-or-hit" type="button" style="{{paper.hit.equipment}}" data-action="addItem" data-types="weapon,armor,equipment" aria-label="Adicionar equipamento" title="Adicionar equipamento"></button>
+          <button class="ap-or-hit" type="button" style="{{paper.hit.features}}" data-action="addItem" data-types="feature" aria-label="Adicionar habilidade" title="Adicionar habilidade"></button>
+        {{/if}}
+        {{#each paper.weaponRows}}
+          <button type="button" class="ap-or-row ap-or-weapon" style="{{nameStyle}}" data-action="rollItem" data-id="{{id}}" title="Atacar com {{name}}" aria-label="Atacar com {{name}}">{{name}}</button>
+          <span class="ap-or-value ap-or-table" style="{{attackStyle}}" title="Bônus de ataque de {{name}}">{{attackDisplay}}</span>
+          <span class="ap-or-value ap-or-table" style="{{damageStyle}}" title="Dano de {{name}}">{{detail}}</span>
+          {{#if hasAmmunition}}<input class="ap-or-field ap-or-table" style="{{ammoStyle}}" type="number" data-original-ammo="{{id}}" value="{{ammunition}}" min="0" title="Munição de {{name}}" aria-label="Munição de {{name}}" {{#unless ../canEdit}}readonly{{/unless}}>{{/if}}
+        {{/each}}
+        {{#each paper.equipmentRows}}
+          <button type="button" class="ap-or-row ap-or-entry" style="{{rowStyle}}" data-action="editItem" data-id="{{id}}" title="Abrir {{name}}">{{name}}{{#if showQuantity}} ×{{quantity}}{{/if}}{{#if equipped}} <span aria-label="Equipado">✓</span>{{/if}}</button>
+        {{/each}}
+        {{#each paper.featureRows}}
+          <button type="button" class="ap-or-row ap-or-entry" style="{{rowStyle}}" data-action="shareFeature" data-id="{{id}}" title="Enviar {{name}} ao chat">{{name}}</button>
+        {{/each}}
+        <input class="ap-or-field ap-or-coin" style="{{paper.field.gold}}" type="number" name="system.coins.gold" value="{{s.coins.gold}}" min="0" aria-label="Peças de ouro" title="Peças de ouro" {{#unless canEdit}}readonly{{/unless}}>
+        <input class="ap-or-field ap-or-coin" style="{{paper.field.silver}}" type="number" name="system.coins.silver" value="{{s.coins.silver}}" min="0" aria-label="Peças de prata" title="Peças de prata" {{#unless canEdit}}readonly{{/unless}}>
+        <input class="ap-or-field ap-or-coin" style="{{paper.field.copper}}" type="number" name="system.coins.copper" value="{{s.coins.copper}}" min="0" aria-label="Peças de cobre" title="Peças de cobre" {{#unless canEdit}}readonly{{/unless}}>
+      </div>
+    {{/if}}
+  </section>
+
+  <section class="tab ap-original-panel {{tabs.magic.cssClass}}" data-group="sheet" data-tab="magic">
+    {{#if paper}}
+      {{#if paper.magicControls}}
+      <div class="ap-original-pagination">{{#each paper.magicControls}}<div>
+        <span>{{label}}: {{current}}/{{total}}</span>
+        <button type="button" data-action="originalListPage" data-list="{{kind}}" data-step="-1" {{#unless hasPrevious}}disabled{{/unless}} title="Anterior" aria-label="Página anterior">‹</button>
+        <button type="button" data-action="originalListPage" data-list="{{kind}}" data-step="1" {{#unless hasNext}}disabled{{/unless}} title="Próxima" aria-label="Próxima página">›</button>
+      </div>{{/each}}</div>
+      {{/if}}
+      <div class="ap-original-page" style="{{paper.secondStyle}}">
+        <img class="ap-original-background" src="{{paper.secondURL}}" alt="Ficha de magias original de Arcana Primária" draggable="false">
+        {{#each paper.spellUses}}
+          <input class="ap-or-field ap-or-slot" style="{{maxStyle}}" type="number" name="system.spellUses.{{key}}.max" value="{{max}}" min="0" aria-label="Usos máximos do círculo {{circle}}" title="Usos máximos do círculo {{circle}}" {{#unless ../canEdit}}readonly{{/unless}}>
+          <input class="ap-or-field ap-or-slot" style="{{valueStyle}}" type="number" name="system.spellUses.{{key}}.value" value="{{value}}" min="0" max="{{max}}" aria-label="Usos atuais do círculo {{circle}}" title="Usos atuais do círculo {{circle}}" {{#unless ../canEdit}}readonly{{/unless}}>
+        {{/each}}
+        {{#if canEdit}}<button type="button" class="ap-or-hit" style="{{paper.hit.spells}}" data-action="addItem" data-types="spell" aria-label="Adicionar magia conhecida" title="Adicionar magia conhecida"></button>{{/if}}
+        {{#each paper.spellRows}}
+          <button type="button" class="ap-or-row ap-or-spell {{#if spent}}ap-or-spent{{/if}}" style="{{rowStyle}}" data-action="rollItem" data-id="{{id}}" title="Conjurar {{name}} ({{circle}}º círculo)">{{name}} <small>({{circle}}º círculo)</small></button>
+        {{/each}}
+      </div>
+    {{/if}}
+  </section>
+
+  <section class="tab ap-original-panel ap-original-manager {{tabs.manage.cssClass}}" data-group="sheet" data-tab="manage">
+    <div class="ap-original-manager-head">
+      <img src="{{actor.img}}" alt="Retrato de {{actor.name}}" data-edit="img" title="Alterar retrato">
+      <div><h2>{{actor.name}}</h2><p>Ferramentas complementares da ficha clássica. Os dados são compartilhados com o modelo interativo.</p></div>
+    </div>
+    {{#unless paper}}
+    <h3>Identificação e estatísticas</h3>
+    <div class="ap-original-grid">
+      <label>Nome<input name="name" value="{{actor.name}}" {{#unless canEdit}}readonly{{/unless}}></label>
+      <label>Ancestralidade<input name="system.ancestry" value="{{s.ancestry}}" {{#unless canEdit}}readonly{{/unless}}></label>
+      {{#if funnel}}<label>Ofício<input name="system.profession" value="{{s.profession}}" {{#unless canEdit}}readonly{{/unless}}></label>{{else}}<label>Classe<input name="system.className" value="{{s.className}}" {{#unless canEdit}}readonly{{/unless}}></label>{{/if}}
+      <label>Nível<input type="number" name="system.level" value="{{s.level}}" min="0" {{#unless canEdit}}readonly{{/unless}}></label>
+      <label>XP<input type="number" name="system.xp" value="{{s.xp}}" min="0" {{#unless canEdit}}readonly{{/unless}}></label>
+      <label>PV atuais<input type="number" name="system.hp.value" value="{{s.hp.value}}" min="0" {{#unless canEdit}}readonly{{/unless}}></label>
+      <label>PV máximos<input type="number" name="system.hp.max" value="{{s.hp.max}}" min="0" {{#unless canEdit}}readonly{{/unless}}></label>
+      {{#each attributes}}<label>{{label}}<input type="number" name="system.attributes.{{key}}" value="{{value}}" min="0" max="18" {{#unless ../canEdit}}readonly{{/unless}}></label>{{/each}}
+    </div>
+    {{/unless}}
+    <div class="ap-original-manager-heading"><h3>Inventário</h3>{{#if canEdit}}<button type="button" data-action="addItem" data-types="weapon,armor,equipment"><i class="fa-solid fa-plus"></i> Adicionar</button>{{/if}}</div>
+    <div class="ap-original-manager-list">{{#each inventory}}
+      <div class="ap-original-manager-item">
+        <img src="{{img}}" alt="">
+        <div><strong>{{name}}</strong><small>{{typeLabel}}{{#if detail}} · {{detail}}{{/if}} · {{quantity}} un.</small></div>
+        {{#if ../canEdit}}<button type="button" data-action="toggleEquip" data-id="{{id}}" aria-pressed="{{#if equipped}}true{{else}}false{{/if}}">{{#if equipped}}Equipado{{else}}Equipar{{/if}}</button>{{/if}}
+        {{#if isWeapon}}<button type="button" data-action="rollItem" data-id="{{id}}" title="Atacar"><i class="fa-solid fa-dice-d20"></i></button>{{/if}}
+        <button type="button" data-action="editItem" data-id="{{id}}" title="Abrir {{name}}"><i class="fa-solid fa-pen"></i></button>
+      </div>{{else}}<p>Nenhum equipamento.</p>{{/each}}
+    </div>
+    <div class="ap-original-manager-heading"><h3>Magias</h3>{{#if canEdit}}<button type="button" data-action="addItem" data-types="spell"><i class="fa-solid fa-plus"></i> Adicionar</button>{{/if}}</div>
+    <div class="ap-original-manager-list">{{#each spells}}
+      <div class="ap-original-manager-item">
+        <img src="{{img}}" alt="">
+        <div><strong>{{name}}</strong><small>{{circle}}º círculo{{#if spent}} · Gasta{{/if}}</small></div>
+        <button type="button" data-action="rollItem" data-id="{{id}}">Conjurar</button>
+        <button type="button" data-action="editItem" data-id="{{id}}" title="Abrir {{name}}"><i class="fa-solid fa-pen"></i></button>
+      </div>{{else}}<p>Nenhuma magia.</p>{{/each}}
+    </div>
+    <p class="ap-original-note">Os usos máximos e atuais por círculo da página de magias são registros manuais; a regra de conjuração configurada no mundo continua a mesma.</p>
+    <div class="ap-original-manager-heading"><h3>Habilidades</h3>{{#if canEdit}}<button type="button" data-action="addItem" data-types="feature"><i class="fa-solid fa-plus"></i> Adicionar</button>{{/if}}</div>
+    <div class="ap-original-manager-list">{{#each features}}
+      <div class="ap-original-manager-item">
+        <img src="{{img}}" alt=""><div><strong>{{name}}</strong></div>
+        <button type="button" data-action="shareFeature" data-id="{{id}}" title="Enviar ao chat"><i class="fa-solid fa-comment-dots"></i></button>
+        <button type="button" data-action="editItem" data-id="{{id}}" title="Abrir {{name}}"><i class="fa-solid fa-pen"></i></button>
+      </div>{{else}}<p>Nenhuma habilidade.</p>{{/each}}
+    </div>
+    <h3>Recursos e ajustes</h3>
+    <div class="ap-original-grid">
+      <label>Movimento base (pés)<input type="number" name="system.movement" value="{{s.movement}}" min="0" {{#unless canEdit}}readonly{{/unless}}></label>
+      <label>Modificador de CA<input type="number" name="system.acModifier" value="{{s.acModifier}}" {{#unless canEdit}}readonly{{/unless}}></label>
+      <label>Fortuna<input type="number" name="system.fortune" value="{{s.fortune}}" {{#unless canEdit}}readonly{{/unless}}></label>
+      {{#if magicVariant}}<label>Fadiga mágica<input type="number" name="system.castingFatigue" value="{{s.castingFatigue}}" min="0" {{#unless canEdit}}readonly{{/unless}}></label>{{/if}}
+      <label>Carga em moedas<span>{{s.weight}} / {{s.capacity}}{{#if encumbrance}} — ativa{{/if}}</span></label>
+    </div>
+    {{#if canEdit}}<div class="ap-original-actions">
+      <button type="button" data-action="generate"><i class="fa-solid fa-dice"></i> Gerar atributos e PV</button>
+      <button type="button" data-action="rest">Restaurar magia</button>
+      <button type="button" data-action="adjustHp" data-delta="-1">−1 PV</button>
+      <button type="button" data-action="adjustHp" data-delta="1">+1 PV</button>
+    </div>{{/if}}
+    <h3>Idiomas e histórico</h3>
+    <label>Idiomas<input name="system.languages" value="{{s.languages}}" {{#unless canEdit}}readonly{{/unless}}></label>
+    <textarea name="system.bio" rows="8" aria-label="Histórico e anotações" {{#unless canEdit}}readonly{{/unless}}>{{s.bio}}</textarea>
+  </section>
+</section>

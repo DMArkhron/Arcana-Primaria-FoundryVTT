@@ -20,3 +20,7 @@ Fontes: Guia do Aventureiro v1.1 (pp. 146–147), Tomo Metafísico v1.1, Feitiç
 O logotipo `assets/sheet/official-logo.png` e os arquivos `assets/fonts/benguiat-book.ttf` e `assets/fonts/old-english.ttf` são provenientes do pacote **Logos e Fonts** disponibilizado pelas Edições Arcanas para criadores independentes na página [Recursos](https://arcanaprimaria.com/recursos). Não fazem parte da licença MIT do código; permanecem sujeitos aos direitos dos respectivos titulares. Não foram extraídas ilustrações internas dos livros. Os demais ornamentos desta revisão são artes originais produzidas para a implementação.
 
 @arcanaprimaria · https://arcanaprimaria.com/bem-vindos
+
+## Ficha clássica (0.1.3.9)
+
+O modelo alternativo utiliza o PDF `Arcana Primária Ficha Editável v2.pdf` fornecido pelo mestre, obtido no pacote oficial de fichas das Edições Arcanas. O projeto distribui somente o código de renderização e a ligação dos campos; não inclui o PDF nem seus fundos ilustrados. A arte, marcas e diagramação originais permanecem sob os direitos de seus titulares. O arquivo é armazenado na pasta do mundo para utilização pelos participantes daquela mesa.

@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 0.1.3.9 - 2026-12-04
+
+- Segundo modelo selecionável: ficha clássica, baseada no PDF editável v2 original fornecido pelo mestre.
+- Duas páginas originais, aventureiro e magias, com campos HTML alinhados às coordenadas do formulário, testes, proteções, equipamento, habilidades, ataques e conjuração.
+- Importação única do PDF no mundo, sem redistribuir as ilustrações oficiais no repositório.
+- Registro de munição por arma e de usos máximos/atuais por círculo; a ficha interativa anterior permanece padrão.
+
 ## 0.1.3.8 - 2026-12-04
 
 - Artes em tinta preta de traço expressivo e hachuras orgânicas.

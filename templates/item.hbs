@@ -14,6 +14,7 @@
     <label>Bônus de dano<input type="number" name="system.damageBonus" value="{{s.damageBonus}}"></label>
     <label class="ap-item-check"><input type="checkbox" name="system.useLevelBonus" {{checked s.useLevelBonus}}> Aplicar BN</label>
     <label>Alcance<input name="system.range" value="{{s.range}}"></label>
+    <label>Munição<input type="number" name="system.ammunition" value="{{s.ammunition}}" min="0"></label>
   </div>{{/if}}
   {{#if armor}}<div class="ap-section-heading"><h3>Proteção</h3></div><div class="ap-grid ap-fields">
     <label>CA / bônus de escudo<input type="number" name="system.ac" value="{{s.ac}}"></label><label>Metálica<input type="checkbox" name="system.metal" {{checked s.metal}}></label><label>Escudo<input type="checkbox" name="system.shield" {{checked s.shield}}></label>

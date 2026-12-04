@@ -6,7 +6,7 @@ Arcana Primária é um RPG brasileiro de fantasia Old School criado por Alexandr
 
 - [Site do RPG](https://arcanaprimaria.com/)
 - **Foundry VTT:** V14
-- **Versão:** 0.1.3.4 (protótipo experimental)
+- **Versão:** 0.1.3.9 (protótipo experimental)
 - **Idioma:** Português brasileiro
 
 ## Recursos iniciais
@@ -27,6 +27,17 @@ https://raw.githubusercontent.com/DMArkhron/Arcana-Primaria-FoundryVTT/main/syst
 O endereço do manifesto é permanente. Para atualizar, volte à tela de configuração do Foundry, abra **Sistemas de jogo** e clique em **Verificar atualização** no Arcana Primária. O manifesto aponta para um ZIP versionado de distribuição. Não é necessário desinstalar o sistema nem o mundo.
 
 Para testar as fichas, abra um mundo de Arcana Primária, acesse **Atores → Criar ator** e selecione aventureiro (`character`), funil (`funnel`) ou monstro (`monster`). A ficha nativa é a padrão para os três tipos.
+
+### Modelos de ficha
+
+Para aventureiros e personagens de nível zero, há dois modelos nas configurações de ficha do ator:
+
+- **Arcana Primária - Ficha**: modelo interativo padrão, com as abas desenvolvidas para o Foundry.
+- **Arcana Primária — Ficha clássica (PDF original)**: reprodução visual da ficha editável oficial v2, com as duas páginas originais e campos digitais posicionados pelo AcroForm.
+
+Para configurar o segundo modelo, obtenha gratuitamente o pacote de fichas na [página de recursos de Arcana Primária](https://arcanaprimaria.com/recursos). Extraia o arquivo `Arcana Primária Ficha Editável v2.pdf` (duas páginas). No Foundry, selecione a ficha clássica nas configurações do ator e, como mestre, clique em **Importar PDF**. O arquivo é validado, carregado na pasta do mundo e compartilhado pelos personagens nesse mundo. Não é necessário repetir o processo por personagem. A arte permanece exatamente a do PDF original, sem alterações, e o PDF não está incluído no repositório.
+
+Clique nos nomes de atributos e proteções para rolar, nos títulos de equipamentos e habilidades para adicionar, no nome de uma arma para atacar, em uma magia para conjurar e em uma habilidade para enviar ao chat. O painel Gerenciar mantém as ferramentas que não aparecem nas páginas impressas (inventário completo, retrato, idiomas, anotações, recursos e ajustes). A munição e os usos por círculo são registros editáveis; restaurar magia também repõe os usos até o máximo anotado. Todas as fichas usam o mesmo ator e não exigem conversão de dados.
 
 ### Publicação de atualizações
 
