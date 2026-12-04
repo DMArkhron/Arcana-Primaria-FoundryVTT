@@ -1,10 +1,10 @@
-<section class="ap-sheet ap-item-sheet">
-  <header class="ap-header"><img class="ap-portrait" src="{{item.img}}" data-edit="img" alt="Ícone"><div><span class="ap-kicker">ARCANA PRIMÁRIA ◆ {{typeLabel}}</span><input class="ap-name" name="name" value="{{item.name}}" aria-label="Nome"></div></header>
+<section class="ap-sheet ap-item-sheet ap-item-ledger">
+  <header class="ap-header"><img class="ap-portrait" src="{{item.img}}" data-edit="img" alt="Ícone" title="Alterar imagem"><div><span class="ap-kicker">ARCANA PRIMÁRIA ◆ {{typeLabel}}</span><label>Nome<input class="ap-name" name="name" value="{{item.name}}" aria-label="Nome"></label></div></header>
   <div class="ap-section-heading"><h3>Propriedades</h3></div><div class="ap-grid ap-fields">
     <label>Quantidade<input type="number" name="system.quantity" value="{{s.quantity}}"></label>
     <label>Peso (moedas)<input type="number" name="system.weight" value="{{s.weight}}"></label>
     <label>Preço (PO)<input type="number" name="system.price" value="{{s.price}}"></label>
-    <label>Equipado<input type="checkbox" name="system.equipped" {{checked s.equipped}}></label>
+    <label class="ap-item-check"><input type="checkbox" name="system.equipped" {{checked s.equipped}}> Equipado</label>
     {{#unless weapon}}{{#unless spell}}<label>Alcance<input name="system.range" value="{{s.range}}"></label>{{/unless}}{{/unless}}
   </div>
   {{#if weapon}}<div class="ap-section-heading"><h3>Características da arma</h3></div><div class="ap-grid ap-fields">
@@ -12,7 +12,7 @@
     <label>Tipo de ataque<select name="system.attackType">{{selectOptions attackTypes selected=s.attackType}}</select></label>
     <label>Bônus de ataque<input type="number" name="system.attackBonus" value="{{s.attackBonus}}"></label>
     <label>Bônus de dano<input type="number" name="system.damageBonus" value="{{s.damageBonus}}"></label>
-    <label>Aplicar BN<input type="checkbox" name="system.useLevelBonus" {{checked s.useLevelBonus}}></label>
+    <label class="ap-item-check"><input type="checkbox" name="system.useLevelBonus" {{checked s.useLevelBonus}}> Aplicar BN</label>
     <label>Alcance<input name="system.range" value="{{s.range}}"></label>
   </div>{{/if}}
   {{#if armor}}<div class="ap-section-heading"><h3>Proteção</h3></div><div class="ap-grid ap-fields">

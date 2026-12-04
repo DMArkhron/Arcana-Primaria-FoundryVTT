@@ -51,5 +51,45 @@
 .arcana .ap-paper-sheet:not(.ap-monster) .ap-identity-fields label{grid-column:span 4}
 .arcana .ap-paper-sheet:not(.ap-monster) .ap-identity-fields label:first-child{grid-column:1/-1}
 .arcana .ap-paper-sheet:not(.ap-monster) .ap-identity-fields label.ap-narrow{grid-column:span 2}
+/* 0.1.3.7: full-image portrait and consistent item editor. */
+.arcana .ap-paper-sheet .ap-header{grid-template-columns:minmax(0,1fr) minmax(130px,25%)}
+.arcana .ap-paper-sheet .ap-portrait-frame{width:100%;align-content:start;justify-items:center;align-self:start;padding:5px;min-width:0}
+.arcana .ap-paper-sheet .ap-portrait-frame .ap-portrait{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;background:white;cursor:pointer}
+.arcana .ap-paper-sheet:not(.ap-monster) .ap-identity-fields label:first-child{grid-column:span 4}
+.arcana .ap-paper-sheet .ap-treasury-paper h3{font:700 19px/1.2 Georgia,serif;letter-spacing:.04em}
+.arcana .ap-paper-sheet .ap-currency-line label{font:700 13px/1.2 Georgia,serif;letter-spacing:.04em}
+.arcana .ap-paper-sheet .ap-currency-line input{font:700 18px/1.2 Georgia,serif}
+.arcana .ap-item-ledger{background:white;color:#111;min-height:100%;padding:16px;gap:12px;--ap-ink:#111;--ap-muted:#333;--ap-wash:#fafafa;--ap-rule:#777;--ap-rust:#111;--ap-light:#fff;font:14px/1.4 APBenguiat,Georgia,serif}
+.arcana .ap-item-ledger>*{flex-shrink:0;min-width:0}
+.arcana .ap-item-ledger .ap-header{display:grid;grid-template-columns:94px minmax(0,1fr);align-items:center;gap:14px;border:3px double #111;padding:10px}
+.arcana .ap-item-ledger .ap-portrait{display:block;width:90px;height:90px;object-fit:contain;background:#fff;border:0;box-shadow:none;cursor:pointer}
+.arcana .ap-item-ledger .ap-kicker{display:block;font:700 10px/1.3 Georgia,serif;letter-spacing:.12em;color:#111;border-bottom:1px solid #111;padding-bottom:6px;margin-bottom:8px}
+.arcana .ap-item-ledger .ap-name{font:700 24px/1.2 Georgia,serif!important;height:auto!important;min-height:34px;margin:0;border-bottom:1px solid #111!important}
+.arcana .ap-item-ledger .ap-section-heading{padding:7px 9px;background:#111;color:#fff;border:0}
+.arcana .ap-item-ledger h3{font:400 19px/1.2 APOldEnglish,Georgia,serif;color:#fff;letter-spacing:.03em}
+.arcana .ap-item-ledger .ap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;border:1px solid #444;padding:12px;margin-top:-12px;align-items:end}
+.arcana .ap-item-ledger label{font:700 12px/1.3 Georgia,serif;color:#111;gap:5px}
+.arcana .ap-item-ledger input:not([type=checkbox]),.arcana .ap-item-ledger select{width:100%;height:34px;border:0;border-bottom:1px solid #333;border-radius:0;padding:4px;background:white;color:#111;font:14px/1.2 Georgia,serif}
+.arcana .ap-item-ledger label:has(input[type=checkbox]){display:flex;flex-direction:row;align-items:center;gap:8px;min-height:34px;cursor:pointer}
+.arcana .ap-item-ledger input[type=checkbox]{width:19px;height:19px;flex:none;accent-color:#111;cursor:pointer}
+.arcana .ap-item-ledger .ap-notes{margin-top:-12px;background:white;border:1px solid #444;border-radius:0;color:#111;min-height:180px;padding:12px;line-height:1.6}
+.arcana .ap-item-ledger .ap-footer{position:static;inset:auto;border-top:3px double #111;color:#111;margin-top:3px}
+.arcana .ap-item-ledger button{background:white;border:1px solid #111;color:#111}
+.arcana .ap-item-ledger button:hover{background:#ddd;color:#111}
+/* New engravings: one atlas, individual cells selected by the original decorative image names. */
+.arcana .ap-paper-sheet .ap-margin-piece:is([src$="/rope.png"],[src$="/lantern.png"],[src$="/bottles.png"],[src$="/spider.png"],[src$="/torch.png"],[src$="/grimoire.png"],[src$="/spear-shield.png"],[src$="/dagger.png"],[src$="/axe.png"],[src$="/bat.png"],[src$="/beetle.png"],[src$="/rat.png"]){content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E");width:56px;height:56px!important;background-image:url("../assets/sheet/engraving-atlas.png");background-size:400% 300%;background-repeat:no-repeat;opacity:1;filter:none;object-fit:contain}
+.arcana .ap-paper-sheet .ap-margin-piece[src$="/rope.png"]{background-position:0 0}
+.arcana .ap-paper-sheet .ap-margin-piece[src$="/lantern.png"]{background-position:33.333% 0}
+.arcana .ap-paper-sheet .ap-margin-piece[src$="/bottles.png"]{background-position:66.667% 0}
+.arcana .ap-paper-sheet .ap-margin-piece[src$="/spider.png"]{background-position:100% 0}
+.arcana .ap-paper-sheet .ap-margin-piece[src$="/torch.png"]{background-position:0 50%}
+.arcana .ap-paper-sheet .ap-margin-piece[src$="/grimoire.png"]{background-position:33.333% 50%}
+.arcana .ap-paper-sheet .ap-margin-piece[src$="/spear-shield.png"]{background-position:66.667% 50%}
+.arcana .ap-paper-sheet .ap-margin-piece[src$="/dagger.png"]{background-position:100% 50%}
+.arcana .ap-paper-sheet .ap-margin-piece[src$="/axe.png"]{background-position:0 100%}
+.arcana .ap-paper-sheet .ap-margin-piece[src$="/bat.png"]{background-position:33.333% 100%}
+.arcana .ap-paper-sheet .ap-margin-piece[src$="/beetle.png"]{background-position:66.667% 100%}
+.arcana .ap-paper-sheet .ap-margin-piece[src$="/rat.png"]{background-position:100% 100%}
+@container(max-width:650px){.arcana .ap-paper-sheet .ap-header{grid-template-columns:minmax(0,1fr) minmax(100px,25%)}.arcana .ap-paper-sheet .ap-portrait-frame{width:100%}.arcana .ap-paper-sheet .ap-portrait-frame .ap-portrait{width:100%;height:auto}}
 @container(max-width:650px){.arcana .ap-paper-sheet .ap-attributes{grid-template-columns:repeat(3,minmax(0,1fr))}.arcana .ap-paper-sheet .ap-battle-upper{grid-template-columns:1fr}.arcana .ap-paper-sheet .ap-header{grid-template-columns:minmax(0,1fr) 85px;padding:7px}.arcana .ap-paper-sheet .ap-portrait-frame{width:85px}.arcana .ap-paper-sheet .ap-portrait{width:65px;height:65px}}
 @container(max-width:400px){.arcana .ap-paper-sheet .ap-attributes{grid-template-columns:repeat(2,minmax(0,1fr))}.arcana .ap-paper-sheet .ap-identity-fields{grid-template-columns:repeat(4,minmax(0,1fr))}.arcana .ap-paper-sheet .ap-header{grid-template-columns:minmax(0,1fr) 65px}.arcana .ap-paper-sheet .ap-portrait-frame{width:65px}.arcana .ap-paper-sheet .ap-portrait{width:48px;height:48px}}

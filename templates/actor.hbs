@@ -7,7 +7,6 @@
       <label class="ap-name-field">Nome do aventureiro<input class="ap-name" name="name" value="{{actor.name}}" aria-label="Nome"></label>
       {{#unless monster}}
       <div class="ap-identity-fields">
-        <label>Jogador <input name="system.playerName" value="{{s.playerName}}"></label>
         <label>Ancestralidade <input name="system.ancestry" value="{{s.ancestry}}" list="ap-ancestry-{{actor.id}}"><datalist id="ap-ancestry-{{actor.id}}">{{#each ancestries}}<option value="{{this}}">{{/each}}</datalist></label>
         {{#if funnel}}<label>Ofício<input name="system.profession" value="{{s.profession}}"></label>{{else}}
         <label>Classe<input name="system.className" value="{{s.className}}" list="ap-class-{{actor.id}}"><datalist id="ap-class-{{actor.id}}">{{#each classes}}<option value="{{this}}">{{/each}}</datalist></label>
@@ -28,7 +27,7 @@
       <div class="ap-attributes">{{#each attributes}}<div class="ap-attribute"><button type="button" class="ap-roll-label" data-action="test" data-key="{{key}}" title="Testar {{label}}"><i class="fa-solid fa-dice-d20"></i> {{abbr}}</button><input type="number" name="system.attributes.{{key}}" value="{{value}}" min="0" max="18" aria-label="{{label}}"><strong>{{mod}}</strong><small>{{usage}}</small></div>{{/each}}</div>
 </div>{{/unless}}
         <div class="ap-battle-block"><div class="ap-battle-upper">
-  <div class="ap-vitals ap-combat-emblem ap-shrine"><img class="ap-sword-art ap-axes-art" src="systems/arcana-primaria/assets/sheet/crossed-axes.png" alt="" aria-hidden="true">
+  <div class="ap-vitals ap-combat-emblem ap-shrine">
     <div class="ap-vital ap-health"><span class="ap-caption">PV</span><div class="ap-hp-values"><button type="button" data-action="adjustHp" data-delta="-1" aria-label="Perder 1 PV" title="Perder 1 PV">−</button><input type="number" name="system.hp.value" value="{{s.hp.value}}" aria-label="PV atuais"><span>/</span><input type="number" name="system.hp.max" value="{{s.hp.max}}" aria-label="PV máximos"><button type="button" data-action="adjustHp" data-delta="1" aria-label="Recuperar 1 PV" title="Recuperar 1 PV">+</button></div><div class="ap-health-track" role="progressbar" aria-label="Pontos de vida" aria-valuenow="{{hpPercent}}" aria-valuemin="0" aria-valuemax="100"><div style="width:{{hpPercent}}%"></div></div></div>
     <div class="ap-vital ap-ac"><span class="ap-caption">CA</span>{{#if monster}}<input type="number" name="system.ac" value="{{s.ac}}" aria-label="Classe de Armadura">{{else}}<strong>{{s.ac}}</strong>{{/if}}<small>Armadura</small></div>
     <div class="ap-vital ap-bn"><span class="ap-caption">BN</span>{{#if monster}}<input type="number" name="system.bn" value="{{s.bn}}" aria-label="Bônus de Nível">{{else}}<strong>+{{s.bn}}</strong>{{/if}}<small>Bônus de nível</small></div>

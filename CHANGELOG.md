@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.1.3.7 - 2026-12-04
+
+- Retrato integral com proporção preservada, sem campo Jogador e sem machado no movimento.
+- Tipografia de riquezas revisada e editores de itens monocromáticos com controles reorganizados.
+
 ## 0.1.3.6 - 2026-12-04
 
 - Ilustrações restauradas em tinta preta, sem opacidade artificial.
