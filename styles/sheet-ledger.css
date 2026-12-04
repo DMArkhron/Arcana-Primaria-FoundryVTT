@@ -93,3 +93,32 @@
 @container(max-width:650px){.arcana .ap-paper-sheet .ap-header{grid-template-columns:minmax(0,1fr) minmax(100px,25%)}.arcana .ap-paper-sheet .ap-portrait-frame{width:100%}.arcana .ap-paper-sheet .ap-portrait-frame .ap-portrait{width:100%;height:auto}}
 @container(max-width:650px){.arcana .ap-paper-sheet .ap-attributes{grid-template-columns:repeat(3,minmax(0,1fr))}.arcana .ap-paper-sheet .ap-battle-upper{grid-template-columns:1fr}.arcana .ap-paper-sheet .ap-header{grid-template-columns:minmax(0,1fr) 85px;padding:7px}.arcana .ap-paper-sheet .ap-portrait-frame{width:85px}.arcana .ap-paper-sheet .ap-portrait{width:65px;height:65px}}
 @container(max-width:400px){.arcana .ap-paper-sheet .ap-attributes{grid-template-columns:repeat(2,minmax(0,1fr))}.arcana .ap-paper-sheet .ap-identity-fields{grid-template-columns:repeat(4,minmax(0,1fr))}.arcana .ap-paper-sheet .ap-header{grid-template-columns:minmax(0,1fr) 65px}.arcana .ap-paper-sheet .ap-portrait-frame{width:65px}.arcana .ap-paper-sheet .ap-portrait{width:48px;height:48px}}
+
+/* 0.1.3.8 — navigation as an illustrated chapter index, not an application toolbar. */
+.arcana .ap-paper-sheet .ap-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:0 0 6px;border:0;background:url("../assets/sheet/ink-rule.png") bottom/100% 4px no-repeat;overflow:visible}
+.arcana .ap-paper-sheet .ap-tab-link{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:66px;padding:6px 2px 9px;border:1px solid transparent;border-bottom:2px solid #333;background:#fff;color:#111;font:700 12px/1.15 APBenguiat,Georgia,serif;letter-spacing:.015em;text-decoration:none;transition:background .12s}
+.arcana .ap-paper-sheet .ap-tab-link i{display:none}
+.arcana .ap-paper-sheet .ap-tab-link::before{content:"";display:block;width:31px;height:31px;background:var(--ap-tab-art) center/contain no-repeat;pointer-events:none}
+.arcana .ap-paper-sheet .ap-tab-link[data-tab="overview"]{--ap-tab-art:url("../assets/sheet/helmet.png")}
+.arcana .ap-paper-sheet .ap-tab-link[data-tab="inventory"]{--ap-tab-art:url("../assets/sheet/backpack.png")}
+.arcana .ap-paper-sheet .ap-tab-link[data-tab="magic"]{--ap-tab-art:url("../assets/sheet/grimoire.png")}
+.arcana .ap-paper-sheet .ap-tab-link[data-tab="features"]{--ap-tab-art:url("../assets/sheet/crossed-swords.png")}
+.arcana .ap-paper-sheet .ap-tab-link[data-tab="notes"]{--ap-tab-art:url("../assets/sheet/inkwell.png")}
+.arcana .ap-paper-sheet .ap-tab-link[data-tab="settings"]{--ap-tab-art:url("../assets/sheet/lantern.png")}
+.arcana .ap-paper-sheet .ap-tab-link:hover{color:#111;background:#f3f3f3;border-color:#777}
+.arcana .ap-paper-sheet .ap-tab-link.active{color:#111;background:#fff;border:1px solid #111;border-bottom:4px double #111;font-weight:700}
+.arcana .ap-paper-sheet .ap-tab-link.active::after{content:"◆";position:absolute;bottom:-9px;left:50%;translate:-50% 0;background:white;font:10px/1 Georgia,serif;padding:0 3px;color:#111}
+.arcana .ap-paper-sheet .ap-paper-frame{grid-template-columns:minmax(0,1fr) 65px;gap:10px;min-height:270px;border-width:17px 22px 19px}
+.arcana .ap-paper-sheet .ap-paper-content{gap:13px}
+.arcana .ap-paper-sheet .ap-art-margin{gap:18px;padding-top:8px;align-items:center;justify-content:space-around}
+.arcana .ap-paper-sheet .ap-margin-piece{max-width:65px}
+.arcana .ap-paper-sheet .ap-section-heading{padding:6px 0 10px;align-items:center;background:url("../assets/sheet/ink-rule.png") bottom/100% 4px no-repeat}
+.arcana .ap-paper-sheet .ap-section-heading h3{font:400 22px/1.15 APOldEnglish,Georgia,serif;letter-spacing:.02em;color:#111}
+.arcana .ap-paper-sheet .ap-section-heading button{border:1px solid #111;background:#fff;color:#111;border-radius:0;font:700 12px/1.2 Georgia,serif;padding:5px 9px}
+.arcana .ap-paper-sheet .ap-section-heading button:hover{background:#111;color:white}
+.arcana .ap-paper-sheet .ap-item-table{display:flex;flex-direction:column;gap:3px}
+.arcana .ap-paper-sheet .ap-item{min-height:48px;padding:6px 2px 9px}
+.arcana .ap-paper-sheet .ap-item-name{font:700 14px/1.3 APBenguiat,Georgia,serif}
+.arcana .ap-paper-sheet .ap-item-name small{font:11px/1.35 Georgia,serif;color:#333}
+.arcana .ap-paper-sheet .ap-item button{border-radius:0}
+@container(max-width:540px){.arcana .ap-paper-sheet .ap-tabs{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:7px}.arcana .ap-paper-sheet .ap-tab-link{min-height:52px}.arcana .ap-paper-sheet .ap-tab-link::before{width:24px;height:24px}.arcana .ap-paper-sheet .ap-paper-frame{grid-template-columns:1fr}.arcana .ap-paper-sheet .ap-art-margin{display:none}}

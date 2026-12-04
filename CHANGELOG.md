@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.1.3.8 - 2026-12-04
+
+- Artes em tinta preta de traço expressivo e hachuras orgânicas.
+- Abas reformuladas como índice ilustrado e seções internas com hierarquia visual consistente.
+
 ## 0.1.3.7 - 2026-12-04
 
 - Retrato integral com proporção preservada, sem campo Jogador e sem machado no movimento.
