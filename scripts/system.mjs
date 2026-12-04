@@ -24,7 +24,7 @@ async function spellCard(actor,item,details={}){
  });
 }
 class ArcanaSheet extends HandlebarsApplicationMixin(ActorSheetV2){
- static DEFAULT_OPTIONS={classes:['arcana','actor'],position:{width:820,height:720},form:{submitOnChange:true},actions:{test:ArcanaSheet.test,save:ArcanaSheet.save,rollItem:ArcanaSheet.rollItem,editItem:ArcanaSheet.editItem,addItem:ArcanaSheet.addItem,generate:ArcanaSheet.generate,morale:ArcanaSheet.morale,rest:ArcanaSheet.rest}};
+ static DEFAULT_OPTIONS={classes:['arcana','actor'],position:{width:850,height:720},form:{submitOnChange:true},actions:{test:ArcanaSheet.test,save:ArcanaSheet.save,rollItem:ArcanaSheet.rollItem,editItem:ArcanaSheet.editItem,addItem:ArcanaSheet.addItem,generate:ArcanaSheet.generate,morale:ArcanaSheet.morale,rest:ArcanaSheet.rest}};
  static TABS={sheet:{initial:'overview',tabs:[{id:'overview',label:'Ficha',icon:'fa-solid fa-scroll'},{id:'inventory',label:'Inventário',icon:'fa-solid fa-suitcase'},{id:'magic',label:'Magias',icon:'fa-solid fa-book-open'},{id:'features',label:'Habilidades',icon:'fa-solid fa-star'},{id:'notes',label:'Anotações',icon:'fa-solid fa-feather-pointed'}]}};
  static PARTS={main:{template:'systems/arcana-primaria/templates/actor.hbs'}};
  async _prepareContext(options){
