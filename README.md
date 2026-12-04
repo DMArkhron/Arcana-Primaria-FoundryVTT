@@ -6,7 +6,7 @@ Arcana Primária é um RPG brasileiro de fantasia Old School criado por Alexandr
 
 - [Site do RPG](https://arcanaprimaria.com/)
 - **Foundry VTT:** V14
-- **Versão:** 0.1.3 (protótipo experimental)
+- **Versão:** 0.1.3.1 (protótipo experimental)
 - **Idioma:** Português brasileiro
 
 ## Recursos iniciais
@@ -30,8 +30,8 @@ Para testar as fichas, abra um mundo de Arcana Primária, acesse **Atores → Cr
 
 ### Publicação de atualizações
 
-1. Use versões crescentes no formato `MAJOR.MINOR.PATCH`.
-2. Prepare os arquivos e o `system.json`, com `download` apontando para o ZIP da branch `release-X.Y.Z`.
+1. Use versões incrementais dentro do marco ativo (`0.1.3.x`). A mudança para `0.1.4` depende de autorização expressa do mantenedor.
+2. Prepare os arquivos e o `system.json`, com `download` apontando para o ZIP da branch `release-<versão>`.
 3. Crie a branch de distribuição e confirme que seu manifesto contém a nova versão e o mesmo URL de download.
 4. Só depois publique esse manifesto na branch `main` para disponibilizar a atualização no Foundry.
 
