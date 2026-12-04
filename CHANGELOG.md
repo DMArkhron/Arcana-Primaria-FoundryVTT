@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 0.1.3.2 — 2026-12-04
+
+- Nova composição da aba Ficha: atributos, emblema de combate, proteções e equipamentos equipados.
+- Ornamentos originais em PNG separados: espadas cruzadas, coluna de pedra e pergaminho.
+- Recursos e ajustes em aba própria, após Anotações.
+- Ataque e dano reunidos num único card de chat, com dados nativos e tratamento de críticos preservado.
+
 ## 0.1.3.1 — 2026-12-04
 
 - Identidade visual monocromática em estilo de ficha Old School, com fundo branco e linhas em tinta preta.

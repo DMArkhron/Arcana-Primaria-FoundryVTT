@@ -1,0 +1,10 @@
+<article class="ap-spell-card ap-attack-card">
+  <header class="ap-card-ribbon"><span>Arcana Primária</span><span>Ataque</span></header>
+  <div class="ap-card-title"><img src="{{img}}" alt=""><div><h3>{{name}}</h3><small>{{caster}}</small></div></div>
+  {{#if critical}}<div class="ap-card-status ap-card-success">Acerto crítico</div>{{/if}}
+  {{#if fumble}}<div class="ap-card-status ap-card-failed">Falha crítica · Sem dano</div>{{/if}}
+  <div class="ap-card-check {{#unless hasDamage}}ap-attack-single{{/unless}}">
+    <section><small>Ataque</small>{{{attackHtml}}}</section>
+    {{#if hasDamage}}<section><small>Dano{{#if critical}} crítico{{/if}}</small>{{{damageHtml}}}</section>{{/if}}
+  </div>
+</article>

@@ -1,11 +1,13 @@
-<section class="ap-sheet ap-actor ap-codex {{#if monster}}ap-monster{{/if}}">
+<section class="ap-sheet ap-actor ap-engraved {{#if monster}}ap-monster{{/if}}">
+  <div class="ap-scroll-title"><img src="systems/arcana-primaria/assets/sheet/scroll-banner.png" alt="" aria-hidden="true"><h2>Arcana Primária</h2></div>
   <header class="ap-header">
-    <div class="ap-portrait-frame"><img class="ap-portrait" src="{{actor.img}}" data-edit="img" alt="Retrato de {{actor.name}}"><span>ARCANA PRIMÁRIA</span></div>
+    <div class="ap-portrait-frame"><img class="ap-portrait" src="{{actor.img}}" data-edit="img" alt="Retrato de {{actor.name}}"></div>
     <div class="ap-identity">
       <span class="ap-kicker">{{#if monster}}BESTIÁRIO{{else}}{{#if funnel}}FUNIL · NÍVEL ZERO{{else}}FICHA DE AVENTUREIRO{{/if}}{{/if}}</span>
       <input class="ap-name" name="name" value="{{actor.name}}" aria-label="Nome">
       {{#unless monster}}
       <div class="ap-identity-fields">
+        <label>Jogador <input name="system.playerName" value="{{s.playerName}}"></label>
         <label>Ancestralidade <input name="system.ancestry" value="{{s.ancestry}}" list="ap-ancestry-{{actor.id}}"><datalist id="ap-ancestry-{{actor.id}}">{{#each ancestries}}<option value="{{this}}">{{/each}}</datalist></label>
         {{#if funnel}}<label>Ofício<input name="system.profession" value="{{s.profession}}"></label>{{else}}
         <label>Classe<input name="system.className" value="{{s.className}}" list="ap-class-{{actor.id}}"><datalist id="ap-class-{{actor.id}}">{{#each classes}}<option value="{{this}}">{{/each}}</datalist></label>
@@ -15,34 +17,37 @@
       </div>{{else}}<div class="ap-identity-fields"><label>Tamanho<input name="system.size" value="{{s.size}}"></label><label>Dados de vida<input name="system.hd" value="{{s.hd}}"></label><label>Visão<input name="system.vision" value="{{s.vision}}"></label></div>{{/unless}}
     </div>
   </header>
-  <div class="ap-workspace">
-    <aside class="ap-stat-column" aria-label="Atributos e proteções">
-      {{#unless monster}}<div class="ap-section-heading"><h3>Atributos</h3><small>Clique no atributo para testar</small></div>
-      <div class="ap-attributes">{{#each attributes}}<div class="ap-attribute"><button type="button" class="ap-roll-label" data-action="test" data-key="{{key}}" title="Testar {{label}}"><i class="fa-solid fa-dice-d20"></i> {{abbr}}</button><input type="number" name="system.attributes.{{key}}" value="{{value}}" min="0" max="18" aria-label="{{label}}"><strong>{{mod}}</strong><small>{{label}}</small></div>{{/each}}</div>{{/unless}}
-      <div class="ap-section-heading"><h3>Jogadas de proteção</h3><small>Clique para rolar</small></div>
-      <div class="ap-protections">{{#each protections}}<div class="ap-protection"><button type="button" class="ap-roll-label" data-action="save" data-key="{{key}}"><i class="fa-solid fa-dice-d20"></i> {{label}}</button>{{#if ../monster}}<input type="number" name="system.saves.{{key}}" value="{{value}}" aria-label="CD {{label}}">{{else}}<strong>{{value}}</strong><small>Ajuste {{mod}}</small>{{/if}}</div>{{/each}}</div>
-
-    </aside>
-    <main class="ap-main-column">
-  <div class="ap-vitals">
-    <div class="ap-vital ap-health"><span class="ap-caption">Pontos de vida</span><div class="ap-hp-values"><input type="number" name="system.hp.value" value="{{s.hp.value}}" aria-label="PV atuais"><span>/</span><input type="number" name="system.hp.max" value="{{s.hp.max}}" aria-label="PV máximos"></div><div class="ap-health-track" aria-label="Vida {{hpPercent}}%"><div style="width:{{hpPercent}}%"></div></div></div>
-    <div class="ap-vital"><span class="ap-caption">CA</span>{{#if monster}}<input type="number" name="system.ac" value="{{s.ac}}" aria-label="Classe de Armadura">{{else}}<strong>{{s.ac}}</strong>{{/if}}<small>Armadura</small></div>
-    <div class="ap-vital"><span class="ap-caption">BN</span>{{#if monster}}<input type="number" name="system.bn" value="{{s.bn}}" aria-label="Bônus de Nível">{{else}}<strong>+{{s.bn}}</strong>{{/if}}<small>Bônus de nível</small></div>
-    <div class="ap-vital"><span class="ap-caption">Movimento</span><strong>{{#if monster}}{{s.movement}}{{else}}{{s.effectiveMovement}}{{/if}}′</strong><small>por rodada</small></div>
-  </div>
   <nav class="ap-tabs tabs" data-group="sheet" aria-label="Seções da ficha">
     {{#each tabs as |tab|}}<a class="ap-tab-link {{tab.cssClass}}" data-action="tab" data-group="sheet" data-tab="{{tab.id}}"><i class="{{tab.icon}}" aria-hidden="true"></i><span>{{tab.label}}</span></a>{{/each}}
   </nav>
+
   <div class="ap-tab-body">
     <section class="tab ap-panel {{tabs.overview.cssClass}}" data-group="sheet" data-tab="overview">
-      {{#if monster}}
-        <div class="ap-section-heading"><h3>Estatísticas do antagonista</h3></div>
-        <div class="ap-grid ap-fields"><label>Iniciativa<input type="number" name="system.initiative" value="{{s.initiative}}"></label><label>Ataques por rodada<input type="number" name="system.attacks" value="{{s.attacks}}"></label><label>Movimento (pés)<input type="number" name="system.movement" value="{{s.movement}}"></label><label>XP<input type="number" name="system.xp" value="{{s.xp}}"></label><label>Moral<input type="number" name="system.morale" value="{{s.morale}}"></label><button type="button" data-action="morale"><i class="fa-solid fa-dice"></i> Rolar moral</button><label class="ap-wide">Tesouro<input name="system.treasure" value="{{s.treasure}}"></label></div>
-      {{else}}
-        <div class="ap-section-heading"><h3>Recursos e ajustes</h3><small>Dados do aventureiro</small></div>
-        <div class="ap-grid ap-fields"><label>Fortuna<input type="number" name="system.fortune" value="{{s.fortune}}"></label><label>Movimento base (pés)<input type="number" name="system.movement" value="{{s.movement}}"></label><label>Modificador de CA<input type="number" name="system.acModifier" value="{{s.acModifier}}"></label></div>
-        <div class="ap-actions"><button type="button" data-action="generate"><i class="fa-solid fa-dice"></i> Rolar atributos, PV{{#unless funnel}} e ouro{{/unless}}</button></div>
-      {{/if}}
+      <div class="ap-engraved-grid">
+        {{#unless monster}}<div class="ap-attribute-block">      {{#unless monster}}
+      <div class="ap-attributes">{{#each attributes}}<div class="ap-attribute"><button type="button" class="ap-roll-label" data-action="test" data-key="{{key}}" title="Testar {{label}}"><i class="fa-solid fa-dice-d20"></i> {{abbr}}</button><input type="number" name="system.attributes.{{key}}" value="{{value}}" min="0" max="18" aria-label="{{label}}"><strong>{{mod}}</strong><small>{{usage}}</small></div>{{/each}}</div>{{/unless}}
+</div>{{/unless}}
+        <div class="ap-battle-block"><div class="ap-battle-upper">
+  <div class="ap-vitals ap-combat-emblem"><img class="ap-sword-art" src="systems/arcana-primaria/assets/sheet/crossed-swords.png" alt="" aria-hidden="true">
+    <div class="ap-vital ap-health"><span class="ap-caption">PV</span><div class="ap-hp-values"><input type="number" name="system.hp.value" value="{{s.hp.value}}" aria-label="PV atuais"><span>/</span><input type="number" name="system.hp.max" value="{{s.hp.max}}" aria-label="PV máximos"></div><div class="ap-health-track" aria-label="Vida {{hpPercent}}%"><div style="width:{{hpPercent}}%"></div></div></div>
+    <div class="ap-vital ap-ac"><span class="ap-caption">CA</span>{{#if monster}}<input type="number" name="system.ac" value="{{s.ac}}" aria-label="Classe de Armadura">{{else}}<strong>{{s.ac}}</strong>{{/if}}<small>Armadura</small></div>
+    <div class="ap-vital ap-bn"><span class="ap-caption">BN</span>{{#if monster}}<input type="number" name="system.bn" value="{{s.bn}}" aria-label="Bônus de Nível">{{else}}<strong>+{{s.bn}}</strong>{{/if}}<small>Bônus de nível</small></div>
+    <div class="ap-vital ap-mov"><span class="ap-caption">MOV</span><strong>{{#if monster}}{{s.movement}}{{else}}{{s.effectiveMovement}}{{/if}}′</strong><small>por rodada</small></div>
+  </div>
+
+          <div class="ap-protection-block">      
+      <div class="ap-protections">{{#each protections}}<div class="ap-protection"><button type="button" class="ap-roll-label" data-action="save" data-key="{{key}}"><i class="fa-solid fa-dice-d20"></i> {{label}}</button>{{#if ../monster}}<input type="number" name="system.saves.{{key}}" value="{{value}}" aria-label="CD {{label}}">{{else}}<strong>{{value}}</strong><small>Ajuste {{mod}}</small>{{/if}}</div>{{/each}}</div>
+</div>
+        </div>
+      <div class="ap-section-heading ap-equipment-heading"><h3>Equipamentos equipados</h3><small>Marque os itens no inventário</small></div>
+      <div class="ap-equipped-table">
+        <div class="ap-equip-row ap-equip-head"><span>Equipamento</span><span>ATQ</span><span>Dano / CA</span><span>Qtd.</span><span></span></div>
+        {{#each equippedItems}}
+        <div class="ap-equip-row" data-item-id="{{id}}"><button type="button" class="ap-equip-name" data-action="editItem" data-id="{{id}}"><img src="{{img}}" alt=""><span>{{name}}</span></button><span>{{attackDisplay}}</span><span>{{detail}}</span><span>{{quantity}}</span>{{#if isWeapon}}<button type="button" data-action="rollItem" data-id="{{id}}" title="Atacar com {{name}}"><i class="fa-solid fa-dice-d20"></i></button>{{else}}<button type="button" data-action="editItem" data-id="{{id}}" title="Editar"><i class="fa-solid fa-pen"></i></button>{{/if}}</div>
+        {{else}}<p class="ap-empty">Nenhum equipamento marcado como equipado.</p>{{/each}}
+      </div>
+        </div>
+      </div>
     </section>
     <section class="tab ap-panel {{tabs.inventory.cssClass}}" data-group="sheet" data-tab="inventory">
       {{#unless monster}}<div class="ap-section-heading"><h3>Riquezas e carga</h3></div><div class="ap-grid ap-fields"><label>PO<input type="number" name="system.coins.gold" value="{{s.coins.gold}}"></label><label>PP<input type="number" name="system.coins.silver" value="{{s.coins.silver}}"></label><label>PC<input type="number" name="system.coins.copper" value="{{s.coins.copper}}"></label><div class="ap-readout"><label>Carga em moedas</label><strong>{{s.weight}} / {{s.capacity}}</strong><small>{{#if encumbrance}}Regra de carga ativa{{else}}Regra de carga opcional inativa{{/if}}</small></div></div>{{/unless}}
@@ -60,8 +65,17 @@
     <section class="tab ap-panel {{tabs.notes.cssClass}}" data-group="sheet" data-tab="notes">
       <div class="ap-section-heading"><h3>Histórico e anotações</h3></div><textarea class="ap-notes" name="system.bio" rows="12" placeholder="A história ainda está sendo escrita...">{{s.bio}}</textarea>{{#unless monster}}<div class="ap-section-heading"><h3>Idiomas</h3></div><input name="system.languages" value="{{s.languages}}" placeholder="Comum e outros idiomas">{{/unless}}
     </section>
-  </div>
-    </main>
+
+    <section class="tab ap-panel {{tabs.settings.cssClass}}" data-group="sheet" data-tab="settings">
+      {{#if monster}}
+        <div class="ap-section-heading"><h3>Estatísticas do antagonista</h3></div>
+        <div class="ap-grid ap-fields"><label>Iniciativa<input type="number" name="system.initiative" value="{{s.initiative}}"></label><label>Ataques por rodada<input type="number" name="system.attacks" value="{{s.attacks}}"></label><label>Movimento (pés)<input type="number" name="system.movement" value="{{s.movement}}"></label><label>XP<input type="number" name="system.xp" value="{{s.xp}}"></label><label>Moral<input type="number" name="system.morale" value="{{s.morale}}"></label><button type="button" data-action="morale"><i class="fa-solid fa-dice"></i> Rolar moral</button><label class="ap-wide">Tesouro<input name="system.treasure" value="{{s.treasure}}"></label></div>
+      {{else}}
+        <div class="ap-section-heading"><h3>Recursos e ajustes</h3><small>Dados do aventureiro</small></div>
+        <div class="ap-grid ap-fields"><label>Fortuna<input type="number" name="system.fortune" value="{{s.fortune}}"></label><label>Movimento base (pés)<input type="number" name="system.movement" value="{{s.movement}}"></label><label>Modificador de CA<input type="number" name="system.acModifier" value="{{s.acModifier}}"></label></div>
+        <div class="ap-actions"><button type="button" data-action="generate"><i class="fa-solid fa-dice"></i> Rolar atributos, PV{{#unless funnel}} e ouro{{/unless}}</button></div>
+      {{/if}}
+    </section>
   </div>
   <footer class="ap-footer"><span>ARCANA PRIMÁRIA</span><span>◆</span><span>{{#if monster}}Bestiário{{else}}{{#if funnel}}Funil{{else}}Ficha de aventureiro{{/if}}{{/if}}</span></footer>
 </section>

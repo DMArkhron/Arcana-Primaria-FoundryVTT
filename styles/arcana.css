@@ -181,3 +181,83 @@
   .arcana .ap-codex .ap-portrait-frame {flex-basis:72px;}
   .arcana .ap-codex .ap-portrait {width:60px;height:60px;}
 }
+
+/* 0.1.3.2 – illustrated engraved sheet. All decorative PNGs are independent. */
+.arcana .ap-engraved {
+ --ap-paper:#fff;--ap-light:#fff;--ap-ink:#151515;--ap-rust:#151515;--ap-rule:#888;--ap-muted:#454545;--ap-wash:#eee;--ap-green:#222;
+ background:#fff url("../assets/sheet/stone-column.png") left 6px top 72px / 28px auto repeat-y;
+ position:relative;padding:10px 42px 16px;gap:8px;min-height:100%;container-type:inline-size;
+}
+.arcana .ap-engraved::after{content:"";position:absolute;inset:72px 6px 0 auto;width:28px;background:url("../assets/sheet/stone-column.png") top center / 28px auto repeat-y;transform:scaleX(-1);pointer-events:none}
+.arcana .ap-engraved .ap-scroll-title {position:relative;height:58px;display:grid;place-items:center;isolation:isolate}
+.arcana .ap-engraved .ap-scroll-title img{position:absolute;width:min(100%,490px);height:56px;object-fit:fill;z-index:-1;border:0;pointer-events:none}
+.arcana .ap-engraved h2{font:bold 30px/1 Georgia,serif;letter-spacing:.025em;border:0;margin:0;color:#171717;text-shadow:none}
+.arcana .ap-engraved .ap-header{gap:10px;align-items:center;border-bottom:3px double #111;padding:0 0 7px}
+.arcana .ap-engraved .ap-portrait-frame{flex:0 0 65px}
+.arcana .ap-engraved .ap-portrait{width:64px;height:64px;border:1px solid #111;box-shadow:none;background:#eee}
+.arcana .ap-engraved .ap-kicker{font:700 9px/1.2 Georgia,serif;letter-spacing:.14em;color:#333}
+.arcana .ap-engraved .ap-name{height:28px!important;font-size:24px!important;margin:0 0 4px;border-bottom:1px solid #111!important}
+.arcana .ap-engraved .ap-identity-fields{gap:6px;flex-wrap:wrap}
+.arcana .ap-engraved .ap-identity-fields label{flex:1 1 105px}
+.arcana .ap-engraved .ap-identity-fields .ap-narrow{flex:0 0 48px}
+.arcana .ap-engraved label{color:#222;font-size:10px;letter-spacing:.05em}
+.arcana .ap-engraved input,.arcana .ap-engraved textarea,.arcana .ap-engraved select{border:1px solid #999;border-radius:0;background:#fff;color:#111}
+.arcana .ap-engraved .ap-identity-fields input{height:25px;font-size:13px}
+.arcana .ap-engraved .ap-tabs{background:#fff;border:0;border-bottom:2px solid #111;border-radius:0;gap:2px}
+.arcana .ap-engraved .ap-tab-link{border:1px solid #111;border-bottom:0;padding:7px 3px;font-size:11px;gap:4px}
+.arcana .ap-engraved .ap-tab-link.active,.arcana .ap-engraved .ap-tab-link:hover{color:#fff;background:#111;border-bottom-color:#111}
+.arcana .ap-engraved .ap-engraved-grid{display:grid;grid-template-columns:minmax(220px,34%) minmax(0,1fr);gap:5px;align-items:stretch;border:2px solid #111;background:#fff}
+.arcana .ap-engraved.ap-monster .ap-engraved-grid{grid-template-columns:1fr}
+.arcana .ap-engraved .ap-attribute-block{min-width:0;border-right:2px solid #111}
+.arcana .ap-engraved .ap-attributes{display:flex;flex-direction:column;gap:0;height:100%}
+.arcana .ap-engraved .ap-attribute{display:grid;grid-template-columns:48px minmax(50px,1fr) 36px minmax(60px,1fr);align-items:center;flex:1;min-height:52px;border:0;border-bottom:1px solid #111;padding:4px 5px;gap:4px;text-align:center}
+.arcana .ap-engraved .ap-attribute:last-child{border-bottom:0}
+.arcana .ap-engraved .ap-attribute .ap-roll-label{font:bold 15px Georgia,serif;letter-spacing:.03em;border:0;background:#fff;color:#111;padding:3px 0}
+.arcana .ap-engraved .ap-attribute .ap-roll-label i{display:none}
+.arcana .ap-engraved .ap-attribute .ap-roll-label:hover{background:#111;color:white}
+.arcana .ap-engraved .ap-attribute input{font:bold 22px Georgia,serif;height:37px;border:0;border-bottom:1px solid #111}
+.arcana .ap-engraved .ap-attribute strong{font:bold 17px Georgia,serif;border:0;border-left:1px solid #111;padding:6px 0}
+.arcana .ap-engraved .ap-attribute small{font:700 9px/1.25 Georgia,serif;text-transform:uppercase;color:#111;white-space:normal}
+.arcana .ap-engraved .ap-battle-block{display:flex;flex-direction:column;min-width:0}
+.arcana .ap-engraved .ap-battle-upper{display:grid;grid-template-columns:minmax(0,1fr) minmax(88px,25%);min-height:200px}
+.arcana .ap-engraved .ap-combat-emblem{isolation:isolate;position:relative;display:grid;grid-template-columns:1fr 1.15fr 1fr;grid-template-rows:auto 95px auto;gap:0;align-items:center;border:0;padding:5px}
+.arcana .ap-engraved .ap-sword-art{position:absolute;z-index:-1;left:50%;top:50%;width:77%;height:80%;transform:translate(-50%,-50%);object-fit:contain;border:0;opacity:.78;pointer-events:none}
+.arcana .ap-engraved .ap-combat-emblem .ap-vital{background:rgba(255,255,255,.93);border:0;padding:3px;min-width:0;gap:1px}
+.arcana .ap-engraved .ap-health{grid-column:1/-1;grid-row:1;justify-self:center;width:min(100%,160px)}
+.arcana .ap-engraved .ap-ac{grid-column:1;grid-row:2;align-self:center;justify-self:start;width:65px}
+.arcana .ap-engraved .ap-bn{grid-column:3;grid-row:2;align-self:center;justify-self:end;width:65px}
+.arcana .ap-engraved .ap-mov{grid-column:2;grid-row:3;align-self:end}
+.arcana .ap-engraved .ap-caption{font:bold 14px Georgia,serif;color:#111;letter-spacing:.07em}
+.arcana .ap-engraved .ap-vital strong,.arcana .ap-engraved .ap-vital>input{font:bold 23px Georgia,serif}
+.arcana .ap-engraved .ap-vital small{font-size:9px}
+.arcana .ap-engraved .ap-hp-values input{height:26px;font-size:19px}
+.arcana .ap-engraved .ap-protection-block{border-left:2px solid #111}
+.arcana .ap-engraved .ap-protections{display:flex;flex-direction:column;gap:0;height:100%}
+.arcana .ap-engraved .ap-protection{flex:1;border:0;border-bottom:1px solid #111;padding:0;gap:4px;justify-content:space-between}
+.arcana .ap-engraved .ap-protection:last-child{border:0}
+.arcana .ap-engraved .ap-protection .ap-roll-label{border-radius:0;font:bold 11px Georgia,serif;letter-spacing:.12em;text-transform:uppercase;background:#111;color:white;border:0}
+.arcana .ap-engraved .ap-protection strong{font:bold 24px Georgia,serif}
+.arcana .ap-engraved .ap-protection small{padding-bottom:5px}
+.arcana .ap-engraved .ap-equipment-heading{border-top:2px solid #111;border-bottom:0;padding:6px 5px 3px}
+.arcana .ap-engraved .ap-equipment-heading h3{font-size:13px}
+.arcana .ap-engraved .ap-equipment-heading small{font-size:9px}
+.arcana .ap-engraved .ap-equipped-table{border-top:1px solid #111;flex:1;min-width:0}
+.arcana .ap-engraved .ap-equip-row{display:grid;grid-template-columns:minmax(0,1fr) 38px 69px 35px 28px;align-items:center;min-height:30px;border-bottom:1px solid #111;text-align:center;font-size:12px}
+.arcana .ap-engraved .ap-equip-row>*{min-width:0;padding:3px;border-right:1px solid #aaa}
+.arcana .ap-engraved .ap-equip-row>*:last-child{border-right:0}
+.arcana .ap-engraved .ap-equip-head{font:bold 10px Georgia,serif;text-transform:uppercase;background:#eee}
+.arcana .ap-engraved .ap-equip-name{display:flex;align-items:center;gap:5px;justify-content:start;text-align:left;min-width:0;border:0;border-right:1px solid #aaa;background:#fff;color:#111;overflow:hidden}
+.arcana .ap-engraved .ap-equip-name img{width:22px;height:22px;object-fit:contain;flex:none;border:0}
+.arcana .ap-engraved .ap-equip-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arcana .ap-engraved .ap-equip-row>button:last-child{padding:2px;border:0;color:#111;background:#fff;min-height:24px}
+.arcana .ap-engraved .ap-equip-row button:hover{color:#fff;background:#111}
+.arcana .ap-engraved .ap-empty{padding:10px;font-size:11px}
+.arcana .ap-engraved .ap-footer{border-top:3px double #111;color:#111}
+.arcana .ap-engraved .ap-tab-body{min-height:240px}
+@container (max-width:650px){.arcana .ap-engraved .ap-engraved-grid{grid-template-columns:1fr}.arcana .ap-engraved .ap-attribute-block{border-right:0;border-bottom:2px solid #111}.arcana .ap-engraved .ap-attributes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.arcana .ap-engraved .ap-attribute{border-bottom:1px solid #111}.arcana .ap-engraved .ap-attribute:nth-child(odd){border-right:1px solid #111}.arcana .ap-engraved .ap-tab-link{font-size:10px}}
+.ap-attack-card .ap-card-check{grid-template-columns:repeat(2,minmax(0,1fr));margin:0;border:0;border-bottom:1px solid #111}
+.ap-attack-card .ap-card-check section{min-width:0;padding:7px;text-align:center}
+.ap-attack-card .ap-card-check section+section{border-left:1px solid #111}
+.ap-attack-card .ap-card-check .dice-roll{margin:5px 0}
+.ap-attack-card .ap-attack-single{grid-template-columns:1fr}
+.ap-attack-card .ap-card-status{margin:5px}
