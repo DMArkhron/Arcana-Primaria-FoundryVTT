@@ -40,5 +40,7 @@
     "units": "ft"
   },
   "initiative": "1d20 + @initiative",
-  "url": "https://github.com/DMArkhron/Arcana-Primaria-FoundryVTT"
+  "url": "https://github.com/DMArkhron/Arcana-Primaria-FoundryVTT",
+  "manifest": "https://raw.githubusercontent.com/DMArkhron/Arcana-Primaria-FoundryVTT/main/system.json",
+  "download": "https://github.com/DMArkhron/Arcana-Primaria-FoundryVTT/archive/refs/heads/main.zip"
 }
