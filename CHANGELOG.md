@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 0.1.3.5 - 2026-12-04
+
+- Cabeçalho, retrato e apresentação do logo oficial reorganizados.
+- Atributos e proteções com fontes mais legíveis e botões de rolagem identificáveis.
+- Tabela de equipamentos responsiva, margens ilustradas mais suaves e rodapé no fluxo normal da ficha.
+- Ações para equipar e desequipar itens diretamente do inventário e feedback visual de seleção.
+
 ## 0.1.3.4 — 2026-12-04
 
 - Ficha de papel ilustrada: margens orgânicas, linhas de tinta, pergaminhos e ornamentação estrutural.
