@@ -1,0 +1,16 @@
+{
+  "TYPES": {
+    "Actor": {
+      "character": "Adventurer",
+      "funnel": "Funnel Character",
+      "monster": "Monster"
+    },
+    "Item": {
+      "weapon": "Weapon",
+      "armor": "Armor",
+      "equipment": "Equipment",
+      "spell": "Spell",
+      "feature": "Feature"
+    }
+  }
+}
