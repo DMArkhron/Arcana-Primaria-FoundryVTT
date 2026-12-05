@@ -7,6 +7,7 @@
       <button type="button" class="ap-original-import" data-action="chooseOriginalPdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> {{#if hasOriginalPdf}}Trocar PDF{{else}}Importar PDF{{/if}}</button>
     {{/if}}
   </header>
+  {{#unless monster}}{{#if canEdit}}<div class="ap-rest-toolbar"><span><i class="fa-solid fa-heart"></i> {{s.hp.value}} / {{s.hp.max}} PV</span><button type="button" data-action="restMenu"><i class="fa-solid fa-campground"></i> Descanso</button><span><i class="fa-solid fa-moon"></i> Recuperação: {{restHealing}} PV/dia</span></div>{{/if}}{{/unless}}
 
   {{#unless paper}}
     <div class="ap-original-setup">
@@ -165,20 +166,13 @@
         <button type="button" data-action="editItem" data-id="{{id}}" title="Abrir {{name}}"><i class="fa-solid fa-pen"></i></button>
       </div>{{else}}<p>Nenhuma habilidade.</p>{{/each}}
     </div>
-    <h3>Recursos e ajustes</h3>
-    <div class="ap-original-grid">
-      <label>Movimento base (pés)<input type="number" name="system.movement" value="{{s.movement}}" min="0" {{#unless canEdit}}readonly{{/unless}}></label>
-      <label>Modificador de CA<input type="number" name="system.acModifier" value="{{s.acModifier}}" {{#unless canEdit}}readonly{{/unless}}></label>
-      <label>Fortuna<input type="number" name="system.fortune" value="{{s.fortune}}" {{#unless canEdit}}readonly{{/unless}}></label>
-      {{#if magicVariant}}<label>Fadiga mágica<input type="number" name="system.castingFatigue" value="{{s.castingFatigue}}" min="0" {{#unless canEdit}}readonly{{/unless}}></label>{{/if}}
-      <label>Carga em moedas<span>{{s.weight}} / {{s.capacity}}{{#if encumbrance}} — ativa{{/if}}</span></label>
-    </div>
-    {{#if canEdit}}<div class="ap-original-actions">
-      <button type="button" data-action="generate"><i class="fa-solid fa-dice"></i> Gerar atributos e PV</button>
-      <button type="button" data-action="rest">Restaurar magia</button>
-      <button type="button" data-action="adjustHp" data-delta="-1">−1 PV</button>
-      <button type="button" data-action="adjustHp" data-delta="1">+1 PV</button>
-    </div>{{/if}}
+    <h3>Recursos e ajustes</h3><div class="ap-settings-dashboard">
+<div class="ap-settings-card"><h4><i class="fa-solid fa-sliders"></i> Recursos e ajustes</h4><div class="ap-settings-grid"><div class="ap-settings-stat"><strong>Fortuna</strong><div class="ap-settings-step"><button type="button" data-action="stepSetting" data-field="fortune" data-delta="-1" aria-label="Reduzir Fortuna">−</button><input type="number" name="system.fortune" value="{{s.fortune}}" aria-label="Fortuna" min="0"><button type="button" data-action="stepSetting" data-field="fortune" data-delta="1" aria-label="Aumentar Fortuna">+</button></div></div><div class="ap-settings-stat"><strong>Movimento base (pés)</strong><div class="ap-settings-step"><button type="button" data-action="stepSetting" data-field="movement" data-delta="-5" aria-label="Reduzir Movimento base (pés)">−</button><input type="number" name="system.movement" value="{{s.movement}}" aria-label="Movimento base (pés)" min="0"><button type="button" data-action="stepSetting" data-field="movement" data-delta="5" aria-label="Aumentar Movimento base (pés)">+</button></div></div><div class="ap-settings-stat"><strong>Modificador de CA</strong><div class="ap-settings-step"><button type="button" data-action="stepSetting" data-field="acModifier" data-delta="-1" aria-label="Reduzir Modificador de CA">−</button><input type="number" name="system.acModifier" value="{{s.acModifier}}" aria-label="Modificador de CA" ><button type="button" data-action="stepSetting" data-field="acModifier" data-delta="1" aria-label="Aumentar Modificador de CA">+</button></div></div>{{#if magicVariant}}<div class="ap-settings-stat"><strong>Fadiga mágica</strong><div class="ap-settings-step"><button type="button" data-action="stepSetting" data-field="castingFatigue" data-delta="-1" aria-label="Reduzir Fadiga mágica">−</button><input type="number" name="system.castingFatigue" value="{{s.castingFatigue}}" aria-label="Fadiga mágica" min="0"><button type="button" data-action="stepSetting" data-field="castingFatigue" data-delta="1" aria-label="Aumentar Fadiga mágica">+</button></div></div>{{/if}}</div></div>
+<div class="ap-settings-card"><h4><i class="fa-solid fa-scroll"></i> Resumo calculado</h4><div class="ap-settings-readouts"><div><small>CA</small><b>{{s.ac}}</b></div><div><small>BN</small><b>+{{s.bn}}</b></div><div><small>Movimento efetivo</small><b>{{s.effectiveMovement}}′</b></div><div><small>Carga / capacidade</small><b>{{s.weight}} / {{s.capacity}}</b></div></div><div class="ap-settings-health"><span>PV: {{s.hp.value}}/{{s.hp.max}}</span><div><button type="button" data-action="adjustHp" data-delta="-1">−1 PV</button><button type="button" data-action="adjustHp" data-delta="1">+1 PV</button><button type="button" data-action="restMenu"><i class="fa-solid fa-campground"></i> Descanso</button></div></div></div>
+<div class="ap-settings-card"><h4><i class="fa-solid fa-dice-d20"></i> Geração de personagem</h4><p>Role valores iniciais individualmente ou em conjunto. Os valores atuais só serão substituídos após confirmação.</p><div class="ap-settings-actions"><button type="button" data-action="generate" data-scope="attributes"><i class="fa-solid fa-dice"></i> Atributos</button><button type="button" data-action="generate" data-scope="hp"><i class="fa-solid fa-heart"></i> PV iniciais</button>{{#unless funnel}}<button type="button" data-action="generate" data-scope="gold"><i class="fa-solid fa-coins"></i> Ouro inicial</button>{{/unless}}<button type="button" data-action="generate" data-scope="all"><i class="fa-solid fa-wand-sparkles"></i> Gerar tudo</button></div></div>
+<div class="ap-settings-card"><h4><i class="fa-solid fa-book"></i> Regras ativas do mundo</h4><div class="ap-settings-rules"><span>Carga e sobrecarga <b>{{#if encumbrance}}Ativa{{else}}Desativada{{/if}}</b></span><span>Magia <b>{{#if magicVariant}}Feitiçaria Indomável{{else}}Padrão{{/if}}</b></span></div><small>Essas regras são configuradas pelo mestre nas opções do jogo.</small></div>
+{{#if isGM}}<div class="ap-settings-card ap-settings-cover"><h4><i class="fa-solid fa-image"></i> Capa do mundo</h4><img src="systems/arcana-primaria/assets/sheet/system-cover.png" alt="Capa de Arcana Primária"><button type="button" data-action="configureWorldCover"><i class="fa-solid fa-image"></i> Selecionar capa do mundo</button><small>Abre a configuração nativa do mundo com a nova imagem selecionada. Clique em Salvar para aplicar.</small></div>{{/if}}
+</div>
     <h3>Identidade e história</h3><div class="ap-profile-page"><div class="ap-profile-section">
   <div class="ap-profile-heading"><i class="fa-solid fa-address-card"></i><h4>Identidade</h4></div>
   <div class="ap-profile-grid ap-profile-basics">

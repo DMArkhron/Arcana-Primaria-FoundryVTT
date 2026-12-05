@@ -6,7 +6,7 @@ Arcana Primária é um RPG brasileiro de fantasia Old School criado por Alexandr
 
 - [Site do RPG](https://arcanaprimaria.com/)
 - **Foundry VTT:** V14
-- **Versão:** 0.1.3.15 (protótipo experimental)
+- **Versão:** 0.1.3.16 (protótipo experimental)
 - **Idioma:** Português brasileiro
 
 ## Recursos iniciais
@@ -57,3 +57,7 @@ Consulte o [roteiro](ROADMAP.md) e o [histórico de alterações](CHANGELOG.md).
 O código original é disponibilizado sob a MIT, com as ressalvas do [NOTICE](NOTICE.md). Conteúdo aberto do RPG permanece sob a [OGL 1.0a](OGL-1.0a.txt). A autorização para este projeto não transforma a identidade de produto em conteúdo aberto nem concede sublicenças sobre marcas, arte ou material reservado.
 
 **Este projeto não é uma publicação oficial das Edições Arcanas.** Todos os direitos sobre Arcana Primária permanecem com seus titulares.
+
+### Capa do mundo
+
+O manifesto define a nova arte como fundo padrão. Em mundos já existentes, abra Ajustes da ficha como mestre, clique em **Selecionar capa do mundo** e salve na configuração nativa. O caminho é `systems/arcana-primaria/assets/sheet/system-cover.png`.

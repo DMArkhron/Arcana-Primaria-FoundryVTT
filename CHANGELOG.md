@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.1.3.16 - 2026-12-05
+
+- Nova capa em tinta e hachuras, apresentação do sistema e fundo padrão para mundos.
+- Ajustes com controles de recursos, resumo calculado, geração seletiva e acesso à configuração de capa do mundo.
+- Descanso centralizado: recuperação diária conforme CON, dia completo e restauração manual de magia.
+
 ## 0.1.3.15 - 2026-12-05
 
 - Pause com somente o logotipo oficial, sem texto.

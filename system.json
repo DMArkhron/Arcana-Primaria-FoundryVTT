@@ -2,7 +2,7 @@
   "id": "arcana-primaria",
   "title": "Arcana Primária",
   "description": "Implementação não oficial de Arcana Primária RPG para Foundry VTT, autorizada pelos autores.",
-  "version": "0.1.3.15",
+  "version": "0.1.3.16",
   "compatibility": {
     "minimum": "14",
     "verified": "14.370"
@@ -47,7 +47,7 @@
   "initiative": "1d20 + @initiative",
   "url": "https://github.com/DMArkhron/Arcana-Primaria-FoundryVTT",
   "manifest": "https://raw.githubusercontent.com/DMArkhron/Arcana-Primaria-FoundryVTT/main/system.json",
-  "download": "https://github.com/DMArkhron/Arcana-Primaria-FoundryVTT/archive/refs/heads/release-0.1.3.15.zip",
+  "download": "https://github.com/DMArkhron/Arcana-Primaria-FoundryVTT/archive/refs/heads/release-0.1.3.16.zip",
   "languages": [
     {
       "lang": "en",
@@ -63,13 +63,14 @@
   "media": [
     {
       "type": "cover",
-      "url": "https://arcanaprimaria.com/_astro/mockup_guia_aventureiro.fAAEp0vP.webp",
-      "caption": "Capa do Guia do Aventureiro — Edições Arcanas"
+      "url": "https://raw.githubusercontent.com/DMArkhron/Arcana-Primaria-FoundryVTT/release-0.1.3.16/assets/sheet/system-cover.png",
+      "caption": "Arte original da implementação — exploração de masmorra"
     },
     {
       "type": "setup",
-      "url": "https://arcanaprimaria.com/_astro/mockup_guia_aventureiro.fAAEp0vP.webp",
-      "thumbnail": "https://arcanaprimaria.com/_astro/mockup_guia_aventureiro.fAAEp0vP.webp"
+      "url": "systems/arcana-primaria/assets/sheet/system-cover.png",
+      "thumbnail": "systems/arcana-primaria/assets/sheet/system-cover.png"
     }
-  ]
+  ],
+  "background": "systems/arcana-primaria/assets/sheet/system-cover.png"
 }
