@@ -10,7 +10,9 @@
       "armor": "Armadura",
       "equipment": "Equipamento",
       "spell": "Magia",
-      "feature": "Habilidade"
+      "feature": "Habilidade",
+      "class": "Classe",
+      "ancestry": "Ancestralidade"
     }
   }
 }

@@ -100,7 +100,6 @@ export function registerCombat(){
  for(const b of root.querySelectorAll('[data-ap-combat]')){const kind=b.dataset.apCombat;const owner=message.isOwner||game.user.isGM;
  if(!owner||kind==='resolve'&&!game.user.isGM||kind==='apply'&&!game.user.isGM){b.hidden=true;continue;}b.addEventListener('click',()=>action(message,kind));}
  });
- Hooks.on('renderCombatTracker',(app,html)=>{if(!game.user.isGM)return;const root=html instanceof HTMLElement?html:html[0];if(!root||root.querySelector('.ap-initiative-button'))return;const b=document.createElement('button');b.className='ap-initiative-button';b.innerHTML='<i class="fa-solid fa-dice-d20"></i> Iniciativa Arcana';b.addEventListener('click',()=>initiative(game.combat));root.prepend(b);});
  const BaseCombat=CONFIG.Combat.documentClass;
  CONFIG.Combat.documentClass=class ArcanaCombat extends BaseCombat {
   async startCombat(){if(game.user.isGM&&(game.settings.get(ID,'initiativeMode')==='group'||this.combatants.some(c=>c.initiative===null)))await initiative(this,false);return super.startCombat();}

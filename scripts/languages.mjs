@@ -1,3 +1,4 @@
+import {findClass,findAncestry} from './class-catalog.mjs';
 /* Catálogo baseado nas ancestralidades do Guia do Aventureiro e nas línguas explicitamente mencionadas. */
 export const LANGUAGE_CATALOG=Object.freeze(["Comum","Élfico","Anão","Pequenino","Gnômico","Orc","Goblin","Gíria marginal","Kor’marzuk"]);
 const normalize=value=>String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/['’]/g,"");
@@ -12,9 +13,8 @@ export function parseLanguages(value){
 }
 export function languageState(system={}){
   const fixed=["Comum"];
-  const native=ancestryLanguage[normalize(system.ancestry)];
-  if(native)fixed.push(native);
-  if(["ladrao","assassino","bardo"].includes(normalize(system.className)))fixed.push("Gíria marginal");
+  const native=system.ancestryDefinition??findAncestry(system.ancestry);const profession=system.classDefinition??findClass(system.className);
+  for(const name of [...(native?.languages??[]),...(profession?.languages??[])])if(!fixed.some(x=>normalize(x)===normalize(name)))fixed.push(name);
   const fixedSet=new Set(fixed.map(normalize));
   const extras=parseLanguages(system.languages).filter(name=>!fixedSet.has(normalize(name)));
   const extraSet=new Set(extras.map(normalize));

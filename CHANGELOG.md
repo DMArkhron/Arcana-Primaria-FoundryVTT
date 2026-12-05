@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.1.7.0.1 - 2026-12-05
+
+- Início da etapa de estrutura de dados: catálogo de 18 classes e 8 ancestralidades, tipos de Item próprios e dois compêndios nativos.
+- Progressão de XP, PV, proteções e conjuração, metadados de equipamento e ancestralidade; correção da tabela do Psiônico.
+- Vinculação por arrastar e soltar com confirmação; preservação dos dados existentes. Remoção do botão Iniciativa Arcana no Combat Tracker.
+
 ## 0.1.6.6 - 2026-12-05
 
 - Contraste explícito dos títulos e textos do painel de configuração, alinhamento horizontal de controles e ajustes de legibilidade.

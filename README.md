@@ -6,7 +6,7 @@ Arcana Primária é um RPG brasileiro de fantasia Old School criado por Alexandr
 
 - [Site do RPG](https://arcanaprimaria.com/)
 - **Foundry VTT:** V14
-- **Versão:** 0.1.6.6 (protótipo experimental)
+- **Versão:** 0.1.7.0.1 (protótipo experimental)
 - **Idioma:** Português brasileiro
 
 ## Recursos iniciais
@@ -33,6 +33,10 @@ O painel de tesouro permite trocar categorias I–V com um clique, visualizar as
 ## Configurações do mundo
 
 Em Configurações do jogo → Configurar opções → Arcana Primária, abra o painel de configuração. Guia do Aventureiro, Tomo Metafísico e Devorador de Destinos formam a biblioteca base; conteúdos em desenvolvimento são identificados. Complementos oficiais são opcionais: Feitiçaria Indomável pode ser ativado; Cabeça d’Ogro está catalogado, aguardando integração.
+
+## Classes e ancestralidades (0.1.7.0.x)
+
+Os compêndios nativos do sistema contêm 18 classes e 8 ancestralidades. Os registros estruturados incluem fonte, proteções, dados de vida, XP, conjuração e características básicas. Arraste um registro para um aventureiro para vinculá-lo após confirmação, sem redefinir PV, XP ou habilidades. Dados personalizados permanecem no ator; os seletores visuais e as automações de habilidade estão previstos nas próximas subetapas.
 
 ## Instalação
 

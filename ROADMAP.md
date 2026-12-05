@@ -1,7 +1,7 @@
 # Roteiro
 
-**Última versão publicada:** 0.1.6.6  
-**Marco ativo:** 0.1.6 — ficha de monstros e antagonistas.
+**Última versão publicada:** 0.1.7.0.1  
+**Marco ativo:** 0.1.7.0.x — estrutura de dados de classes e ancestralidades.
 
 ## 0.1.x — fundação técnica
 
@@ -12,7 +12,7 @@
 - [x] 0.1.4 — inventário, equipamentos, moedas e carga; editores visuais de armas, armaduras, escudos e encantamentos.
 - [x] 0.1.5 — ataques, danos e iniciativa.
 - [x] **0.1.6 — ficha de monstro e antagonistas (implementado).**
-- [ ] 0.1.7 — estrutura de classes e ancestralidades.
+- [ ] **0.1.7 — classes e ancestralidades (em desenvolvimento).**
 - [ ] 0.1.8 — estrutura de magias e grimório.
 - [ ] 0.1.9 — revisão geral e estabilidade.
 
@@ -48,6 +48,22 @@ As etapas marcadas como concluídas representam implementação publicada. A val
 
 - [x] Tabelas de tesouro I–V, macros, seleção na ficha e recompensas arrastáveis.
 - [x] Cards e controles de iniciativa e surpresa para aventureiros.
+
+## 0.1.7 — classes e ancestralidades
+
+### 0.1.7.0.x — estrutura de dados
+
+- [x] 0.1.7.0.1 — 18 classes, 8 ancestralidades, identificadores, metadados, tabelas de proteção, XP e conjuração, documentos nativos e dois compêndios integrados; remoção do botão de iniciativa redundante.
+- [ ] Conferência dos campos de habilidades, referências e requisitos específicos de classe; validação em Foundry V14.
+- [ ] Revisão de dados personalizados, migração e vinculação de registros a personagens existentes.
+
+### Próximas subetapas
+
+- 0.1.7.1.x — seletores e editores visuais.
+- 0.1.7.2.x — características de ancestralidade.
+- 0.1.7.3.x — habilidades de classe.
+- 0.1.7.4.x — integração das regras e automações.
+- 0.1.7.5.x — revisão e estabilidade.
 
 ## Próximas etapas
 

@@ -10,7 +10,9 @@
       "armor": "Armor",
       "equipment": "Equipment",
       "spell": "Spell",
-      "feature": "Feature"
+      "feature": "Feature",
+      "class": "Class",
+      "ancestry": "Ancestry"
     }
   }
 }
