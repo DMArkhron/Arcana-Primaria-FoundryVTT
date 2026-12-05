@@ -6,7 +6,7 @@ Arcana Primária é um RPG brasileiro de fantasia Old School criado por Alexandr
 
 - [Site do RPG](https://arcanaprimaria.com/)
 - **Foundry VTT:** V14
-- **Versão:** 0.1.3.16 (protótipo experimental)
+- **Versão:** 0.1.4 (protótipo experimental)
 - **Idioma:** Português brasileiro
 
 ## Recursos iniciais
@@ -41,7 +41,7 @@ Clique nos nomes de atributos e proteções para rolar, nos títulos de equipame
 
 ### Publicação de atualizações
 
-1. Use versões incrementais dentro do marco ativo (`0.1.3.x`). A mudança para `0.1.4` depende de autorização expressa do mantenedor.
+1. Use versões incrementais dentro do marco ativo de inventário (`0.1.4.x`). Mudanças para o próximo marco dependem de autorização expressa do mantenedor.
 2. Prepare os arquivos e o `system.json`, com `download` apontando para o ZIP da branch `release-<versão>`.
 3. Crie a branch de distribuição e confirme que seu manifesto contém a nova versão e o mesmo URL de download.
 4. Só depois publique esse manifesto na branch `main` para disponibilizar a atualização no Foundry.
@@ -61,3 +61,7 @@ O código original é disponibilizado sob a MIT, com as ressalvas do [NOTICE](NO
 ### Capa do mundo
 
 O manifesto define a nova arte como fundo padrão. Em mundos já existentes, abra Ajustes da ficha como mestre, clique em **Selecionar capa do mundo** e salve na configuração nativa. O caminho é `systems/arcana-primaria/assets/sheet/system-cover.png`.
+
+### Equipamentos mágicos
+
+O editor de arma e proteção utiliza um bônus de encantamento separado dos ajustes manuais. Ative Item mágico para aplicar o bônus ao ataque/dano da arma ou à CA da proteção. As cargas podem ser administradas pelo próprio item, com opção de recarga no descanso de dia completo. As propriedades especiais são descritivas.

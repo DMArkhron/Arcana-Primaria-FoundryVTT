@@ -1,4 +1,4 @@
-<section class="ap-sheet ap-item-sheet ap-item-ledger {{#if feature}}ap-feature-sheet{{/if}} {{#if spell}}ap-spell-editor{{/if}}">
+<section class="ap-sheet ap-item-sheet ap-item-ledger {{#if feature}}ap-feature-sheet{{/if}} {{#if spell}}ap-spell-editor{{/if}} {{#if gearEditor}}ap-gear-editor{{/if}}">
   <header class="ap-header"><img class="ap-portrait" src="{{spellIcon}}" data-edit="img" alt="Ícone" title="Alterar imagem"><div><span class="ap-kicker">ARCANA PRIMÁRIA ◆ {{typeLabel}}</span><label>Nome<input class="ap-name" name="name" value="{{item.name}}" aria-label="Nome"></label></div></header>
   {{#if feature}}
   <div class="ap-feature-summary"><span><i class="fa-solid fa-star"></i> {{featureCategoryLabel}}</span><span><i class="fa-solid fa-bolt"></i> {{featureActivationLabel}}</span></div>
@@ -12,27 +12,54 @@
   {{else}}
   {{#unless spell}}
   <div class="ap-section-heading"><h3>Propriedades</h3></div><div class="ap-grid ap-fields">
-    <label>Quantidade<input type="number" name="system.quantity" value="{{s.quantity}}" min="0"></label>
-    <label>Peso unitário (moedas)<input type="number" name="system.weight" value="{{s.weight}}" min="0"></label>
-    <label>Preço unitário (PO)<input type="number" name="system.price" value="{{s.price}}" min="0"></label>
-    <label class="ap-item-check"><input type="checkbox" name="system.equipped" {{checked s.equipped}}> Equipado</label>
+    <label class="ap-gear-stat">Quantidade<div class="ap-gear-step"><button type="button" data-action="gearStep" data-field="quantity" data-delta="-1" aria-label="Diminuir Quantidade">−</button><input type="number" name="system.quantity" value="{{s.quantity}}" min="0" aria-label="Quantidade"><button type="button" data-action="gearStep" data-field="quantity" data-delta="1" aria-label="Aumentar Quantidade">+</button></div></label>
+    <label class="ap-gear-stat">Peso unitário (moedas)<div class="ap-gear-step"><button type="button" data-action="gearStep" data-field="weight" data-delta="-10" aria-label="Diminuir Peso unitário (moedas)">−</button><input type="number" name="system.weight" value="{{s.weight}}" min="0" aria-label="Peso unitário (moedas)"><button type="button" data-action="gearStep" data-field="weight" data-delta="10" aria-label="Aumentar Peso unitário (moedas)">+</button></div></label>
+    <label class="ap-gear-stat">Preço unitário (PO)<div class="ap-gear-step"><button type="button" data-action="gearStep" data-field="price" data-delta="-1" aria-label="Diminuir Preço unitário (PO)">−</button><input type="number" name="system.price" value="{{s.price}}" min="0" aria-label="Preço unitário (PO)"><button type="button" data-action="gearStep" data-field="price" data-delta="1" aria-label="Aumentar Preço unitário (PO)">+</button></div></label>
+    <div class="ap-gear-stat"><strong>Estado do item</strong><button class="ap-gear-state" type="button" data-action="gearToggle" data-field="equipped" aria-pressed="{{s.equipped}}"><i class="fa-solid {{#if s.equipped}}fa-check{{else}}fa-suitcase{{/if}}"></i> {{#if s.equipped}}Equipado{{else}}Equipar{{/if}}</button></div>
     {{#unless weapon}}{{#unless spell}}<label>Alcance<input name="system.range" value="{{s.range}}"></label>{{/unless}}{{/unless}}
   </div>
   <div class="ap-item-totals"><span>Carga total: <b>{{totalWeight}}</b> moedas</span><span>Valor total: <b>{{totalPrice}}</b> PO</span></div>
   {{/unless}}
   {{/if}}
   {{#if equipment}}<div class="ap-section-heading"><h3>Classificação e uso</h3></div><div class="ap-grid ap-fields"><label>Categoria<select name="system.equipmentCategory">{{selectOptions equipmentCategories selected=s.equipmentCategory}}</select></label><label class="ap-item-check"><input type="checkbox" name="system.consumable" {{checked s.consumable}}> Consumível (cada uso consome 1 unidade)</label></div>{{/if}}
-  {{#if weapon}}<div class="ap-section-heading"><h3>Características da arma</h3></div><div class="ap-grid ap-fields">
-    <label>Dano<input name="system.damage" value="{{s.damage}}"></label>
-    <label>Tipo de ataque<select name="system.attackType">{{selectOptions attackTypes selected=s.attackType}}</select></label>
-    <label>Bônus de ataque<input type="number" name="system.attackBonus" value="{{s.attackBonus}}"></label>
-    <label>Bônus de dano<input type="number" name="system.damageBonus" value="{{s.damageBonus}}"></label>
-    <label class="ap-item-check"><input type="checkbox" name="system.useLevelBonus" {{checked s.useLevelBonus}}> Aplicar BN</label>
-    <label>Alcance<input name="system.range" value="{{s.range}}"></label>
-    <label>Munição<input type="number" name="system.ammunition" value="{{s.ammunition}}" min="0"></label>
+  {{#if weapon}}
+  <div class="ap-gear-summary"><span><i class="fa-solid fa-dice-d20"></i> Dano: {{s.damage}}</span>{{#if s.magical}}<span><i class="fa-solid fa-wand-sparkles"></i> Mágica +{{activeMagicBonus}}</span>{{/if}}</div>
+  <div class="ap-section-heading"><h3><i class="fa-solid fa-swords"></i> Modelos de arma</h3></div>
+  <div class="ap-gear-panel"><small>Preenche dano, tipo, mãos, alcance, peso e preço base conforme o Guia do Aventureiro. Os bônus mágicos e o nome não são alterados.</small><div class="ap-gear-preset-grid">{{#each weaponPresets}}<button type="button" data-action="gearPreset" data-value="{{value}}"><b>{{label}}</b><small>{{detail}}</small></button>{{/each}}</div></div>
+  <div class="ap-section-heading"><h3><i class="fa-solid fa-dice-d20"></i> Dano e ataque</h3></div>
+  <div class="ap-gear-panel"><label>Dano base <input class="ap-gear-damage" name="system.damage" value="{{s.damage}}" placeholder="Ex.: 1d6 + 1"></label>
+    <div class="ap-gear-dice">{{#each damageDice}}<button type="button" data-action="gearChoice" data-field="damage" data-value="{{value}}" aria-pressed="{{active}}">{{value}}</button>{{/each}}</div>
+    <label>Tipo de ataque <small>Define o atributo utilizado na rolagem.</small></label><div class="ap-gear-picker">{{#each weaponTypes}}<button type="button" data-action="gearChoice" data-field="attackType" data-value="{{value}}" aria-pressed="{{active}}">{{label}}</button>{{/each}}</div>
+    <label>Tipo de dano</label><div class="ap-gear-picker">{{#each damageTypes}}<button type="button" data-action="gearChoice" data-field="weaponDamageType" data-value="{{value}}" aria-pressed="{{active}}">{{label}}</button>{{/each}}</div>
+    <label>Empunhadura</label><div class="ap-gear-picker">{{#each weaponHands}}<button type="button" data-action="gearChoice" data-field="weaponHands" data-value="{{value}}" aria-pressed="{{active}}">{{label}}</button>{{/each}}</div>
+    <small>Tipo de dano e empunhadura são informações descritivas.</small>
+    <div class="ap-gear-grid"><label class="ap-gear-stat">Bônus de ataque adicional<div class="ap-gear-step"><button type="button" data-action="gearStep" data-field="attackBonus" data-delta="-1" aria-label="Diminuir Bônus de ataque adicional">−</button><input type="number" name="system.attackBonus" value="{{s.attackBonus}}"  aria-label="Bônus de ataque adicional"><button type="button" data-action="gearStep" data-field="attackBonus" data-delta="1" aria-label="Aumentar Bônus de ataque adicional">+</button></div></label><label class="ap-gear-stat">Bônus de dano adicional<div class="ap-gear-step"><button type="button" data-action="gearStep" data-field="damageBonus" data-delta="-1" aria-label="Diminuir Bônus de dano adicional">−</button><input type="number" name="system.damageBonus" value="{{s.damageBonus}}"  aria-label="Bônus de dano adicional"><button type="button" data-action="gearStep" data-field="damageBonus" data-delta="1" aria-label="Aumentar Bônus de dano adicional">+</button></div></label></div>
+    <button class="ap-gear-state" type="button" data-action="gearToggle" data-field="useLevelBonus" aria-pressed="{{s.useLevelBonus}}"><i class="fa-solid {{#if s.useLevelBonus}}fa-check{{else}}fa-plus{{/if}}"></i> {{#if s.useLevelBonus}}BN aplicado{{else}}Aplicar bônus de nível{{/if}}</button>
+    <div class="ap-gear-grid"><label>Alcance<input name="system.range" value="{{s.range}}" placeholder="Ex.: 50/100/150 pés"></label><label class="ap-gear-stat">Munição<div class="ap-gear-step"><button type="button" data-action="gearStep" data-field="ammunition" data-delta="-1" aria-label="Diminuir Munição">−</button><input type="number" name="system.ammunition" value="{{s.ammunition}}" min="0" aria-label="Munição"><button type="button" data-action="gearStep" data-field="ammunition" data-delta="1" aria-label="Aumentar Munição">+</button></div></label></div>
   </div>{{/if}}
-  {{#if armor}}<div class="ap-section-heading"><h3>Proteção</h3></div><div class="ap-grid ap-fields">
-    <label>CA / bônus de escudo<input type="number" name="system.ac" value="{{s.ac}}"></label><label>Metálica<input type="checkbox" name="system.metal" {{checked s.metal}}></label><label>Escudo<input type="checkbox" name="system.shield" {{checked s.shield}}></label>
+  {{#if armor}}
+  <div class="ap-gear-summary"><span><i class="fa-solid fa-shield"></i> {{#if s.shield}}Escudo +{{effectiveArmor}} CA{{else}}CA {{effectiveArmor}}{{/if}}</span>{{#if s.magical}}<span><i class="fa-solid fa-wand-sparkles"></i> Mágica +{{activeMagicBonus}}</span>{{/if}}</div>
+  <div class="ap-section-heading"><h3><i class="fa-solid fa-shield-halved"></i> Modelos de proteção</h3></div>
+  <div class="ap-gear-panel"><small>Preenche a proteção, material, peso e preço base. Não altera nome ou bônus mágico.</small><div class="ap-gear-preset-grid">{{#each armorPresets}}<button type="button" data-action="gearPreset" data-value="{{value}}"><b>{{label}}</b><small>{{detail}}</small></button>{{/each}}</div></div>
+  <div class="ap-section-heading"><h3><i class="fa-solid fa-shield"></i> Proteção</h3></div>
+  <div class="ap-gear-panel"><label>Tipo de proteção</label><div class="ap-gear-picker">{{#each armorKinds}}<button type="button" data-action="gearChoice" data-field="armorKind" data-value="{{value}}" aria-pressed="{{active}}">{{label}}</button>{{/each}}</div>
+    <label>Material</label><div class="ap-gear-picker">{{#each armorMaterials}}<button type="button" data-action="gearChoice" data-field="material" data-value="{{value}}" aria-pressed="{{active}}">{{label}}</button>{{/each}}</div>
+    <label class="ap-gear-stat">CA base / bônus base de escudo<div class="ap-gear-step"><button type="button" data-action="gearStep" data-field="ac" data-delta="-1" aria-label="Diminuir CA base / bônus base de escudo">−</button><input type="number" name="system.ac" value="{{s.ac}}" min="0" aria-label="CA base / bônus base de escudo"><button type="button" data-action="gearStep" data-field="ac" data-delta="1" aria-label="Aumentar CA base / bônus base de escudo">+</button></div></label>
+    <small>Armaduras não metálicas permitem o modificador de DES; escudos acrescentam seu bônus de CA. O bônus mágico é calculado separadamente.</small>
+  </div>{{/if}}
+  {{#if gearEditor}}
+  <div class="ap-section-heading"><h3><i class="fa-solid fa-wand-sparkles"></i> Encantamento</h3></div>
+  <div class="ap-gear-panel">
+    <button class="ap-gear-state" type="button" data-action="gearToggle" data-field="magical" aria-pressed="{{s.magical}}"><i class="fa-solid {{#if s.magical}}fa-wand-sparkles{{else}}fa-plus{{/if}}"></i> {{#if s.magical}}Item mágico{{else}}Tornar item mágico{{/if}}</button>
+    {{#if s.magical}}
+    <label class="ap-gear-stat">Bônus mágico (+X)<div class="ap-gear-step"><button type="button" data-action="gearStep" data-field="magicBonus" data-delta="-1" aria-label="Diminuir Bônus mágico (+X)">−</button><input type="number" name="system.magicBonus" value="{{s.magicBonus}}" min="0" aria-label="Bônus mágico (+X)"><button type="button" data-action="gearStep" data-field="magicBonus" data-delta="1" aria-label="Aumentar Bônus mágico (+X)">+</button></div></label>
+    <small>{{#if weapon}}O bônus mágico se soma ao acerto e ao dano.{{else}}O bônus mágico se soma à CA / ao bônus do escudo.{{/if}} Não repita este valor nos bônus adicionais.</small>
+    <div class="ap-gear-grid"><label class="ap-gear-stat">Cargas máximas<div class="ap-gear-step"><button type="button" data-action="gearStep" data-field="magicChargeMax" data-delta="-1" aria-label="Diminuir Cargas máximas">−</button><input type="number" name="system.magicChargeMax" value="{{s.magicChargeMax}}" min="0" readonly aria-label="Cargas máximas"><button type="button" data-action="gearStep" data-field="magicChargeMax" data-delta="1" aria-label="Aumentar Cargas máximas">+</button></div></label><label class="ap-gear-stat">Cargas atuais<div class="ap-gear-step"><button type="button" data-action="gearStep" data-field="magicCharges" data-delta="-1" aria-label="Diminuir Cargas atuais">−</button><input type="number" name="system.magicCharges" value="{{s.magicCharges}}" min="0" max="{{s.magicChargeMax}}" readonly aria-label="Cargas atuais"><button type="button" data-action="gearStep" data-field="magicCharges" data-delta="1" aria-label="Aumentar Cargas atuais">+</button></div></label></div>
+    <div class="ap-gear-picker"><button type="button" data-action="gearCharge" data-value="use"><i class="fa-solid fa-bolt"></i> Usar carga</button><button type="button" data-action="gearCharge" data-value="recharge"><i class="fa-solid fa-rotate-left"></i> Recarregar</button></div>
+    <button class="ap-gear-state" type="button" data-action="gearToggle" data-field="magicRechargeDaily" aria-pressed="{{s.magicRechargeDaily}}"><i class="fa-solid {{#if s.magicRechargeDaily}}fa-check{{else}}fa-moon{{/if}}"></i> {{#if s.magicRechargeDaily}}Recarga diária ativa{{else}}Recarga manual{{/if}}</button>
+    <label>Propriedades mágicas<textarea class="ap-gear-magic-text" name="system.magicProperties" rows="4" placeholder="Efeitos especiais, condições e habilidades do item...">{{s.magicProperties}}</textarea></label>
+    <small>Cargas e efeitos especiais são administrados manualmente; recarga diária, quando ativa, ocorre no dia completo de descanso.</small>
+    {{else}}<small>Ative para configurar o bônus de encantamento e cargas especiais.</small>{{/if}}
   </div>{{/if}}
   {{#if spell}}
   <div class="ap-spell-edit-summary"><span><i class="fa-solid fa-book-open"></i> {{s.circle}}º círculo</span><span><i class="fa-solid fa-bookmark"></i> {{#if s.spent}}Gasta{{else}}{{#if s.prepared}}Preparada{{else}}Conhecida{{/if}}{{/if}}</span></div>

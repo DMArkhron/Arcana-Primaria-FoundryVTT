@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.1.4 - 2026-12-05
+
+- Início da etapa de inventário: editores visuais de armas, armaduras e escudos, com modelos de equipamento do Guia, dados de dano, empunhadura, material e controles rápidos.
+- Encantamento com bônus automático no acerto/dano ou CA, propriedade mágica descritiva, cargas e recarga opcional no descanso completo.
+- Controles de moedas e total equivalente em PO. Arremesso utiliza FOR no acerto conforme o Guia.
+
 ## 0.1.3.16 - 2026-12-05
 
 - Nova capa em tinta e hachuras, apresentação do sistema e fundo padrão para mundos.

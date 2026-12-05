@@ -139,6 +139,7 @@
     </div>
     {{/unless}}
     <div class="ap-original-manager-heading"><h3>Inventário</h3>{{#if canEdit}}<button type="button" data-action="addItem" data-types="weapon,armor,equipment"><i class="fa-solid fa-plus"></i> Adicionar</button>{{/if}}</div>
+    <div class="ap-coin-summary"><span><i class="fa-solid fa-coins"></i> {{coinValue}} PO equivalentes · {{coinCount}} moedas</span></div>
     <div class="ap-original-manager-list">{{#each inventory}}
       <div class="ap-original-manager-item">
         <img src="{{img}}" alt="">
