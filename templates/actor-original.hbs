@@ -96,6 +96,13 @@
         <input class="ap-or-field ap-or-coin" style="{{paper.field.copper}}" type="number" name="system.coins.copper" value="{{s.coins.copper}}" min="0" aria-label="Peças de cobre" title="Peças de cobre" {{#unless canEdit}}readonly{{/unless}}>
       </div>
     {{/if}}
+    {{#if loadInfo}}<section class="ap-load-dashboard ap-load-{{loadInfo.tone}}" aria-label="Resumo da carga">
+ <div class="ap-load-header"><div><i class="fa-solid fa-weight-hanging"></i> <b>Carga e sobrecarga</b><small>Medida em moedas de carga</small></div><span class="ap-load-badge">{{loadInfo.status}}</span></div>
+ <div class="ap-load-metrics"><div><small>MOEDAS</small><b>{{loadInfo.coins}}</b><span>moedas físicas</span></div><div><small>EQUIPAMENTOS</small><b>{{loadInfo.equipment}}</b><span>{{loadInfo.equipped}} em uso · {{loadInfo.stored}} guardados</span></div><div class="ap-load-total"><small>CARGA TOTAL / CAPACIDADE</small><b>{{loadInfo.total}} / {{loadInfo.capacity}}</b><span>{{loadInfo.percent}}% da capacidade</span></div></div>
+ <div class="ap-load-meter"><div class="ap-load-meter-track" role="meter" aria-label="Carga sobre limite de imobilização" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{loadInfo.bar}}"><span class="ap-load-meter-coins" style="width:{{loadInfo.coinBar}}%"></span><span class="ap-load-meter-gear" style="width:{{loadInfo.gearBar}}%"></span><i class="ap-load-meter-mark"></i></div><div class="ap-load-scale"><span>0</span><span>{{loadInfo.capacity}} · limite</span><span>{{loadInfo.limit}} · dobro</span></div></div>
+ <div class="ap-load-footer"><span><i class="fa-solid fa-shoe-prints"></i> Movimento <b>{{loadInfo.movement}}′</b> <small>(base {{loadInfo.base}}′)</small></span>{{#if loadInfo.over}}<span>Excedente <b>{{loadInfo.excess}}</b></span>{{else}}<span>Capacidade livre <b>{{loadInfo.available}}</b></span>{{/if}}</div>
+ {{#unless loadInfo.enabled}}<p class="ap-load-explanation">A carga está sendo calculada, mas não reduz o movimento enquanto a regra opcional estiver desativada.</p>{{/unless}}
+ </section>{{/if}}
   </section>
 
   <section class="tab ap-original-panel {{tabs.magic.cssClass}}" data-group="sheet" data-tab="magic">
@@ -140,11 +147,17 @@
     </div>
     {{/unless}}
     <div class="ap-original-manager-heading"><h3>Inventário</h3>{{#if canEdit}}<button type="button" data-action="addItem" data-types="weapon,armor,equipment"><i class="fa-solid fa-plus"></i> Adicionar</button>{{/if}}</div>
-    <div class="ap-coin-summary"><span><i class="fa-solid fa-coins"></i> {{coinValue}} PO equivalentes · {{coinCount}} moedas</span></div>
+    <div class="ap-coin-summary"><span><i class="fa-solid fa-coins"></i> {{coinValue}} PO equivalentes · {{coinCount}} moedas</span></div>{{#if loadInfo}}<section class="ap-load-dashboard ap-load-{{loadInfo.tone}}" aria-label="Resumo da carga">
+ <div class="ap-load-header"><div><i class="fa-solid fa-weight-hanging"></i> <b>Carga e sobrecarga</b><small>Medida em moedas de carga</small></div><span class="ap-load-badge">{{loadInfo.status}}</span></div>
+ <div class="ap-load-metrics"><div><small>MOEDAS</small><b>{{loadInfo.coins}}</b><span>moedas físicas</span></div><div><small>EQUIPAMENTOS</small><b>{{loadInfo.equipment}}</b><span>{{loadInfo.equipped}} em uso · {{loadInfo.stored}} guardados</span></div><div class="ap-load-total"><small>CARGA TOTAL / CAPACIDADE</small><b>{{loadInfo.total}} / {{loadInfo.capacity}}</b><span>{{loadInfo.percent}}% da capacidade</span></div></div>
+ <div class="ap-load-meter"><div class="ap-load-meter-track" role="meter" aria-label="Carga sobre limite de imobilização" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{loadInfo.bar}}"><span class="ap-load-meter-coins" style="width:{{loadInfo.coinBar}}%"></span><span class="ap-load-meter-gear" style="width:{{loadInfo.gearBar}}%"></span><i class="ap-load-meter-mark"></i></div><div class="ap-load-scale"><span>0</span><span>{{loadInfo.capacity}} · limite</span><span>{{loadInfo.limit}} · dobro</span></div></div>
+ <div class="ap-load-footer"><span><i class="fa-solid fa-shoe-prints"></i> Movimento <b>{{loadInfo.movement}}′</b> <small>(base {{loadInfo.base}}′)</small></span>{{#if loadInfo.over}}<span>Excedente <b>{{loadInfo.excess}}</b></span>{{else}}<span>Capacidade livre <b>{{loadInfo.available}}</b></span>{{/if}}</div>
+ {{#unless loadInfo.enabled}}<p class="ap-load-explanation">A carga está sendo calculada, mas não reduz o movimento enquanto a regra opcional estiver desativada.</p>{{/unless}}
+ </section>{{/if}}
     <div class="ap-original-manager-list">{{#each inventory}}
       <div class="ap-original-manager-item">
         <img src="{{img}}" alt="">
-        <div><strong>{{name}}</strong><small>{{typeLabel}}{{#if detail}} · {{detail}}{{/if}} · {{quantity}} un.</small></div>
+        <div><strong>{{name}}</strong><small>{{typeLabel}}{{#if detail}} · {{detail}}{{/if}} · {{quantity}} un. · {{weight}} por un. <span class="ap-item-load-chip">Carga {{totalWeight}}</span></small></div>
         {{#if ../canEdit}}<button type="button" data-action="toggleEquip" data-id="{{id}}" aria-pressed="{{#if equipped}}true{{else}}false{{/if}}">{{#if equipped}}Equipado{{else}}Equipar{{/if}}</button>{{/if}}
         {{#if isWeapon}}<button type="button" data-action="rollItem" data-id="{{id}}" title="Atacar"><i class="fa-solid fa-dice-d20"></i></button>{{/if}}
         <button type="button" data-action="editItem" data-id="{{id}}" title="Abrir {{name}}"><i class="fa-solid fa-pen"></i></button>{{#if @root.canEdit}}<button type="button" class="ap-item-delete" data-action="deleteItem" data-id="{{id}}" title="Excluir {{name}}" aria-label="Excluir {{name}}"><i class="fa-solid fa-trash"></i></button>{{/if}}

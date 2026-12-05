@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.1.6.4 - 2026-12-05
+
+- Corrigida a validação de edições de campos de ator: alteração salva somente o campo editado, sem duplicidade de campos em abas diferentes.
+- Painel de carga em ambas as fichas de personagem: moedas, equipamentos, capacidade, limites, sobrecarga, movimento efetivo e carga por item.
+
 ## 0.1.6.3 - 2026-12-05
 
 - Painel visual de tesouros com categorias, prévia de probabilidades e quantidades, sorteio completo ou individual e acesso rápido a tabelas, macros e modelos.
