@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 0.1.3.14 - 2026-12-05
+
+- Pause exibe somente o logotipo oficial, sem o texto de jogo pausado.
+
 ## 0.1.3.13 - 2026-12-05
 
 - Editor de habilidades com classificação, ativação, frequência, alcance e requisitos; card de chat apresenta esses dados.
