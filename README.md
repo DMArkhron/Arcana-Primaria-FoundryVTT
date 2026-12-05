@@ -6,7 +6,7 @@ Arcana Primária é um RPG brasileiro de fantasia Old School criado por Alexandr
 
 - [Site do RPG](https://arcanaprimaria.com/)
 - **Foundry VTT:** V14
-- **Versão:** 0.1.5 (protótipo experimental)
+- **Versão:** 0.1.6 (protótipo experimental)
 - **Idioma:** Português brasileiro
 
 ## Recursos iniciais
@@ -19,6 +19,10 @@ Arcana Primária é um RPG brasileiro de fantasia Old School criado por Alexandr
 ## Combate (0.1.5)
 
 Selecione um alvo no mapa e clique em Atacar para abrir o diálogo de ataque. Escolha distância, cobertura, manobra, modificadores, munição e cargas mágicas. A CA de oponentes não é exibida; o mestre resolve ataques pendentes pelo chat. Role o dano separadamente e confirme a aplicação aos PV como mestre. No Combat Tracker, use **Iniciativa Arcana**; nas configurações do sistema escolha iniciativa individual ou por grupo e renovação por rodada.
+
+## Bestiário (0.1.6)
+
+Ao criar um ator do tipo monstro, o modelo Bestiário apresenta estatísticas, combate, descrição e tesouro. O mestre pode criar ataques naturais, rolar dados de vida, usar média e BN sugerido, testar moral, proteção e surpresa, e importar blocos de estatísticas do Guia mediante confirmação. Habilidades e magias utilizam os cards do sistema. Rolagens de estatísticas do mestre são privadas; configure a propriedade do ator para preservar suas informações.
 
 ## Instalação
 

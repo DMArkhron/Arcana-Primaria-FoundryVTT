@@ -1,5 +1,13 @@
 # Histórico de alterações
 
+## 0.1.6 - 2026-12-05
+
+- Ficha exclusiva de bestiário com estatísticas do Guia, retrato, quatro abas e ataques rápidos.
+- Dados de vida, PV médios/rolados, BN sugerido, moral, proteções, iniciativa e surpresa com rolagens privadas.
+- Criação rápida e importação revisada de ataques, habilidades especiais, magias e recursos.
+- Descrição, táticas, notas do mestre, equipamentos e tesouro personalizado.
+- Validação visual em sessão real ainda pendente.
+
 ## 0.1.5 - 2026-12-05
 
 - Diálogo de ataques com alvo, alcance, cobertura, manobras, condições e ajustes de acerto/dano.

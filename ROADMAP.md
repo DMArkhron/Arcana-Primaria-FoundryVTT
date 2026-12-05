@@ -1,7 +1,7 @@
 # Roteiro
 
-**Última versão publicada:** 0.1.5  
-**Marco ativo:** 0.1.5 — combate, ataques, danos e iniciativa.
+**Última versão publicada:** 0.1.6  
+**Marco ativo:** 0.1.6 — ficha de monstros e antagonistas.
 
 ## 0.1.x — fundação técnica
 
@@ -10,8 +10,8 @@
 - [x] 0.1.2 — identidade visual e reorganização das fichas.
 - [x] 0.1.3 — atributos, testes, jogadas de proteção, fichas interativas e clássica, habilidades, idiomas, perfil narrativo e descanso.
 - [x] 0.1.4 — inventário, equipamentos, moedas e carga; editores visuais de armas, armaduras, escudos e encantamentos.
-- [x] **0.1.5 — ataques, danos e iniciativa (implementado).**
-- [ ] 0.1.6 — ficha de monstro e antagonistas.
+- [x] 0.1.5 — ataques, danos e iniciativa.
+- [x] **0.1.6 — ficha de monstro e antagonistas (implementado).**
 - [ ] 0.1.7 — estrutura de classes e ancestralidades.
 - [ ] 0.1.8 — estrutura de magias e grimório.
 - [ ] 0.1.9 — revisão geral e estabilidade.
@@ -36,6 +36,15 @@ As etapas marcadas como concluídas representam implementação publicada. A val
 - [x] Integrar munição e efeitos de equipamentos mágicos ao fluxo de combate, quando aplicável.
 - [x] Revisar a iniciativa, os turnos e a integração com o Combat Tracker do Foundry V14.
 - [ ] Validar em sessão real do Foundry os fluxos nas fichas interativa e clássica com personagens e antagonistas.
+
+## 0.1.6 — bestiário
+
+- [x] Ficha exclusiva de monstros, NPCs e antagonistas com bloco de estatísticas do Guia.
+- [x] Dados de vida, cálculo sugerido de BN, PV, CA, proteção, moral, iniciativa e surpresa.
+- [x] Criação rápida de ataques e integração com os cards de combate.
+- [x] Habilidades especiais, magias, descrição, táticas e espólio.
+- [x] Importação revisada de blocos de estatísticas e rolagem de tesouro personalizada.
+- [ ] Validação visual e funcional em sessão real do Foundry V14.
 
 ## Próximas etapas
 
