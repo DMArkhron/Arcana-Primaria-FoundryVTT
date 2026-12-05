@@ -6,7 +6,7 @@ Arcana Primária é um RPG brasileiro de fantasia Old School criado por Alexandr
 
 - [Site do RPG](https://arcanaprimaria.com/)
 - **Foundry VTT:** V14
-- **Versão:** 0.1.6 (protótipo experimental)
+- **Versão:** 0.1.6.1 (protótipo experimental)
 - **Idioma:** Português brasileiro
 
 ## Recursos iniciais

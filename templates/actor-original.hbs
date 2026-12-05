@@ -146,7 +146,7 @@
         <div><strong>{{name}}</strong><small>{{typeLabel}}{{#if detail}} · {{detail}}{{/if}} · {{quantity}} un.</small></div>
         {{#if ../canEdit}}<button type="button" data-action="toggleEquip" data-id="{{id}}" aria-pressed="{{#if equipped}}true{{else}}false{{/if}}">{{#if equipped}}Equipado{{else}}Equipar{{/if}}</button>{{/if}}
         {{#if isWeapon}}<button type="button" data-action="rollItem" data-id="{{id}}" title="Atacar"><i class="fa-solid fa-dice-d20"></i></button>{{/if}}
-        <button type="button" data-action="editItem" data-id="{{id}}" title="Abrir {{name}}"><i class="fa-solid fa-pen"></i></button>
+        <button type="button" data-action="editItem" data-id="{{id}}" title="Abrir {{name}}"><i class="fa-solid fa-pen"></i></button>{{#if @root.canEdit}}<button type="button" class="ap-item-delete" data-action="deleteItem" data-id="{{id}}" title="Excluir {{name}}" aria-label="Excluir {{name}}"><i class="fa-solid fa-trash"></i></button>{{/if}}
       </div>{{else}}<p>Nenhum equipamento.</p>{{/each}}
     </div>
     <div class="ap-original-manager-heading"><h3>Magias</h3>{{#if canEdit}}<button type="button" data-action="addItem" data-types="spell"><i class="fa-solid fa-plus"></i> Adicionar</button>{{/if}}</div>
@@ -155,7 +155,7 @@
         <img src="{{img}}" alt="">
         <div><strong>{{name}}</strong><small>{{circle}}º círculo{{#if spent}} · Gasta{{else}}{{#if prepared}} · Preparada{{/if}}{{/if}}</small></div>{{#if ../canEdit}}<button type="button" data-action="togglePrepared" data-id="{{id}}" aria-pressed="{{prepared}}">{{#if prepared}}Preparada{{else}}Preparar{{/if}}</button>{{#unless ../magicVariant}}<button type="button" data-action="toggleSpent" data-id="{{id}}" title="{{#if spent}}Restaurar{{else}}Marcar gasta{{/if}}"><i class="fa-solid fa-rotate-left"></i></button>{{/unless}}{{/if}}
         <button type="button" data-action="rollItem" data-id="{{id}}">Conjurar</button>
-        <button type="button" data-action="editItem" data-id="{{id}}" title="Abrir {{name}}"><i class="fa-solid fa-pen"></i></button>
+        <button type="button" data-action="editItem" data-id="{{id}}" title="Abrir {{name}}"><i class="fa-solid fa-pen"></i></button>{{#if @root.canEdit}}<button type="button" class="ap-item-delete" data-action="deleteItem" data-id="{{id}}" title="Excluir {{name}}" aria-label="Excluir {{name}}"><i class="fa-solid fa-trash"></i></button>{{/if}}
       </div>{{else}}<p>Nenhuma magia.</p>{{/each}}
     </div>
     <p class="ap-original-note">Defina os usos máximos e atuais por círculo na página de magias. No modo padrão, a preparação e a conjuração respeitam os limites configurados.</p>
@@ -164,7 +164,7 @@
       <div class="ap-original-manager-item">
         <img src="{{img}}" alt=""><div><strong>{{name}}</strong></div>
         <button type="button" data-action="shareFeature" data-id="{{id}}" title="Enviar ao chat"><i class="fa-solid fa-comment-dots"></i></button>
-        <button type="button" data-action="editItem" data-id="{{id}}" title="Abrir {{name}}"><i class="fa-solid fa-pen"></i></button>
+        <button type="button" data-action="editItem" data-id="{{id}}" title="Abrir {{name}}"><i class="fa-solid fa-pen"></i></button>{{#if @root.canEdit}}<button type="button" class="ap-item-delete" data-action="deleteItem" data-id="{{id}}" title="Excluir {{name}}" aria-label="Excluir {{name}}"><i class="fa-solid fa-trash"></i></button>{{/if}}
       </div>{{else}}<p>Nenhuma habilidade.</p>{{/each}}
     </div>
     <h3>Recursos e ajustes</h3><div class="ap-settings-dashboard">

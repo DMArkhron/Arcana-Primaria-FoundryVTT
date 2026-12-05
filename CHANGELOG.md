@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.1.6.1 - 2026-12-05
+
+- Cards ilustrados de iniciativa, surpresa, moral, proteção, dados de vida e tesouro do bestiário.
+- Ícones ilustrados nas quatro abas do bestiário.
+- Exclusão de itens, ataques, magias e habilidades com confirmação nas fichas interativa, clássica e de monstros.
+
 ## 0.1.6 - 2026-12-05
 
 - Ficha exclusiva de bestiário com estatísticas do Guia, retrato, quatro abas e ataques rápidos.
