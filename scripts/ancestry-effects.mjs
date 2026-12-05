@@ -1,11 +1,11 @@
-import {findAncestry,ancestryForActor,normalizeKey} from './class-catalog.mjs';
+import {findAncestry,findClass,ancestryForActor,normalizeKey} from './class-catalog.mjs';
 import {FEATURE_CATALOG,findFeature} from './feature-catalog.mjs';
 const ID='arcana-primaria',BASE='systems/'+ID+'/', ART=BASE+'assets/sheet/helmet.png';
 const attrib={for:'Força',des:'Destreza',con:'Constituição',int:'Inteligência',sab:'Sabedoria',car:'Carisma'},saves={vigor:'Vigor',reflexos:'Reflexos',magia:'Magia'};
 export const MODIFIERS=[{kind:'sleepHours',attribute:'',key:'system.sleepHours',type:'override',label:'Horas de sono'},
  {kind:'acBonus',attribute:'',key:'system.acModifier',type:'add',label:'Bônus de CA'},
  {kind:'initiativeBonus',attribute:'',key:'system.effectModifiers.initiative',type:'add',label:'Bônus de iniciativa'},
- {kind:'movementBonus',attribute:'',key:'system.movement',type:'add',label:'Movimento (pés)'},
+ {kind:'movementBonus',attribute:'',key:'system.movement',type:'add',label:'Movimento (pés)'},{kind:'extraAttack',attribute:'',key:'system.effectModifiers.extraAttacks',type:'add',label:'Ataques adicionais'},{kind:'ammoCapacity',attribute:'',key:'system.effectModifiers.ammoCapacity',type:'override',label:'Capacidade da aljava'},{kind:'unarmoredAC',attribute:'',key:'system.effectModifiers.unarmoredAC',type:'override',label:'CA sem armadura'},
  ...Object.entries(attrib).flatMap(([k,l])=>[{kind:'attributeBonus',attribute:k,key:'system.attributes.'+k,type:'add',label:'Atributo: '+l},{kind:'attributeModifier',attribute:k,key:'system.effectModifiers.attributes.'+k,type:'add',label:'Ajuste: '+l}]),
  ...Object.entries(saves).map(([k,l])=>({kind:'saveBonus',attribute:k,key:'system.effectModifiers.saves.'+k,type:'add',label:'Proteção: '+l}))];
 export const MONSTER_MODIFIERS=[{key:'system.ac',type:'add',label:'CA'},{key:'system.initiative',type:'add',label:'Iniciativa'},{key:'system.movement',type:'add',label:'Movimento (pés)'},{key:'system.bn',type:'add',label:'Bônus de nível'},{key:'system.hp.max',type:'add',label:'PV máximos'}];
@@ -59,7 +59,7 @@ export async function useAncestryFeature(key,actor){
  return await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor}),content});}finally{using.delete(lock);}
 }
 export function effectSheetContext(actor){
- const effects=Array.from(actor.allApplicableEffects?.()??actor.effects??[]).map(e=>({uuid:e.uuid,name:e.name,img:e.img||ART,disabled:e.disabled,active:e.active,managed:!!managed(e),source:findAncestry(e.getFlag(ID,'ancestryOwner'))?.name||e.getFlag(ID,'ancestryOwner')||e.item?.name||'Efeito manual',temporary:e.isTemporary,duration:e.duration?.label??(e.duration?.value!=null?e.duration.value+' '+e.duration.units:'Permanente'),changes:Array.from(e.system?.changes??[]).map(c=>({label:[...MODIFIERS,...MONSTER_MODIFIERS].find(x=>x.key===c.key)?.label??c.key,value:c.type==='add'&&Number(c.value)>=0?'+'+c.value:c.value,type:c.type}))}));
+ const effects=Array.from(actor.allApplicableEffects?.()??actor.effects??[]).map(e=>({uuid:e.uuid,name:e.name,img:e.img||ART,disabled:e.disabled,active:e.active,managed:!!(managed(e)||e.getFlag(ID,'classEffect')),managedLabel:e.getFlag(ID,'classEffect')?'Classe':'Ancestral',source:findClass(e.getFlag(ID,'classOwner'))?.name||findAncestry(e.getFlag(ID,'ancestryOwner'))?.name||e.getFlag(ID,'classOwner')||e.getFlag(ID,'ancestryOwner')||e.item?.name||'Efeito manual',temporary:e.isTemporary,duration:e.duration?.label??(e.duration?.value!=null?e.duration.value+' '+e.duration.units:'Permanente'),changes:Array.from(e.system?.changes??[]).map(c=>({label:[...MODIFIERS,...MONSTER_MODIFIERS].find(x=>x.key===c.key)?.label??c.key,value:c.type==='add'&&Number(c.value)>=0?'+'+c.value:c.value,type:c.type}))}));
  return {active:effects.filter(e=>e.active),inactive:effects.filter(e=>!e.active),count:effects.filter(e=>e.active).length};
 }
 export function resolveEffect(actor,uuid){return Array.from(actor.allApplicableEffects?.()??actor.effects??[]).find(e=>e.uuid===uuid);}

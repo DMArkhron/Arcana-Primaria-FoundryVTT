@@ -6,7 +6,7 @@ Arcana Primária é um RPG brasileiro de fantasia Old School criado por Alexandr
 
 - [Site do RPG](https://arcanaprimaria.com/)
 - **Foundry VTT:** V14
-- **Versão:** 0.1.7.2.3 (protótipo experimental)
+- **Versão:** 0.1.7.3.1 (protótipo experimental)
 - **Idioma:** Português brasileiro
 
 ## Recursos iniciais
@@ -18,7 +18,7 @@ Arcana Primária é um RPG brasileiro de fantasia Old School criado por Alexandr
 
 ## Combate (0.1.5)
 
-Selecione um alvo no mapa e clique em Atacar para abrir o diálogo de ataque. Escolha distância, cobertura, manobra, modificadores, munição e cargas mágicas. A CA de oponentes não é exibida; o mestre resolve ataques pendentes pelo chat. Role o dano separadamente e confirme a aplicação aos PV como mestre. No Combat Tracker, use **Iniciativa Arcana**; nas configurações do sistema escolha iniciativa individual ou por grupo e renovação por rodada.
+Selecione um alvo no mapa e clique em Atacar para abrir o diálogo de ataque. Escolha distância, cobertura, manobra, modificadores, munição e cargas mágicas. A CA de oponentes não é exibida; o mestre resolve ataques pendentes pelo chat. Role o dano separadamente e confirme a aplicação aos PV como mestre. Use o Combat Tracker nativo; nas configurações do sistema escolha iniciativa individual ou por grupo e renovação por rodada.
 
 ## Bestiário (0.1.6)
 
@@ -50,6 +50,10 @@ Os dois modelos de aventureiro incluem uma aba Classe com seleção visual, PV, 
 
 A aba Efeitos gerencia Active Effects nativos (criar, editar, ativar, desativar e excluir). As características ancestrais com modificadores explícitos são sincronizadas com a ancestralidade atual, sem duplicação. Sono reduzido de elfos e meio-elfos está integrado; ele não altera o requisito de repouso protegido. Características narrativas têm cards, sem bônus inventados. As macros oficiais são disponibilizadas automaticamente para o mestre, e seu uso por jogadores depende das permissões de macros do Foundry.
 
+### Habilidades de classe (0.1.7.3.1)
+
+As 18 classes possuem uma macro de consulta e uso de habilidades, instalada automaticamente no mundo. A ficha permite usar habilidades diretamente na aba Classe/Ancestralidade ou na lista de habilidades adicionadas. Os efeitos passivos suportados são sincronizados com classe e nível: CA, movimento, iniciativa, capacidade da aljava e ações adicionais de ataque. A quantidade de ataques é exibida na ficha; o controle das ações por rodada e dos custos ainda é manual. A troca de classe remove os efeitos gerenciados da anterior. A aba Efeitos permite suspender benefícios e sincronizar novamente. As habilidades situacionais e ações sem automação têm cards de consulta, sem aplicação indevida de bônus ou desconto de recursos.
+
 ## Instalação
 
 No Foundry VTT, abra **Sistemas de jogo → Instalar sistema** e cole o manifesto:
@@ -75,7 +79,7 @@ Clique nos nomes de atributos e proteções para rolar, nos títulos de equipame
 
 ### Publicação de atualizações
 
-1. Use versões incrementais dentro do marco ativo de inventário (`0.1.4.x`). Mudanças para o próximo marco dependem de autorização expressa do mantenedor.
+1. Use versões incrementais dentro do marco ativo de habilidades de classe (`0.1.7.3.x`). Mudanças para o próximo marco dependem de autorização expressa do mantenedor.
 2. Prepare os arquivos e o `system.json`, com `download` apontando para o ZIP da branch `release-<versão>`.
 3. Crie a branch de distribuição e confirme que seu manifesto contém a nova versão e o mesmo URL de download.
 4. Só depois publique esse manifesto na branch `main` para disponibilizar a atualização no Foundry.

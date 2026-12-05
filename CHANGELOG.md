@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 0.1.7.3.1 - 2026-12-05
+
+- Efeitos nativos para benefícios passivos suportados de classe, sincronizados por classe e nível, sem duplicação.
+- Macros para as 18 classes, seleção de habilidade, cards de consulta e botões de uso nas duas fichas de aventureiro.
+- CA do Legionário, Bárbaro sem armadura e Monge; movimento de Gladiador, Monge e Ladrão; iniciativa do Psiônico; capacidade da aljava e ataques adicionais exibidos na ficha.
+- Separação entre efeitos gerenciados por classe e ancestralidade. Custos, ações por rodada e condições de combate permanecem manuais nesta etapa.
+
 ## 0.1.7.2.3 - 2026-12-05
 
 - Efeitos nativos de ancestralidade, macros oficiais, card de uso e configuração de modificadores personalizados.
