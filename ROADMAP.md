@@ -1,6 +1,6 @@
 # Roteiro
 
-**Última versão publicada:** 0.1.7.0.1  
+**Última versão publicada:** 0.1.7.0.2  
 **Marco ativo:** 0.1.7.0.x — estrutura de dados de classes e ancestralidades.
 
 ## 0.1.x — fundação técnica
@@ -54,7 +54,8 @@ As etapas marcadas como concluídas representam implementação publicada. A val
 ### 0.1.7.0.x — estrutura de dados
 
 - [x] 0.1.7.0.1 — 18 classes, 8 ancestralidades, identificadores, metadados, tabelas de proteção, XP e conjuração, documentos nativos e dois compêndios integrados; remoção do botão de iniciativa redundante.
-- [ ] Conferência dos campos de habilidades, referências e requisitos específicos de classe; validação em Foundry V14.
+- [x] 0.1.7.0.2 — habilidades, características ancestrais, recursos, custos, recuperação, progressão e compêndio nativo de habilidades.
+- [ ] 0.1.7.0.3 — revisão dos dados e validação em Foundry V14.
 - [ ] Revisão de dados personalizados, migração e vinculação de registros a personagens existentes.
 
 ### Próximas subetapas

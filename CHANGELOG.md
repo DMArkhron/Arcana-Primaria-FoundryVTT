@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.1.7.0.2 - 2026-12-05
+
+- 152 habilidades e características vinculadas a 18 classes e 8 ancestralidades; compêndio nativo de habilidades.
+- Recursos, custos, gastos de atributo, recuperação, progressão e perfil de conjuração estruturados, sem automação antecipada.
+- Registros de classe e ancestralidade com links de consulta; compatibilidade com entradas da etapa anterior.
+
 ## 0.1.7.0.1 - 2026-12-05
 
 - Início da etapa de estrutura de dados: catálogo de 18 classes e 8 ancestralidades, tipos de Item próprios e dois compêndios nativos.

@@ -1,5 +1,4 @@
-// Base mecânica estruturada — Guia do Aventureiro v1.1, pp. 11, 14–52.
-// Nenhuma ancestralidade impõe bônus de atributo ou requisitos de classe.
+// Catálogo mecânico estruturado — Guia do Aventureiro v1.1.
 export const CLASS_CATALOG={
   "legionario": {
     "key": "legionario",
@@ -75,8 +74,45 @@ export const CLASS_CATALOG={
     "description": "Especialista em defesa e proteção de aliados.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 18,
-    "features": [],
-    "languages": []
+    "features": [
+      "class:legionario:ataque-extra",
+      "class:legionario:gasto-de-atributo",
+      "class:legionario:defensor",
+      "class:legionario:bloqueio-tatico",
+      "class:legionario:ataque-com-escudo",
+      "class:legionario:interceptar",
+      "class:legionario:progressao-de-dano"
+    ],
+    "languages": [],
+    "catalogVersion": "0.1.7.0.2",
+    "castingAttribute": "",
+    "castingTradition": "none",
+    "castingRequirements": "",
+    "castingRecovery": "",
+    "resourceDefinitions": [
+      {
+        "key": "for",
+        "name": "Gasto de FOR",
+        "kind": "attribute",
+        "maxFormula": "FOR",
+        "recovery": "week",
+        "recoveryAmount": 1,
+        "maxPerRound": 1,
+        "description": "Usa o atributo atual; regeneração de 1 ponto por semana. Limite global de 1 ponto gasto por rodada.",
+        "recoveryMode": "amount"
+      },
+      {
+        "key": "interceptar",
+        "name": "Interceptar",
+        "kind": "uses",
+        "maxFormula": "1",
+        "recovery": "round",
+        "recoveryAmount": 0,
+        "maxPerRound": 0,
+        "description": "Proteção de Reflexos para defender aliado até 15 pés; recebe metade do dano e termina adjacente.",
+        "recoveryMode": "reset"
+      }
+    ]
   },
   "arqueiro": {
     "key": "arqueiro",
@@ -152,8 +188,34 @@ export const CLASS_CATALOG={
     "description": "Combatente especializado em ataques à distância.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 20,
-    "features": [],
-    "languages": []
+    "features": [
+      "class:arqueiro:ataque-extra",
+      "class:arqueiro:gasto-de-atributo",
+      "class:arqueiro:capacidade-extra",
+      "class:arqueiro:sangue-frio",
+      "class:arqueiro:atirador-letal",
+      "class:arqueiro:tiro-de-precisao",
+      "class:arqueiro:debilitar"
+    ],
+    "languages": [],
+    "catalogVersion": "0.1.7.0.2",
+    "castingAttribute": "",
+    "castingTradition": "none",
+    "castingRequirements": "",
+    "castingRecovery": "",
+    "resourceDefinitions": [
+      {
+        "key": "des",
+        "name": "Gasto de DES",
+        "kind": "attribute",
+        "maxFormula": "DES",
+        "recovery": "week",
+        "recoveryAmount": 1,
+        "maxPerRound": 1,
+        "description": "Usa o atributo atual; regeneração de 1 ponto por semana. Limite global de 1 ponto gasto por rodada.",
+        "recoveryMode": "amount"
+      }
+    ]
   },
   "barbaro": {
     "key": "barbaro",
@@ -229,8 +291,35 @@ export const CLASS_CATALOG={
     "description": "Guerreiro dos ermos, resistente e feroz.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 22,
-    "features": [],
-    "languages": []
+    "features": [
+      "class:barbaro:ataque-extra",
+      "class:barbaro:gasto-de-atributo",
+      "class:barbaro:pele-de-ferro",
+      "class:barbaro:furia-de-aco",
+      "class:barbaro:grandes-armas",
+      "class:barbaro:escalar-superficies-dificeis",
+      "class:barbaro:sobrevivente-endurecido",
+      "class:barbaro:intimidante"
+    ],
+    "languages": [],
+    "catalogVersion": "0.1.7.0.2",
+    "castingAttribute": "",
+    "castingTradition": "none",
+    "castingRequirements": "",
+    "castingRecovery": "",
+    "resourceDefinitions": [
+      {
+        "key": "for",
+        "name": "Gasto de FOR",
+        "kind": "attribute",
+        "maxFormula": "FOR",
+        "recovery": "week",
+        "recoveryAmount": 1,
+        "maxPerRound": 1,
+        "description": "Usa o atributo atual; regeneração de 1 ponto por semana. Limite global de 1 ponto gasto por rodada.",
+        "recoveryMode": "amount"
+      }
+    ]
   },
   "gladiador": {
     "key": "gladiador",
@@ -306,8 +395,34 @@ export const CLASS_CATALOG={
     "description": "Combatente de arena, ágil e ambidestro.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 24,
-    "features": [],
-    "languages": []
+    "features": [
+      "class:gladiador:ataque-extra",
+      "class:gladiador:gasto-de-atributo",
+      "class:gladiador:movimento-rapido",
+      "class:gladiador:ambidestro",
+      "class:gladiador:desarmar",
+      "class:gladiador:pericia",
+      "class:gladiador:nascido-na-arena"
+    ],
+    "languages": [],
+    "catalogVersion": "0.1.7.0.2",
+    "castingAttribute": "",
+    "castingTradition": "none",
+    "castingRequirements": "",
+    "castingRecovery": "",
+    "resourceDefinitions": [
+      {
+        "key": "for",
+        "name": "Gasto de FOR",
+        "kind": "attribute",
+        "maxFormula": "FOR",
+        "recovery": "week",
+        "recoveryAmount": 1,
+        "maxPerRound": 1,
+        "description": "Usa o atributo atual; regeneração de 1 ponto por semana. Limite global de 1 ponto gasto por rodada.",
+        "recoveryMode": "amount"
+      }
+    ]
   },
   "lanceiro": {
     "key": "lanceiro",
@@ -383,8 +498,33 @@ export const CLASS_CATALOG={
     "description": "Cavaleiro especialista em lanças e investidas.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 26,
-    "features": [],
-    "languages": []
+    "features": [
+      "class:lanceiro:ataque-extra",
+      "class:lanceiro:gasto-de-atributo",
+      "class:lanceiro:rasteira",
+      "class:lanceiro:oportunidade",
+      "class:lanceiro:olhar-de-falcao",
+      "class:lanceiro:investida-brutal"
+    ],
+    "languages": [],
+    "catalogVersion": "0.1.7.0.2",
+    "castingAttribute": "",
+    "castingTradition": "none",
+    "castingRequirements": "",
+    "castingRecovery": "",
+    "resourceDefinitions": [
+      {
+        "key": "for",
+        "name": "Gasto de FOR",
+        "kind": "attribute",
+        "maxFormula": "FOR",
+        "recovery": "week",
+        "recoveryAmount": 1,
+        "maxPerRound": 1,
+        "description": "Usa o atributo atual; regeneração de 1 ponto por semana. Limite global de 1 ponto gasto por rodada.",
+        "recoveryMode": "amount"
+      }
+    ]
   },
   "clerigo": {
     "key": "clerigo",
@@ -590,8 +730,43 @@ export const CLASS_CATALOG={
     "description": "Sacerdote dedicado a milagres e ao combate sagrado.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 28,
-    "features": [],
-    "languages": []
+    "features": [
+      "class:clerigo:gasto-de-atributo",
+      "class:clerigo:armas-abencoadas",
+      "class:clerigo:magias",
+      "class:clerigo:exorcismo-poder-de-fe",
+      "class:clerigo:lealdade-de-fe"
+    ],
+    "languages": [],
+    "catalogVersion": "0.1.7.0.2",
+    "castingAttribute": "sab",
+    "castingTradition": "divine",
+    "castingRequirements": "Símbolo sagrado",
+    "castingRecovery": "Amanhecer; 1 hora de oração ou meditação",
+    "resourceDefinitions": [
+      {
+        "key": "sab",
+        "name": "Gasto de SAB",
+        "kind": "attribute",
+        "maxFormula": "SAB",
+        "recovery": "week",
+        "recoveryAmount": 1,
+        "maxPerRound": 1,
+        "description": "Usa o atributo atual; regeneração de 1 ponto por semana. Limite global de 1 ponto gasto por rodada.",
+        "recoveryMode": "amount"
+      },
+      {
+        "key": "spellcasting",
+        "name": "Conjuração",
+        "kind": "spell-circles",
+        "maxFormula": "spellProgression",
+        "recovery": "day",
+        "recoveryAmount": 0,
+        "maxPerRound": 0,
+        "description": "Amanhecer; 1 hora de oração ou meditação",
+        "recoveryMode": "reset"
+      }
+    ]
   },
   "paladino": {
     "key": "paladino",
@@ -692,8 +867,71 @@ export const CLASS_CATALOG={
     "description": "Defensor sagrado e guerreiro disciplinado.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 30,
-    "features": [],
-    "languages": []
+    "features": [
+      "class:paladino:gasto-de-atributo",
+      "class:paladino:combatente-cruzado",
+      "class:paladino:aura-passiva",
+      "class:paladino:cura-milagrosa",
+      "class:paladino:protecao-divina",
+      "class:paladino:exorcismo-poder-de-fe",
+      "class:paladino:cavalo-de-guerra",
+      "class:paladino:dano-adicional",
+      "class:paladino:interrogador-nato",
+      "class:paladino:juramento",
+      "class:paladino:magias"
+    ],
+    "languages": [],
+    "catalogVersion": "0.1.7.0.2",
+    "castingAttribute": "sab",
+    "castingTradition": "divine",
+    "castingRequirements": "Juramento à divindade",
+    "castingRecovery": "Diária",
+    "resourceDefinitions": [
+      {
+        "key": "con",
+        "name": "Gasto de CON",
+        "kind": "attribute",
+        "maxFormula": "CON",
+        "recovery": "week",
+        "recoveryAmount": 1,
+        "maxPerRound": 1,
+        "description": "Usa o atributo atual; regeneração de 1 ponto por semana. Limite global de 1 ponto gasto por rodada.",
+        "recoveryMode": "amount"
+      },
+      {
+        "key": "cura-milagrosa",
+        "name": "Cura milagrosa",
+        "kind": "uses",
+        "maxFormula": "1",
+        "recovery": "day",
+        "recoveryAmount": 0,
+        "maxPerRound": 0,
+        "description": "Toca uma criatura para curar 2 PV por BN, usando uma ação.",
+        "recoveryMode": "reset"
+      },
+      {
+        "key": "interrogador-nato",
+        "name": "Interrogador nato",
+        "kind": "uses",
+        "maxFormula": "1",
+        "recovery": "day",
+        "recoveryAmount": 0,
+        "maxPerRound": 0,
+        "description": "Uma vez ao dia, exige veracidade de criatura que falhe em proteção de Magia.",
+        "recoveryMode": "reset"
+      },
+      {
+        "key": "spellcasting",
+        "name": "Conjuração",
+        "kind": "daily-spells",
+        "maxFormula": "dailySpellProgression",
+        "recovery": "day",
+        "recoveryAmount": 0,
+        "maxPerRound": 0,
+        "description": "Diária",
+        "recoveryMode": "reset"
+      }
+    ]
   },
   "druida": {
     "key": "druida",
@@ -899,8 +1137,68 @@ export const CLASS_CATALOG={
     "description": "Guardião da natureza e das transformações animais.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 32,
-    "features": [],
-    "languages": []
+    "features": [
+      "class:druida:gasto-de-atributo",
+      "class:druida:transformacao-em-animal",
+      "class:druida:sintonia-animal",
+      "class:druida:limites-de-transformacao",
+      "class:druida:identificar-plantas-venenos-e-agua-potavel",
+      "class:druida:lealdade-natural",
+      "class:druida:armas-druidicas",
+      "class:druida:magias"
+    ],
+    "languages": [],
+    "catalogVersion": "0.1.7.0.2",
+    "castingAttribute": "sab",
+    "castingTradition": "divine",
+    "castingRequirements": "Pacto natural",
+    "castingRecovery": "Diária",
+    "resourceDefinitions": [
+      {
+        "key": "sab",
+        "name": "Gasto de SAB",
+        "kind": "attribute",
+        "maxFormula": "SAB",
+        "recovery": "week",
+        "recoveryAmount": 1,
+        "maxPerRound": 1,
+        "description": "Usa o atributo atual; regeneração de 1 ponto por semana. Limite global de 1 ponto gasto por rodada.",
+        "recoveryMode": "amount"
+      },
+      {
+        "key": "transformacao",
+        "name": "Transformação em animal",
+        "kind": "uses",
+        "maxFormula": "BN",
+        "recovery": "day",
+        "recoveryAmount": 0,
+        "maxPerRound": 0,
+        "description": "Transforma-se em animal de sintonia, Médio ou Pequeno, até seus DV; requer movimento.",
+        "recoveryMode": "reset"
+      },
+      {
+        "key": "sintonia-animal",
+        "name": "Sintonia animal",
+        "kind": "uses",
+        "maxFormula": "1",
+        "recovery": "day",
+        "recoveryAmount": 0,
+        "maxPerRound": 0,
+        "description": "Toca animal vivo e testa SAB + BN, uma vez ao dia; começa com um animal em sintonia.",
+        "recoveryMode": "reset"
+      },
+      {
+        "key": "spellcasting",
+        "name": "Conjuração",
+        "kind": "spell-circles",
+        "maxFormula": "spellProgression",
+        "recovery": "day",
+        "recoveryAmount": 0,
+        "maxPerRound": 0,
+        "description": "Diária",
+        "recoveryMode": "reset"
+      }
+    ]
   },
   "monge": {
     "key": "monge",
@@ -1096,8 +1394,81 @@ export const CLASS_CATALOG={
     "description": "Estudioso das artes marciais e da metafísica.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 34,
-    "features": [],
-    "languages": []
+    "features": [
+      "class:monge:gasto-de-atributo",
+      "class:monge:espirito-combatente",
+      "class:monge:caminhante-das-nuvens",
+      "class:monge:meditacao",
+      "class:monge:punhos-metafisicos",
+      "class:monge:inspiracao-vital",
+      "class:monge:fluidez-entropica",
+      "class:monge:o-caminho-da-mente",
+      "class:monge:filosofia-marcial",
+      "class:monge:magias"
+    ],
+    "languages": [],
+    "catalogVersion": "0.1.7.0.2",
+    "castingAttribute": "int",
+    "castingTradition": "psionic",
+    "castingRequirements": "Meditação; sem grimório",
+    "castingRecovery": "Diária",
+    "resourceDefinitions": [
+      {
+        "key": "int",
+        "name": "Gasto de INT",
+        "kind": "attribute",
+        "maxFormula": "INT",
+        "recovery": "week",
+        "recoveryAmount": 1,
+        "maxPerRound": 1,
+        "description": "Usa o atributo atual; regeneração de 1 ponto por semana. Limite global de 1 ponto gasto por rodada.",
+        "recoveryMode": "amount"
+      },
+      {
+        "key": "inspiracao-vital",
+        "name": "Inspiração vital",
+        "kind": "uses",
+        "maxFormula": "1",
+        "recovery": "day",
+        "recoveryAmount": 0,
+        "maxPerRound": 0,
+        "description": "Ritual de uma hora, INT + BN CD 15; aliados a 15 pés recebem PV igual ao BN.",
+        "recoveryMode": "reset"
+      },
+      {
+        "key": "fluidez",
+        "name": "Fluidez entrópica",
+        "kind": "uses",
+        "maxFormula": "1",
+        "recovery": "day",
+        "recoveryAmount": 0,
+        "maxPerRound": 0,
+        "description": "Escolhe diariamente: +1 dano com punhos e opção de empurrão; +2 CA; ou BN em testes sociais.",
+        "recoveryMode": "reset"
+      },
+      {
+        "key": "caminho-da-mente",
+        "name": "O caminho da mente",
+        "kind": "uses",
+        "maxFormula": "1",
+        "recovery": "day",
+        "recoveryAmount": 0,
+        "maxPerRound": 0,
+        "description": "INT + BN CD 15 para restaurar habilidade limitada ou uso de magia de um aliado.",
+        "recoveryMode": "reset"
+      },
+      {
+        "key": "spellcasting",
+        "name": "Conjuração",
+        "kind": "spell-circles",
+        "maxFormula": "spellProgression",
+        "recovery": "day",
+        "recoveryAmount": 0,
+        "maxPerRound": 0,
+        "description": "Diária",
+        "recoveryMode": "reset"
+      }
+    ]
   },
   "ladrao": {
     "key": "ladrao",
@@ -1173,9 +1544,40 @@ export const CLASS_CATALOG={
     "description": "Especialista em furtividade e tesouros.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 36,
-    "features": [],
+    "features": [
+      "class:ladrao:gasto-de-atributo",
+      "class:ladrao:esconder-se-mover-se-silenciosamente",
+      "class:ladrao:escalar-superficies-dificeis",
+      "class:ladrao:detectar-armadilhas",
+      "class:ladrao:desarmar-armadilha",
+      "class:ladrao:ouvir-ruidos",
+      "class:ladrao:furtar-bolsos",
+      "class:ladrao:forjar-documentos",
+      "class:ladrao:abrir-fechaduras",
+      "class:ladrao:movimentos-felinos",
+      "class:ladrao:golpe-de-sorte",
+      "class:ladrao:giria-marginal"
+    ],
     "languages": [
       "Gíria marginal"
+    ],
+    "catalogVersion": "0.1.7.0.2",
+    "castingAttribute": "",
+    "castingTradition": "none",
+    "castingRequirements": "",
+    "castingRecovery": "",
+    "resourceDefinitions": [
+      {
+        "key": "des",
+        "name": "Gasto de DES",
+        "kind": "attribute",
+        "maxFormula": "DES",
+        "recovery": "week",
+        "recoveryAmount": 1,
+        "maxPerRound": 1,
+        "description": "Usa o atributo atual; regeneração de 1 ponto por semana. Limite global de 1 ponto gasto por rodada.",
+        "recoveryMode": "amount"
+      }
     ]
   },
   "assassino": {
@@ -1252,9 +1654,37 @@ export const CLASS_CATALOG={
     "description": "Especialista em discrição e anatomia.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 38,
-    "features": [],
+    "features": [
+      "class:assassino:gasto-de-atributo",
+      "class:assassino:esconder-se-mover-se-silenciosamente",
+      "class:assassino:escalar-superficies-dificeis",
+      "class:assassino:ouvir-ruidos",
+      "class:assassino:assassinar",
+      "class:assassino:mestre-de-venenos",
+      "class:assassino:camaleao-urbano",
+      "class:assassino:lutador-letal",
+      "class:assassino:giria-marginal"
+    ],
     "languages": [
       "Gíria marginal"
+    ],
+    "catalogVersion": "0.1.7.0.2",
+    "castingAttribute": "",
+    "castingTradition": "none",
+    "castingRequirements": "",
+    "castingRecovery": "",
+    "resourceDefinitions": [
+      {
+        "key": "des",
+        "name": "Gasto de DES",
+        "kind": "attribute",
+        "maxFormula": "DES",
+        "recovery": "week",
+        "recoveryAmount": 1,
+        "maxPerRound": 1,
+        "description": "Usa o atributo atual; regeneração de 1 ponto por semana. Limite global de 1 ponto gasto por rodada.",
+        "recoveryMode": "amount"
+      }
     ]
   },
   "bardo": {
@@ -1451,9 +1881,48 @@ export const CLASS_CATALOG={
     "description": "Artista e erudito de tradições arcanas.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 40,
-    "features": [],
+    "features": [
+      "class:bardo:gasto-de-atributo",
+      "class:bardo:ouvir-ruidos",
+      "class:bardo:espalhar-boatos",
+      "class:bardo:cancao",
+      "class:bardo:notas-letais",
+      "class:bardo:decifrar-codigos-e-linguas",
+      "class:bardo:imitacao-perfeita",
+      "class:bardo:magias",
+      "class:bardo:giria-marginal"
+    ],
     "languages": [
       "Gíria marginal"
+    ],
+    "catalogVersion": "0.1.7.0.2",
+    "castingAttribute": "car",
+    "castingTradition": "mixed",
+    "castingRequirements": "Instrumento musical",
+    "castingRecovery": "Diária",
+    "resourceDefinitions": [
+      {
+        "key": "car",
+        "name": "Gasto de CAR",
+        "kind": "attribute",
+        "maxFormula": "CAR",
+        "recovery": "week",
+        "recoveryAmount": 1,
+        "maxPerRound": 1,
+        "description": "Usa o atributo atual; regeneração de 1 ponto por semana. Limite global de 1 ponto gasto por rodada.",
+        "recoveryMode": "amount"
+      },
+      {
+        "key": "spellcasting",
+        "name": "Conjuração",
+        "kind": "spell-circles",
+        "maxFormula": "spellProgression",
+        "recovery": "day",
+        "recoveryAmount": 0,
+        "maxPerRound": 0,
+        "description": "Diária",
+        "recoveryMode": "reset"
+      }
     ]
   },
   "desbravador": {
@@ -1530,8 +1999,49 @@ export const CLASS_CATALOG={
     "description": "Especialista em exploração e sobrevivência.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 42,
-    "features": [],
-    "languages": []
+    "features": [
+      "class:desbravador:gasto-de-atributo",
+      "class:desbravador:sobrevivencialista",
+      "class:desbravador:caca-predileta",
+      "class:desbravador:ambidestro",
+      "class:desbravador:domesticar-animal-selvagem",
+      "class:desbravador:navegador-nato",
+      "class:desbravador:esconder-se-mover-se-silenciosamente",
+      "class:desbravador:escalar-superficies-dificeis",
+      "class:desbravador:detectar-armadilhas",
+      "class:desbravador:desarmar-armadilha",
+      "class:desbravador:ouvir-ruidos"
+    ],
+    "languages": [],
+    "catalogVersion": "0.1.7.0.2",
+    "castingAttribute": "",
+    "castingTradition": "none",
+    "castingRequirements": "",
+    "castingRecovery": "",
+    "resourceDefinitions": [
+      {
+        "key": "des",
+        "name": "Gasto de DES",
+        "kind": "attribute",
+        "maxFormula": "DES",
+        "recovery": "week",
+        "recoveryAmount": 1,
+        "maxPerRound": 1,
+        "description": "Usa o atributo atual; regeneração de 1 ponto por semana. Limite global de 1 ponto gasto por rodada.",
+        "recoveryMode": "amount"
+      },
+      {
+        "key": "caca-predileta",
+        "name": "Caça predileta",
+        "kind": "uses",
+        "maxFormula": "1",
+        "recovery": "day",
+        "recoveryAmount": 0,
+        "maxPerRound": 0,
+        "description": "Escolhe espécie no início do dia, SAB + BN; sucesso concede +2 acerto e dano contra ela. CD depende dos DV.",
+        "recoveryMode": "reset"
+      }
+    ]
   },
   "espiao": {
     "key": "espiao",
@@ -1607,8 +2117,39 @@ export const CLASS_CATALOG={
     "description": "Especialista em disfarces e informações.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 44,
-    "features": [],
-    "languages": []
+    "features": [
+      "class:espiao:gasto-de-atributo",
+      "class:espiao:decifrar-codigos-e-linguas",
+      "class:espiao:disfarce",
+      "class:espiao:impeto-de-fuga",
+      "class:espiao:escalar-superficies-dificeis",
+      "class:espiao:esconder-se-mover-se-silenciosamente",
+      "class:espiao:perito-em-armas-furtivas",
+      "class:espiao:tiro-versatil",
+      "class:espiao:desacordar-inimigo",
+      "class:espiao:detectar-armadilhas",
+      "class:espiao:desarmar-armadilha",
+      "class:espiao:ouvir-ruidos"
+    ],
+    "languages": [],
+    "catalogVersion": "0.1.7.0.2",
+    "castingAttribute": "",
+    "castingTradition": "none",
+    "castingRequirements": "",
+    "castingRecovery": "",
+    "resourceDefinitions": [
+      {
+        "key": "des",
+        "name": "Gasto de DES",
+        "kind": "attribute",
+        "maxFormula": "DES",
+        "recovery": "week",
+        "recoveryAmount": 1,
+        "maxPerRound": 1,
+        "description": "Usa o atributo atual; regeneração de 1 ponto por semana. Limite global de 1 ponto gasto por rodada.",
+        "recoveryMode": "amount"
+      }
+    ]
   },
   "mago": {
     "key": "mago",
@@ -1829,8 +2370,53 @@ export const CLASS_CATALOG={
     "description": "Estudioso das artes arcanas.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 46,
-    "features": [],
-    "languages": []
+    "features": [
+      "class:mago:gasto-de-atributo",
+      "class:mago:magias",
+      "class:mago:imbuir-armas",
+      "class:mago:escriba"
+    ],
+    "languages": [],
+    "catalogVersion": "0.1.7.0.2",
+    "castingAttribute": "int",
+    "castingTradition": "arcane",
+    "castingRequirements": "Lista de Mago",
+    "castingRecovery": "Diária",
+    "resourceDefinitions": [
+      {
+        "key": "int",
+        "name": "Gasto de INT",
+        "kind": "attribute",
+        "maxFormula": "INT",
+        "recovery": "week",
+        "recoveryAmount": 1,
+        "maxPerRound": 1,
+        "description": "Usa o atributo atual; regeneração de 1 ponto por semana. Limite global de 1 ponto gasto por rodada.",
+        "recoveryMode": "amount"
+      },
+      {
+        "key": "escriba",
+        "name": "Escriba",
+        "kind": "uses",
+        "maxFormula": "1",
+        "recovery": "week",
+        "recoveryAmount": 0,
+        "maxPerRound": 0,
+        "description": "A partir do 3º nível, inscreve um pergaminho por semana; INT + BN CD15, magia conhecida de círculo abaixo do máximo, deduz uso diário.",
+        "recoveryMode": "reset"
+      },
+      {
+        "key": "spellcasting",
+        "name": "Conjuração",
+        "kind": "spell-circles",
+        "maxFormula": "spellProgression",
+        "recovery": "day",
+        "recoveryAmount": 0,
+        "maxPerRound": 0,
+        "description": "Diária",
+        "recoveryMode": "reset"
+      }
+    ]
   },
   "ilusionista": {
     "key": "ilusionista",
@@ -2051,8 +2637,43 @@ export const CLASS_CATALOG={
     "description": "Arcanista especializado em ilusões.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 48,
-    "features": [],
-    "languages": []
+    "features": [
+      "class:ilusionista:gasto-de-atributo",
+      "class:ilusionista:magias",
+      "class:ilusionista:mestre-do-escapismo",
+      "class:ilusionista:espetaculo-de-ilusoes",
+      "class:ilusionista:imbuir-armas"
+    ],
+    "languages": [],
+    "catalogVersion": "0.1.7.0.2",
+    "castingAttribute": "int",
+    "castingTradition": "arcane",
+    "castingRequirements": "Lista de Ilusionista",
+    "castingRecovery": "Diária",
+    "resourceDefinitions": [
+      {
+        "key": "int",
+        "name": "Gasto de INT",
+        "kind": "attribute",
+        "maxFormula": "INT",
+        "recovery": "week",
+        "recoveryAmount": 1,
+        "maxPerRound": 1,
+        "description": "Usa o atributo atual; regeneração de 1 ponto por semana. Limite global de 1 ponto gasto por rodada.",
+        "recoveryMode": "amount"
+      },
+      {
+        "key": "spellcasting",
+        "name": "Conjuração",
+        "kind": "spell-circles",
+        "maxFormula": "spellProgression",
+        "recovery": "day",
+        "recoveryAmount": 0,
+        "maxPerRound": 0,
+        "description": "Diária",
+        "recoveryMode": "reset"
+      }
+    ]
   },
   "necromante": {
     "key": "necromante",
@@ -2273,8 +2894,55 @@ export const CLASS_CATALOG={
     "description": "Arcanista dedicado à metafísica da morte.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 50,
-    "features": [],
-    "languages": []
+    "features": [
+      "class:necromante:gasto-de-atributo",
+      "class:necromante:magias",
+      "class:necromante:fabricar-golem",
+      "class:necromante:ativacao-do-golem",
+      "class:necromante:laboratorio",
+      "class:necromante:imbuir-armas"
+    ],
+    "languages": [],
+    "catalogVersion": "0.1.7.0.2",
+    "castingAttribute": "int",
+    "castingTradition": "arcane",
+    "castingRequirements": "Lista de Necromante",
+    "castingRecovery": "Diária",
+    "resourceDefinitions": [
+      {
+        "key": "int",
+        "name": "Gasto de INT",
+        "kind": "attribute",
+        "maxFormula": "INT",
+        "recovery": "week",
+        "recoveryAmount": 1,
+        "maxPerRound": 1,
+        "description": "Usa o atributo atual; regeneração de 1 ponto por semana. Limite global de 1 ponto gasto por rodada.",
+        "recoveryMode": "amount"
+      },
+      {
+        "key": "golem-ativo",
+        "name": "Fabricar golem",
+        "kind": "maintained",
+        "maxFormula": "1",
+        "recovery": "maintained",
+        "recoveryAmount": 0,
+        "maxPerRound": 0,
+        "description": "Cria um golem ativo por vez; PV 1d8 por BN e proteções de guerreiro em nível igual ao BN.",
+        "recoveryMode": "manual"
+      },
+      {
+        "key": "spellcasting",
+        "name": "Conjuração",
+        "kind": "spell-circles",
+        "maxFormula": "spellProgression",
+        "recovery": "day",
+        "recoveryAmount": 0,
+        "maxPerRound": 0,
+        "description": "Diária",
+        "recoveryMode": "reset"
+      }
+    ]
   },
   "psionico": {
     "key": "psionico",
@@ -2495,8 +3163,43 @@ export const CLASS_CATALOG={
     "description": "Especialista em clarividência e poderes mentais.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 52,
-    "features": [],
-    "languages": []
+    "features": [
+      "class:psionico:gasto-de-atributo",
+      "class:psionico:magias",
+      "class:psionico:leitura-fria",
+      "class:psionico:preparado",
+      "class:psionico:imbuir-armas"
+    ],
+    "languages": [],
+    "catalogVersion": "0.1.7.0.2",
+    "castingAttribute": "int",
+    "castingTradition": "psionic",
+    "castingRequirements": "Lista de Psiônico",
+    "castingRecovery": "Diária",
+    "resourceDefinitions": [
+      {
+        "key": "int",
+        "name": "Gasto de INT",
+        "kind": "attribute",
+        "maxFormula": "INT",
+        "recovery": "week",
+        "recoveryAmount": 1,
+        "maxPerRound": 1,
+        "description": "Usa o atributo atual; regeneração de 1 ponto por semana. Limite global de 1 ponto gasto por rodada.",
+        "recoveryMode": "amount"
+      },
+      {
+        "key": "spellcasting",
+        "name": "Conjuração",
+        "kind": "spell-circles",
+        "maxFormula": "spellProgression",
+        "recovery": "day",
+        "recoveryAmount": 0,
+        "maxPerRound": 0,
+        "description": "Diária",
+        "recoveryMode": "reset"
+      }
+    ]
   }
 };
 export const ANCESTRY_CATALOG={
@@ -2513,7 +3216,11 @@ export const ANCESTRY_CATALOG={
     "description": "Experiência em negociação, liderança e expedições.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 14,
-    "features": []
+    "features": [
+      "ancestry:humano:negociacao-e-lideranca"
+    ],
+    "catalogVersion": "0.1.7.0.2",
+    "resourceDefinitions": []
   },
   "elfo": {
     "key": "elfo",
@@ -2529,7 +3236,12 @@ export const ANCESTRY_CATALOG={
     "description": "Tradições arcanas e ancestrais; dorme três horas por dia.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 14,
-    "features": []
+    "features": [
+      "ancestry:elfo:tradicoes-ancestrais",
+      "ancestry:elfo:sono-reduzido"
+    ],
+    "catalogVersion": "0.1.7.0.2",
+    "resourceDefinitions": []
   },
   "meio-elfo": {
     "key": "meio-elfo",
@@ -2545,7 +3257,12 @@ export const ANCESTRY_CATALOG={
     "description": "Facilidade diplomática e erudição; dorme quatro horas por dia.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 15,
-    "features": []
+    "features": [
+      "ancestry:meio-elfo:diplomacia",
+      "ancestry:meio-elfo:sono-reduzido"
+    ],
+    "catalogVersion": "0.1.7.0.2",
+    "resourceDefinitions": []
   },
   "anao": {
     "key": "anao",
@@ -2561,7 +3278,11 @@ export const ANCESTRY_CATALOG={
     "description": "Conhecimento de arquitetura em pedra e habilidade artesanal.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 15,
-    "features": []
+    "features": [
+      "ancestry:anao:artifice-e-arquitetura"
+    ],
+    "catalogVersion": "0.1.7.0.2",
+    "resourceDefinitions": []
   },
   "pequenino": {
     "key": "pequenino",
@@ -2577,7 +3298,11 @@ export const ANCESTRY_CATALOG={
     "description": "Furtividade natural e convivência social.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 15,
-    "features": []
+    "features": [
+      "ancestry:pequenino:furtividade-natural"
+    ],
+    "catalogVersion": "0.1.7.0.2",
+    "resourceDefinitions": []
   },
   "gnomo": {
     "key": "gnomo",
@@ -2593,7 +3318,11 @@ export const ANCESTRY_CATALOG={
     "description": "Criatividade, engenho e conhecimento de armadilhas.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 15,
-    "features": []
+    "features": [
+      "ancestry:gnomo:engenho-e-armadilhas"
+    ],
+    "catalogVersion": "0.1.7.0.2",
+    "resourceDefinitions": []
   },
   "orc": {
     "key": "orc",
@@ -2609,7 +3338,11 @@ export const ANCESTRY_CATALOG={
     "description": "Tradição de combate e estratégia.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 16,
-    "features": []
+    "features": [
+      "ancestry:orc:tradicao-guerreira"
+    ],
+    "catalogVersion": "0.1.7.0.2",
+    "resourceDefinitions": []
   },
   "goblin": {
     "key": "goblin",
@@ -2625,7 +3358,11 @@ export const ANCESTRY_CATALOG={
     "description": "Agilidade e conhecimento de fauna e flora.",
     "source": "Guia do Aventureiro v1.1",
     "sourcePage": 16,
-    "features": []
+    "features": [
+      "ancestry:goblin:conhecimento-natural"
+    ],
+    "catalogVersion": "0.1.7.0.2",
+    "resourceDefinitions": []
   }
 };
 export const normalizeKey=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
