@@ -151,12 +151,12 @@
     <div class="ap-original-manager-list">{{#each spells}}
       <div class="ap-original-manager-item">
         <img src="{{img}}" alt="">
-        <div><strong>{{name}}</strong><small>{{circle}}º círculo{{#if spent}} · Gasta{{/if}}</small></div>
+        <div><strong>{{name}}</strong><small>{{circle}}º círculo{{#if spent}} · Gasta{{else}}{{#if prepared}} · Preparada{{/if}}{{/if}}</small></div>{{#if ../canEdit}}<button type="button" data-action="togglePrepared" data-id="{{id}}" aria-pressed="{{prepared}}">{{#if prepared}}Preparada{{else}}Preparar{{/if}}</button>{{#unless ../magicVariant}}<button type="button" data-action="toggleSpent" data-id="{{id}}" title="{{#if spent}}Restaurar{{else}}Marcar gasta{{/if}}"><i class="fa-solid fa-rotate-left"></i></button>{{/unless}}{{/if}}
         <button type="button" data-action="rollItem" data-id="{{id}}">Conjurar</button>
         <button type="button" data-action="editItem" data-id="{{id}}" title="Abrir {{name}}"><i class="fa-solid fa-pen"></i></button>
       </div>{{else}}<p>Nenhuma magia.</p>{{/each}}
     </div>
-    <p class="ap-original-note">Os usos máximos e atuais por círculo da página de magias são registros manuais; a regra de conjuração configurada no mundo continua a mesma.</p>
+    <p class="ap-original-note">Defina os usos máximos e atuais por círculo na página de magias. No modo padrão, a preparação e a conjuração respeitam os limites configurados.</p>
     <div class="ap-original-manager-heading"><h3>Habilidades</h3>{{#if canEdit}}<button type="button" data-action="addItem" data-types="feature"><i class="fa-solid fa-plus"></i> Adicionar</button>{{/if}}</div>
     <div class="ap-original-manager-list">{{#each features}}
       <div class="ap-original-manager-item">

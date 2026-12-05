@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.1.3.11 - 2026-12-05
+
+- Grimório por círculo, preparação, estados de uso e controles de usos por círculo.
+- Propriedades de equipamentos por categoria, totais de carga e valor, consumíveis com uso direto. Magias sem propriedades de inventário.
+
 ## 0.1.3.10 - 2026-12-04
 
 - Cards de sucesso verdes e falha vermelhos; bordas dos cartões de atributos e proteções corrigidas.

@@ -4,14 +4,18 @@
   <div class="ap-section-heading"><h3>Detalhes da habilidade</h3></div>
   <div class="ap-grid ap-fields ap-feature-detail"><label>Alcance (se aplicável)<input name="system.range" value="{{s.range}}"></label></div>
   {{else}}
+  {{#unless spell}}
   <div class="ap-section-heading"><h3>Propriedades</h3></div><div class="ap-grid ap-fields">
-    <label>Quantidade<input type="number" name="system.quantity" value="{{s.quantity}}"></label>
-    <label>Peso (moedas)<input type="number" name="system.weight" value="{{s.weight}}"></label>
-    <label>Preço (PO)<input type="number" name="system.price" value="{{s.price}}"></label>
+    <label>Quantidade<input type="number" name="system.quantity" value="{{s.quantity}}" min="0"></label>
+    <label>Peso unitário (moedas)<input type="number" name="system.weight" value="{{s.weight}}" min="0"></label>
+    <label>Preço unitário (PO)<input type="number" name="system.price" value="{{s.price}}" min="0"></label>
     <label class="ap-item-check"><input type="checkbox" name="system.equipped" {{checked s.equipped}}> Equipado</label>
     {{#unless weapon}}{{#unless spell}}<label>Alcance<input name="system.range" value="{{s.range}}"></label>{{/unless}}{{/unless}}
   </div>
+  <div class="ap-item-totals"><span>Carga total: <b>{{totalWeight}}</b> moedas</span><span>Valor total: <b>{{totalPrice}}</b> PO</span></div>
+  {{/unless}}
   {{/if}}
+  {{#if equipment}}<div class="ap-section-heading"><h3>Classificação e uso</h3></div><div class="ap-grid ap-fields"><label>Categoria<select name="system.equipmentCategory">{{selectOptions equipmentCategories selected=s.equipmentCategory}}</select></label><label class="ap-item-check"><input type="checkbox" name="system.consumable" {{checked s.consumable}}> Consumível (cada uso consome 1 unidade)</label></div>{{/if}}
   {{#if weapon}}<div class="ap-section-heading"><h3>Características da arma</h3></div><div class="ap-grid ap-fields">
     <label>Dano<input name="system.damage" value="{{s.damage}}"></label>
     <label>Tipo de ataque<select name="system.attackType">{{selectOptions attackTypes selected=s.attackType}}</select></label>
