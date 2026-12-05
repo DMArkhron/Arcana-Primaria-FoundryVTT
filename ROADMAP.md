@@ -1,6 +1,6 @@
 # Roteiro
 
-**Última versão publicada:** 0.1.7.2  
+**Última versão publicada:** 0.1.7.2.1  
 **Marco ativo:** 0.1.7.2 — interface de classe e progressão.
 
 ## 0.1.x — fundação técnica

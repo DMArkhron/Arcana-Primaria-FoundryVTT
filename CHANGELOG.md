@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.1.7.2.1 - 2026-12-05
+
+- Aba Classe/Ancestralidade com seletores em janelas acessíveis pelos cartões de identificação, sem seção de troca de classe.
+- Características ancestrais e habilidades separadas por origem e ativação; lista de habilidades agrupada nas fichas interativa e clássica.
+- Cabeçalho responsivo e correção da centralização da pausa.
+
 ## 0.1.7.2 - 2026-12-05
 
 - Aba Classe nas duas fichas de aventureiro: identificação visual, XP, PV, nível, tabela e seleção de classe.
