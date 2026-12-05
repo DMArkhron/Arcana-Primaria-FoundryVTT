@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 0.1.3.12 - 2026-12-05
+
+- Editor visual de magia com botões de círculo, atributo, CD, sugestões de alcance/duração/área e estados integrados ao grimório.
+
 ## 0.1.3.11 - 2026-12-05
 
 - Grimório por círculo, preparação, estados de uso e controles de usos por círculo.

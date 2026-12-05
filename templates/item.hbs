@@ -1,5 +1,5 @@
-<section class="ap-sheet ap-item-sheet ap-item-ledger {{#if feature}}ap-feature-sheet{{/if}}">
-  <header class="ap-header"><img class="ap-portrait" src="{{item.img}}" data-edit="img" alt="Ícone" title="Alterar imagem"><div><span class="ap-kicker">ARCANA PRIMÁRIA ◆ {{typeLabel}}</span><label>Nome<input class="ap-name" name="name" value="{{item.name}}" aria-label="Nome"></label></div></header>
+<section class="ap-sheet ap-item-sheet ap-item-ledger {{#if feature}}ap-feature-sheet{{/if}} {{#if spell}}ap-spell-editor{{/if}}">
+  <header class="ap-header"><img class="ap-portrait" src="{{#if spell}}{{spellIcon}}{{else}}{{item.img}}{{/if}}" data-edit="img" alt="Ícone" title="Alterar imagem"><div><span class="ap-kicker">ARCANA PRIMÁRIA ◆ {{typeLabel}}</span><label>Nome<input class="ap-name" name="name" value="{{item.name}}" aria-label="Nome"></label></div></header>
   {{#if feature}}
   <div class="ap-section-heading"><h3>Detalhes da habilidade</h3></div>
   <div class="ap-grid ap-fields ap-feature-detail"><label>Alcance (se aplicável)<input name="system.range" value="{{s.range}}"></label></div>
@@ -28,9 +28,32 @@
   {{#if armor}}<div class="ap-section-heading"><h3>Proteção</h3></div><div class="ap-grid ap-fields">
     <label>CA / bônus de escudo<input type="number" name="system.ac" value="{{s.ac}}"></label><label>Metálica<input type="checkbox" name="system.metal" {{checked s.metal}}></label><label>Escudo<input type="checkbox" name="system.shield" {{checked s.shield}}></label>
   </div>{{/if}}
-  {{#if spell}}<div class="ap-section-heading"><h3>Propriedades mágicas</h3></div><div class="ap-grid ap-fields">
-    <label>Círculo<input type="number" name="system.circle" value="{{s.circle}}"></label><label>CD alternativa<input type="number" name="system.dc" value="{{s.dc}}"></label><label>Atributo<select name="system.magicAttribute">{{selectOptions magicAttributes selected=s.magicAttribute}}</select></label><label>Alcance<input name="system.range" value="{{s.range}}"></label><label>Duração<input name="system.duration" value="{{s.duration}}"></label><label>Área de efeito<input name="system.area" value="{{s.area}}"></label><label>Preparada<input type="checkbox" name="system.prepared" {{checked s.prepared}}></label><label>Gasta<input type="checkbox" name="system.spent" {{checked s.spent}}></label>
-  </div>{{/if}}
+  {{#if spell}}
+  <div class="ap-spell-edit-summary"><span><i class="fa-solid fa-book-open"></i> {{s.circle}}º círculo</span><span><i class="fa-solid fa-bookmark"></i> {{#if s.spent}}Gasta{{else}}{{#if s.prepared}}Preparada{{else}}Conhecida{{/if}}{{/if}}</span></div>
+  <div class="ap-section-heading"><h3><i class="fa-solid fa-book-open"></i> Círculo e conjuração</h3></div>
+  <div class="ap-spell-editor-panel">
+    <div class="ap-spell-edit-label">Círculo <small>Selecione o nível da magia de 1 a 9.</small></div>
+    <div class="ap-circle-picker">{{#each spellCircles}}<button type="button" data-action="spellCircle" data-value="{{value}}" aria-pressed="{{active}}" title="{{value}}º círculo">{{value}}</button>{{/each}}</div>
+    <div class="ap-spell-editor-pair">
+      <div><div class="ap-spell-edit-label">Atributo de conjuração <small>Usado na regra alternativa.</small></div><div class="ap-attribute-picker">{{#each spellAttributes}}<button type="button" data-action="spellAttribute" data-value="{{value}}" aria-pressed="{{active}}"><b>{{abbr}}</b><small>{{label}}</small></button>{{/each}}</div></div>
+      <div><div class="ap-spell-edit-label">CD alternativa <small>Aplicada à Feitiçaria Indomável.</small></div><div class="ap-dc-stepper"><button type="button" data-action="spellDC" data-delta="-1" aria-label="Diminuir CD">−</button><input type="number" name="system.dc" value="{{s.dc}}" min="1" aria-label="CD alternativa"><button type="button" data-action="spellDC" data-delta="1" aria-label="Aumentar CD">+</button></div></div>
+    </div>
+  </div>
+  <div class="ap-section-heading"><h3><i class="fa-solid fa-location-crosshairs"></i> Alcance, duração e efeito</h3></div>
+  <div class="ap-spell-editor-panel ap-spell-details">
+    <label>Alcance<input name="system.range" value="{{s.range}}" placeholder="Ex.: 30 pés"></label>
+    <div class="ap-spell-presets"><button type="button" data-action="spellPreset" data-field="range" data-value="Pessoal">Pessoal</button><button type="button" data-action="spellPreset" data-field="range" data-value="Toque">Toque</button></div>
+    <label>Duração<input name="system.duration" value="{{s.duration}}" placeholder="Ex.: 1 turno"></label>
+    <div class="ap-spell-presets"><button type="button" data-action="spellPreset" data-field="duration" data-value="Instantânea">Instantânea</button><button type="button" data-action="spellPreset" data-field="duration" data-value="Permanente">Permanente</button></div>
+    <label>Área de efeito<input name="system.area" value="{{s.area}}" placeholder="Ex.: raio de 10 pés"></label>
+    <div class="ap-spell-presets"><button type="button" data-action="spellPreset" data-field="area" data-value="Uma criatura">Uma criatura</button><button type="button" data-action="spellPreset" data-field="area" data-value="O conjurador">O conjurador</button></div>
+  </div>
+  <div class="ap-section-heading"><h3><i class="fa-solid fa-bookmark"></i> Estado da magia</h3></div>
+  <div class="ap-spell-editor-panel">
+    <div class="ap-spell-state-buttons"><button type="button" data-action="spellState" data-field="prepared" aria-pressed="{{s.prepared}}"><i class="fa-solid {{#if s.prepared}}fa-check{{else}}fa-bookmark{{/if}}"></i><b>{{#if s.prepared}}Preparada{{else}}Preparar magia{{/if}}</b><small>{{#if s.prepared}}Clique para despreparar{{else}}Marque para uso no dia{{/if}}</small></button><button type="button" data-action="spellState" data-field="spent" aria-pressed="{{s.spent}}"><i class="fa-solid {{#if s.spent}}fa-rotate-left{{else}}fa-hourglass-end{{/if}}"></i><b>{{#if s.spent}}Restaurar magia{{else}}Marcar como gasta{{/if}}</b><small>{{#if s.spent}}Recuperar o uso{{else}}Registrar uso manual{{/if}}</small></button></div>
+    <small class="ap-spell-edit-help">Os estados são sincronizados com o grimório do personagem. {{#if magicVariant}}Na regra alternativa, a conjuração utiliza CD e fadiga.{{else}}No modo padrão, são utilizados preparação e usos por círculo.{{/if}}</small>
+  </div>
+  {{/if}}
   <div class="ap-section-heading"><h3>Descrição</h3>{{#if feature}}<button type="button" data-action="shareFeature"><i class="fa-solid fa-comment-dots"></i> Enviar ao chat</button>{{/if}}</div><textarea class="ap-notes" rows="9" name="system.description">{{s.description}}</textarea>
   <footer class="ap-footer"><span>ARCANA PRIMÁRIA</span><span>◆</span><span>{{typeLabel}}</span></footer>
 </section>
