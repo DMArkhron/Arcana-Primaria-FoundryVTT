@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.1.7.2 - 2026-12-05
+
+- Aba Classe nas duas fichas de aventureiro: identificação visual, XP, PV, nível, tabela e seleção de classe.
+- Habilidades de classe consultáveis, inclusão manual sem duplicação, recursos e referência de conjuração.
+- Cabeçalho com acesso rápido à classe e barra de progresso de XP.
+
 ## 0.1.7.0.2 - 2026-12-05
 
 - 152 habilidades e características vinculadas a 18 classes e 8 ancestralidades; compêndio nativo de habilidades.

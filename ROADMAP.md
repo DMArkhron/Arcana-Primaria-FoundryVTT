@@ -1,7 +1,7 @@
 # Roteiro
 
-**Última versão publicada:** 0.1.7.0.2  
-**Marco ativo:** 0.1.7.0.x — estrutura de dados de classes e ancestralidades.
+**Última versão publicada:** 0.1.7.2  
+**Marco ativo:** 0.1.7.2 — interface de classe e progressão.
 
 ## 0.1.x — fundação técnica
 
@@ -57,6 +57,12 @@ As etapas marcadas como concluídas representam implementação publicada. A val
 - [x] 0.1.7.0.2 — habilidades, características ancestrais, recursos, custos, recuperação, progressão e compêndio nativo de habilidades.
 - [ ] 0.1.7.0.3 — revisão dos dados e validação em Foundry V14.
 - [ ] Revisão de dados personalizados, migração e vinculação de registros a personagens existentes.
+
+### 0.1.7.2 — interface de classe
+
+- [x] Aba Classe nos dois modelos de aventureiro, seleção visual, PV, XP e referência de progressão.
+- [x] Consulta e inclusão manual de habilidades disponíveis, recursos e conjuração por nível.
+- [ ] Validação visual no Foundry e revisão de dados.
 
 ### Próximas subetapas
 
