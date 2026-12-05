@@ -1,6 +1,6 @@
 # Roteiro
 
-**Última versão publicada:** 0.1.6.2  
+**Última versão publicada:** 0.1.6.3  
 **Marco ativo:** 0.1.6 — ficha de monstros e antagonistas.
 
 ## 0.1.x — fundação técnica

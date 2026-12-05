@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.1.6.3 - 2026-12-05
+
+- Painel visual de tesouros com categorias, prévia de probabilidades e quantidades, sorteio completo ou individual e acesso rápido a tabelas, macros e modelos.
+- Criação e vinculação de tabelas personalizadas; subtabelas de chance separadas da seleção principal.
+
 ## 0.1.6.2 - 2026-12-05
 
 - Botões e cards de iniciativa e surpresa nas duas fichas de aventureiro.

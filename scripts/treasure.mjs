@@ -56,7 +56,41 @@ export async function installTreasure(){
  })().finally(()=>{installing=null;});return installing;
 }
 export function getTreasureTable(actor){const s=actor.system;return (s.treasureTableId?game.tables.get(s.treasureTableId):null)||tableFor('tier:'+tierOf(s.treasure))||null;}
-export function treasureContext(actor){const active=getTreasureTable(actor);return {treasureReady:!!tableFor('tier:I'),treasureTableName:active?.name??'',treasureTables:game.tables.contents.map(t=>({id:t.id,name:t.name,selected:t.id===actor.system.treasureTableId}))};}
+const tierLabels={I:'Moedas e mapas',II:'Moedas, gemas e poções',III:'Equipamentos encantados',IV:'Grandes recompensas',V:'Tesouros exóticos'};
+const isCheck=t=>String(t?.getFlag(ID,'treasureKey')??'').startsWith('check:');
+const tierKey=t=>String(t?.getFlag(ID,'treasureKey')??'').match(/^tier:([IV]+)$/)?.[1]??null;
+const byUuid=(collection,uuid)=>uuid?collection.find(d=>d.uuid===uuid):null;
+const visibleResults=t=>Array.from(t?.results??[]).filter(r=>!r.getFlag(ID,'lootMiss'));
+export function chanceForRange(formula,range){
+ const d=String(formula??'').trim().match(/^1?d(\d+)$/i);
+ if(!d||!Array.isArray(range)||range.length!==2)return null;
+ const faces=Number(d[1]);if(!faces||faces>1000000)return null;
+ return Math.max(0,Math.min(100,Math.round(10000*Math.max(0,Math.min(faces,Number(range[1]))-Math.max(1,Number(range[0]))+1)/faces)/100));
+}
+function previewRow(result,table,{individual=false,subtable=false,index=0}={}){
+ const item=byUuid(game.items,result.documentUuid),child=byUuid(game.tables,result.documentUuid);
+ const p=chanceForRange(table.formula,result.range),q=result.getFlag(ID,'lootQuantity')??(item?.system.quantity??'—');
+ return {id:result.id??String(index),name:result.name||item?.name||child?.name||'Resultado',image:item?.img||result.img||img('backpack'),chance:p,hasChance:p!==null,guaranteed:p===100,chanceLabel:p===null?'—':p+'%',rangeLabel:Array.isArray(result.range)?result.range.join('–'):'—',quantity:q,tableId:subtable?table.id:null,canRoll:individual,itemId:item?.id??null,drawn:!!result.drawn,description:item?.system.description??result.description??'',childId:child?.id??null};
+}
+export function treasurePreview(table,tier=null){
+ if(!table&&tier&&TIERS[tier])return TIERS[tier].map(([key,chance,quantity,alias],i)=>({id:String(i),name:alias??LOOT[key].name,image:LOOT[key].img,chance,hasChance:true,guaranteed:chance===100,chanceLabel:chance+'%',rangeLabel:'1–'+chance,quantity,description:LOOT[key].system.description,canRoll:false}));
+ if(!table)return [];
+ const rows=[];
+ if(tierKey(table)){
+ for(const parent of visibleResults(table)){
+ const child=byUuid(game.tables,parent.documentUuid);
+ if(child&&isCheck(child)){const results=visibleResults(child);for(const [i,r] of results.entries())rows.push(previewRow(r,child,{individual:results.length===1,subtable:true,index:i}));}
+ else rows.push(previewRow(parent,table));
+ }
+ }else for(const [i,r] of visibleResults(table).entries())rows.push(previewRow(r,table,{index:i}));
+ return rows;
+}
+export function treasureContext(actor){
+ const s=actor.system,active=getTreasureTable(actor),code=tierOf(s.treasure),selectedTier=active?tierKey(active):code;
+ const rows=treasurePreview(active,selectedTier),nativeTier=!!tierKey(active),custom=!!active&&!nativeTier;
+ const list=game.tables.contents.filter(t=>!tierKey(t)&&(!isCheck(t)||t.id===s.treasureTableId)).map(t=>({id:t.id,name:t.name,selected:t.id===s.treasureTableId})).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+ return {treasureReady:Object.keys(TIERS).every(t=>!!tableFor('tier:'+t)),treasureTableName:active?.name??'',treasureTableFormula:active?.formula??'',treasureTables:list,treasureTiers:Object.keys(TIERS).map(t=>({tier:t,label:tierLabels[t],count:TIERS[t].length,selected:t===selectedTier,installed:!!tableFor('tier:'+t)})),treasurePreviewRows:rows,treasurePreviewCount:rows.length,treasureGuaranteed:rows.filter(r=>r.guaranteed).length,treasureIndependent:nativeTier||(!active&&!!selectedTier),treasureCustom:custom,treasureSelectedTier:selectedTier,treasureMacroId:selectedTier?findMacro('macro:'+selectedTier)?.id:null};
+}
 export async function rollTreasure(tier,{actor=null,table=null}={}){
  if(!game.user.isGM)return;
  table??=tableFor('tier:'+tierOf(tier));if(!table)return ui.notifications.warn('Selecione uma tabela ou instale os tesouros na ficha.');
