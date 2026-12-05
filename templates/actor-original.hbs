@@ -179,12 +179,37 @@
       <button type="button" data-action="adjustHp" data-delta="-1">−1 PV</button>
       <button type="button" data-action="adjustHp" data-delta="1">+1 PV</button>
     </div>{{/if}}
-    <h3>Idiomas e histórico</h3>
-    <div class="ap-language-panel">
-  <div class="ap-language-heading"><strong>Idiomas conhecidos</strong>{{#if canEdit}}<button type="button" data-action="chooseLanguages"><i class="fa-solid fa-plus"></i> Selecionar idiomas</button>{{/if}}</div>
-  <div class="ap-language-tags">{{#each languageInfo.known}}<span class="ap-language-tag {{#if automatic}}ap-language-fixed{{/if}}" title="{{#if automatic}}Idioma automático{{else}}Idioma adicional{{/if}}">{{#if automatic}}<i class="fa-solid fa-lock" aria-hidden="true"></i>{{/if}} {{name}}{{#unless automatic}}{{#if ../canEdit}}<button type="button" class="ap-language-remove" data-action="removeLanguage" data-language="{{name}}" aria-label="Remover {{name}}" title="Remover {{name}}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>{{/if}}{{/unless}}</span>{{/each}}</div>
-  <small class="ap-language-hint">Idiomas adicionais: {{languageInfo.additionalCount}} · Bônus de INT: {{languageInfo.additionalLimit}}. Comum, ancestralidade e classe são automáticos.</small>
+    <h3>Identidade e história</h3><div class="ap-profile-page"><div class="ap-profile-section">
+  <div class="ap-profile-heading"><i class="fa-solid fa-address-card"></i><h4>Identidade</h4></div>
+  <div class="ap-profile-grid ap-profile-basics">
+    <label>Alinhamento (opcional)<input name="system.profile.alignment" value="{{s.profile.alignment}}" placeholder="Ex.: Leal, neutro, caótico..." {{#unless canEdit}}readonly{{/unless}}></label>
+    <label>Idade<input name="system.profile.age" value="{{s.profile.age}}" placeholder="Ex.: 32 anos" {{#unless canEdit}}readonly{{/unless}}></label>
+    <label>Gênero / pronomes<input name="system.profile.gender" value="{{s.profile.gender}}" placeholder="Opcional" {{#unless canEdit}}readonly{{/unless}}></label>
+    <label>Altura<input name="system.profile.height" value="{{s.profile.height}}" placeholder="Ex.: 1,75 m" {{#unless canEdit}}readonly{{/unless}}></label>
+    <label>Porte físico<input name="system.profile.build" value="{{s.profile.build}}" placeholder="Ex.: esguio" {{#unless canEdit}}readonly{{/unless}}></label>
+    <label>Origem<input name="system.profile.origin" value="{{s.profile.origin}}" placeholder="Local ou comunidade" {{#unless canEdit}}readonly{{/unless}}></label>
+  </div><small class="ap-profile-hint">O alinhamento é uma referência narrativa, não uma restrição de ancestralidade ou classe.</small>
+  <label class="ap-profile-field">Aparência<textarea class="ap-profile-text" name="system.profile.appearance" rows="3" placeholder="Traços, vestimentas, marcas e características físicas..." {{#unless canEdit}}readonly{{/unless}}>{{s.profile.appearance}}</textarea></label>
 </div>
-    <textarea name="system.bio" rows="8" aria-label="Histórico e anotações" {{#unless canEdit}}readonly{{/unless}}>{{s.bio}}</textarea>
+<div class="ap-profile-section">
+  <div class="ap-profile-heading"><i class="fa-solid fa-masks-theater"></i><h4>Personalidade e motivações</h4></div>
+  <div class="ap-profile-grid">
+    <label>Personalidade<textarea class="ap-profile-text" name="system.profile.personality" rows="3" placeholder="Temperamento, hábitos e comportamento..." {{#unless canEdit}}readonly{{/unless}}>{{s.profile.personality}}</textarea></label>
+    <label>Motivação<textarea class="ap-profile-text" name="system.profile.motivation" rows="3" placeholder="O que impulsiona suas aventuras?" {{#unless canEdit}}readonly{{/unless}}>{{s.profile.motivation}}</textarea></label>
+    <label>Ideais e crenças<textarea class="ap-profile-text" name="system.profile.ideals" rows="3" placeholder="Princípios, fé e valores..." {{#unless canEdit}}readonly{{/unless}}>{{s.profile.ideals}}</textarea></label>
+    <label>Vínculos<textarea class="ap-profile-text" name="system.profile.bonds" rows="3" placeholder="Pessoas, lugares e compromissos..." {{#unless canEdit}}readonly{{/unless}}>{{s.profile.bonds}}</textarea></label>
+    <label class="ap-profile-wide">Defeitos e vulnerabilidades<textarea class="ap-profile-text" name="system.profile.flaws" rows="3" placeholder="Medos, vícios, fraquezas e conflitos..." {{#unless canEdit}}readonly{{/unless}}>{{s.profile.flaws}}</textarea></label>
+  </div>
+</div><div class="ap-profile-section ap-profile-languages">
+  <div class="ap-profile-heading"><i class="fa-solid fa-language"></i><h4>Idiomas conhecidos</h4>{{#if canEdit}}<button type="button" data-action="chooseLanguages"><i class="fa-solid fa-plus"></i> Selecionar idiomas</button>{{/if}}</div>
+  <div class="ap-profile-language-row"><strong>Automáticos</strong><div class="ap-language-tags">{{#each languageInfo.known}}{{#if automatic}}<span class="ap-language-tag ap-language-fixed" title="Idioma automático"><i class="fa-solid fa-lock" aria-hidden="true"></i> {{name}}</span>{{/if}}{{/each}}</div></div>
+  <div class="ap-profile-language-row"><strong>Adicionais <span class="ap-language-count">{{languageInfo.additionalCount}} / {{languageInfo.additionalLimit}}</span></strong><div class="ap-language-tags">{{#each languageInfo.known}}{{#unless automatic}}<span class="ap-language-tag">{{name}}{{#if ../canEdit}}<button type="button" class="ap-language-remove" data-action="removeLanguage" data-language="{{name}}" aria-label="Remover {{name}}" title="Remover {{name}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}</span>{{/unless}}{{/each}}{{#unless languageInfo.additionalCount}}<small>Nenhum idioma adicional selecionado.</small>{{/unless}}</div></div>
+  <small class="ap-profile-hint">Comum, ancestralidade e classe são automáticos. Os adicionais normalmente correspondem ao bônus positivo de INT.</small>
+  {{#if languageInfo.overLimit}}<div class="ap-language-warning"><i class="fa-solid fa-circle-exclamation"></i> Há mais idiomas adicionais do que o bônus de INT. Verifique os idiomas aprendidos ou concedidos durante a campanha.</div>{{/if}}
+</div><div class="ap-profile-section">
+  <div class="ap-profile-heading"><i class="fa-solid fa-feather-pointed"></i><h4>História e diário</h4></div>
+  <label class="ap-profile-field">Histórico do personagem<textarea class="ap-profile-text ap-profile-bio" name="system.bio" rows="6" placeholder="A história ainda está sendo escrita..." {{#unless canEdit}}readonly{{/unless}}>{{s.bio}}</textarea></label>
+  <label class="ap-profile-field">Anotações de aventura<textarea class="ap-profile-text ap-profile-journal" name="system.profile.notes" rows="5" placeholder="Rumores, acontecimentos, pistas, objetivos e anotações da campanha..." {{#unless canEdit}}readonly{{/unless}}>{{s.profile.notes}}</textarea></label>
+</div></div>
   </section>
 </section>

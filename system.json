@@ -2,7 +2,7 @@
   "id": "arcana-primaria",
   "title": "Arcana Primária",
   "description": "Implementação não oficial de Arcana Primária RPG para Foundry VTT, autorizada pelos autores.",
-  "version": "0.1.3.13",
+  "version": "0.1.3.15",
   "compatibility": {
     "minimum": "14",
     "verified": "14.370"
@@ -47,7 +47,7 @@
   "initiative": "1d20 + @initiative",
   "url": "https://github.com/DMArkhron/Arcana-Primaria-FoundryVTT",
   "manifest": "https://raw.githubusercontent.com/DMArkhron/Arcana-Primaria-FoundryVTT/main/system.json",
-  "download": "https://github.com/DMArkhron/Arcana-Primaria-FoundryVTT/archive/refs/heads/release-0.1.3.13.zip",
+  "download": "https://github.com/DMArkhron/Arcana-Primaria-FoundryVTT/archive/refs/heads/release-0.1.3.15.zip",
   "languages": [
     {
       "lang": "en",

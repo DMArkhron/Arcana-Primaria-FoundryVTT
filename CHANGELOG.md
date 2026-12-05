@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.1.3.15 - 2026-12-05
+
+- Pause com somente o logotipo oficial, sem texto.
+- Página narrativa com identidade, alinhamento opcional, aparência, personalidade, vínculos, motivações, idiomas e diário separado do histórico.
+- Os mesmos campos estão disponíveis na ficha clássica, sem alterar a arte oficial.
+
 ## 0.1.3.13 - 2026-12-05
 
 - Editor de habilidades com classificação, ativação, frequência, alcance e requisitos; card de chat apresenta esses dados.
