@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.1.6.6 - 2026-12-05
+
+- Contraste explícito dos títulos e textos do painel de configuração, alinhamento horizontal de controles e ajustes de legibilidade.
+- Logotipo ampliado na pausa, sem legenda.
+
 ## 0.1.6.5 - 2026-12-05
 
 - Recursos de tesouro provisionados automaticamente ao iniciar o mundo com o mestre; removido o botão de instalação da ficha de criatura.

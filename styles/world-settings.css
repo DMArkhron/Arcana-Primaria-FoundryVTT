@@ -2,3 +2,30 @@
 .ap-world-control{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #ccc;padding:9px 2px}.ap-world-control:last-child{border:0}.ap-world-control>div:first-child{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.ap-world-control b{font-size:13px}.ap-world-control small{font-size:11px;color:#555}.ap-world-options{display:flex;flex-wrap:wrap;gap:4px}.ap-world-options label{position:relative;display:block}.ap-world-options input{position:absolute;opacity:0;inset:0;cursor:pointer}.ap-world-options span{display:block;padding:7px 9px;background:white;border:1px solid #777;font:bold 11px Georgia;color:#111}.ap-world-options input:checked+span{color:#fff;background:#111;border-color:#111}.ap-world-options input:focus-visible+span{outline:2px solid #555;outline-offset:2px}
 .ap-world-switch{position:relative;display:block;width:42px;height:22px;flex:0 0 42px;cursor:pointer}.ap-world-switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2}.ap-world-switch>span{display:block;border:1px solid #777;background:#ddd;height:22px;width:42px;border-radius:15px}.ap-world-switch>span:after{content:"";width:16px;height:16px;border-radius:50%;background:#fff;border:1px solid #777;position:absolute;left:3px;top:3px;transition:transform .12s}.ap-world-switch input:checked+span{background:#28663b;border-color:#28663b}.ap-world-switch input:checked+span:after{transform:translateX(20px);border-color:white}.ap-world-switch input:focus-visible+span{outline:2px solid #555;outline-offset:2px}
 .ap-world-resources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ap-world-resources>div{display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid #aaa;padding:10px}.ap-world-resources b{font-size:19px}.ap-world-resources small{font-size:11px}.ap-world-config button{font:bold 12px Georgia;border:1px solid #444;color:#111;background:#fff;border-radius:0;padding:7px;min-height:30px}.ap-world-config button:hover{background:#222;color:white}.ap-world-config .ap-world-secondary{align-self:flex-start}.ap-world-footer{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end;border-top:3px double #333;padding-top:8px}.ap-world-footer a{margin-right:auto;color:#222;font-size:12px;text-decoration:underline}.ap-world-config .ap-world-save{background:#111;color:white;padding:8px 14px}.ap-world-config .ap-world-save:hover{background:#555}.ap-world-book .ap-world-switch{margin-left:4px}
+
+/* The menu is intentionally light even when Foundry is using its dark theme. */
+.ap-world-settings-window .ap-world-config{
+ --color-text-primary:#161616;--color-text-secondary:#3f3f3f;--color-text-emphatic:#111;
+ --color-text-dark-primary:#161616;--color-text-dark-secondary:#3f3f3f;
+ --color-text-light-highlight:#161616;--color-text-light-primary:#161616;--color-text-light-secondary:#3f3f3f;
+ color:#161616!important;font-size:14px;line-height:1.45
+}
+.ap-world-settings-window .ap-world-config :is(h1,h2,h3,h4){color:#111!important;text-shadow:none!important;line-height:1.2;letter-spacing:normal}
+.ap-world-settings-window .ap-world-head h2{font-size:24px;border:0;padding:0}
+.ap-world-settings-window .ap-world-title h3{font-size:18px}
+.ap-world-settings-window .ap-world-book h4{font-size:17px;line-height:1.25;margin:3px 0 4px}
+.ap-world-settings-window .ap-world-config :is(p,small){color:#393939!important;text-shadow:none!important;font-weight:400}
+.ap-world-settings-window .ap-world-group>p,.ap-world-settings-window .ap-world-book p{font-size:13px;line-height:1.48}
+.ap-world-settings-window .ap-world-book small{font-weight:bold;font-size:10px;letter-spacing:.07em}
+.ap-world-settings-window .ap-world-book{padding:11px;gap:12px}
+.ap-world-settings-window .ap-world-book>img{width:46px;height:46px;flex:0 0 46px}
+.ap-world-settings-window .ap-world-config label.ap-world-control,.ap-world-settings-window .ap-world-config div.ap-world-control{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;gap:14px;text-align:left!important;margin:0;padding:12px 4px;color:#161616!important}
+.ap-world-settings-window .ap-world-config .ap-world-control>div:first-child{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center;flex:1 1 auto;text-align:left!important}
+.ap-world-settings-window .ap-world-control b{font-size:14px;color:#111!important}
+.ap-world-settings-window .ap-world-control small{font-size:12px;line-height:1.35}
+.ap-world-settings-window .ap-world-config .ap-world-switch{display:block!important;align-self:center;flex:0 0 42px;margin:0 4px 0 0}
+.ap-world-settings-window .ap-world-config .ap-world-options{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:5px}
+.ap-world-settings-window .ap-world-config .ap-world-options label{display:block!important;margin:0;padding:0;position:relative;min-width:0}
+.ap-world-settings-window .ap-world-config .ap-world-options input:checked+span,.ap-world-settings-window .ap-world-config .ap-world-save,.ap-world-settings-window .ap-world-badge:not(.ap-world-pending){color:white!important;background:#111!important}
+.ap-world-settings-window .ap-world-resources b{color:#111!important}
+.ap-world-settings-window .ap-world-footer a{color:#222!important}
