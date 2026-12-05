@@ -6,7 +6,7 @@ Arcana Primária é um RPG brasileiro de fantasia Old School criado por Alexandr
 
 - [Site do RPG](https://arcanaprimaria.com/)
 - **Foundry VTT:** V14
-- **Versão:** 0.1.6.4 (protótipo experimental)
+- **Versão:** 0.1.6.5 (protótipo experimental)
 - **Idioma:** Português brasileiro
 
 ## Recursos iniciais
@@ -26,9 +26,13 @@ Ao criar um ator do tipo monstro, o modelo Bestiário apresenta estatísticas, c
 
 ### Tesouros nativos do Foundry
 
-Na aba Tesouro de uma criatura, o mestre pode instalar as tabelas I–V, macros e modelos de itens do Guia do Aventureiro (p. 131). Cada chance é independente. Vincule pelo código TT ou escolha uma tabela personalizada do mundo. Abra a tabela ou sorteie pela ficha; os itens resultantes no chat privado e na pasta Tesouros sorteados são arrastáveis (moedas entram na bolsa dos aventureiros). Documentos existentes são preservados na reinstalação.
+As tabelas I–V, macros e modelos do Guia do Aventureiro (p. 131) são disponibilizados automaticamente no mundo quando o mestre entra. Cada chance é independente. Vincule pelo código TT ou escolha uma tabela personalizada do mundo. Abra a tabela ou sorteie pela ficha; os itens resultantes no chat privado e na pasta Tesouros sorteados são arrastáveis (moedas entram na bolsa dos aventureiros). Documentos existentes são preservados na reinstalação.
 
 O painel de tesouro permite trocar categorias I–V com um clique, visualizar as recompensas, chances e quantidades, sortear cada entrada independente ou a tabela completa, editar tabelas e modelos, e criar tabelas personalizadas vinculadas à criatura.
+
+## Configurações do mundo
+
+Em Configurações do jogo → Configurar opções → Arcana Primária, abra o painel de configuração. Guia do Aventureiro, Tomo Metafísico e Devorador de Destinos formam a biblioteca base; conteúdos em desenvolvimento são identificados. Complementos oficiais são opcionais: Feitiçaria Indomável pode ser ativado; Cabeça d’Ogro está catalogado, aguardando integração.
 
 ## Instalação
 

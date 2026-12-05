@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.1.6.5 - 2026-12-05
+
+- Recursos de tesouro provisionados automaticamente ao iniciar o mundo com o mestre; removido o botão de instalação da ficha de criatura.
+- Painel de configurações do mundo: biblioteca base, regras da campanha, complementos opcionais e manutenção dos recursos existentes.
+
 ## 0.1.6.4 - 2026-12-05
 
 - Corrigida a validação de edições de campos de ator: alteração salva somente o campo editado, sem duplicidade de campos em abas diferentes.

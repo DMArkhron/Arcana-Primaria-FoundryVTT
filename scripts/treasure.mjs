@@ -33,7 +33,7 @@ const findMacro=key=>game.macros.find(d=>d.getFlag(ID,'treasureKey')===key);
 async function folder(type,name,key){return game.folders.find(d=>d.type===type&&d.getFlag(ID,'treasureKey')===key)??await Folder.create({name,type,flags:flag(key)});}
 const documentResult=(doc,range,extra={})=>({type:'document',name:doc.name,img:doc.img,documentUuid:doc.uuid,range,weight:1,...extra});
 let installing;
-export async function installTreasure(){
+export async function installTreasure({silent=false}={}){
  if(!game.user.isGM)return;
  if(installing)return installing;
  installing=(async()=>{
@@ -52,7 +52,7 @@ export async function installTreasure(){
  if(!tableFor('tier:'+tier))await RollTable.create({name:'TT '+tier+' — Tesouro completo',description:'Cada entrada chama uma tabela de chance independente. Role pela macro para gerar as quantidades e os itens arrastáveis.',formula:'1d1',replacement:true,folder:tableFolder.id,results,flags:flag('tier:'+tier)});
  if(!findMacro('macro:'+tier))await Macro.create({name:'Tesouro '+tier,type:'script',img:img('backpack'),folder:macroFolder.id,command:'await game.arcanaPrimaria.rollTreasure('+JSON.stringify(tier)+');',flags:flag('macro:'+tier)});
  }
- ui.notifications.info('Tabelas, macros e modelos de tesouro disponíveis.');
+ if(!silent)ui.notifications.info('Tabelas, macros e modelos de tesouro disponíveis.');
  })().finally(()=>{installing=null;});return installing;
 }
 export function getTreasureTable(actor){const s=actor.system;return (s.treasureTableId?game.tables.get(s.treasureTableId):null)||tableFor('tier:'+tierOf(s.treasure))||null;}
@@ -116,4 +116,11 @@ export async function rollEncounter(actor,kind){
  const content=await foundry.applications.handlebars.renderTemplate(BASE+'templates/monster-roll-card.hbs',{actor:actor.name,img:img(details.art),total:r.total,rollHtml:await r.render(),ribbon:'Aventureiro',...details});
  await r.toMessage({speaker:ChatMessage.getSpeaker({actor}),content});
 }
-export function registerTreasure(){Hooks.once('ready',()=>{game.arcanaPrimaria??={};Object.assign(game.arcanaPrimaria,{installTreasure,rollTreasure});});}
+export function registerTreasure(){
+ Hooks.once('ready',async()=>{
+ game.arcanaPrimaria??={};Object.assign(game.arcanaPrimaria,{installTreasure,rollTreasure});
+ if(!game.user.isGM||(game.users.activeGM&&game.users.activeGM.id!==game.user.id))return;
+ try{await installTreasure({silent:true});Hooks.callAll('arcanaTreasureReady');for(const app of foundry.applications.instances?.values?.()??[])if(app.rendered&&app.document?.type==='monster')app.render({force:false});}
+ catch(error){console.error(ID+' | Recursos de tesouro',error);ui.notifications.warn('Arcana Primária: não foi possível preparar os tesouros. Verifique os recursos nas configurações do sistema.');}
+ });
+}

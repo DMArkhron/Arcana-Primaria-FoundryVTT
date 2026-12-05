@@ -92,8 +92,8 @@ async function initiative(combat,resetTurn=true){
  if(resetTurn&&combat.started)await combat.update({turn:Math.max(0,combat.turns.findIndex(c=>!c.isDefeated))});
 }
 export function registerCombat(){
- game.settings.register(ID,'initiativeMode',{name:'Iniciativa de combate',scope:'world',config:true,type:String,choices:{individual:'Individual',group:'Por grupo'},default:'individual'});
- game.settings.register(ID,'rerollInitiative',{name:'Renovar iniciativa a cada rodada',hint:'Desative para manter a iniciativa inicial.',scope:'world',config:true,type:Boolean,default:true});
+ game.settings.register(ID,'initiativeMode',{name:'Iniciativa de combate',scope:'world',config:false,type:String,choices:{individual:'Individual',group:'Por grupo'},default:'individual'});
+ game.settings.register(ID,'rerollInitiative',{name:'Renovar iniciativa a cada rodada',hint:'Desative para manter a iniciativa inicial.',scope:'world',config:false,type:Boolean,default:true});
  Hooks.on('renderChatMessageHTML',(message,html)=>{
  const s=message.getFlag(ID,'attack');if(!s||!message.isContentVisible)return;
  const root=html instanceof HTMLElement?html:html[0];if(!root)return;
