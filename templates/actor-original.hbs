@@ -9,7 +9,8 @@
   </header>
   {{#unless monster}}{{#if canEdit}}<div class="ap-rest-toolbar"><span><i class="fa-solid fa-heart"></i> {{s.hp.value}} / {{s.hp.max}} PV</span><button type="button" data-action="restMenu"><i class="fa-solid fa-campground"></i> Descanso</button><span><i class="fa-solid fa-moon"></i> Recuperação: {{restHealing}} PV/dia</span></div>{{/if}}{{/unless}}
 
-  {{#unless paper}}
+  {{#unless monster}}{{#if canEdit}}<div class="ap-encounter-toolbar"><button type="button" data-action="rollInitiativeCard"><i class="fa-solid fa-dice-d20"></i> Iniciativa <small>({{s.initiative}})</small></button><button type="button" data-action="rollSurpriseCard"><i class="fa-solid fa-eye"></i> Surpresa <small>(1d6)</small></button></div>{{/if}}{{/unless}}
+{{#unless paper}}
     <div class="ap-original-setup">
       <h2>Ficha clássica do Arcana Primária</h2>
       {{#if artError}}<p class="ap-original-error">{{artError}}</p>{{/if}}

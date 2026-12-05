@@ -17,7 +17,8 @@
     </div>
   </header>
   {{#unless monster}}{{#if canEdit}}<div class="ap-rest-toolbar"><span><i class="fa-solid fa-heart"></i> {{s.hp.value}} / {{s.hp.max}} PV</span><button type="button" data-action="restMenu"><i class="fa-solid fa-campground"></i> Descanso</button><span><i class="fa-solid fa-moon"></i> Recuperação: {{restHealing}} PV/dia</span></div>{{/if}}{{/unless}}
-  <nav class="ap-tabs tabs" data-group="sheet" aria-label="Seções da ficha">
+  {{#unless monster}}{{#if canEdit}}<div class="ap-encounter-toolbar"><button type="button" data-action="rollInitiativeCard"><i class="fa-solid fa-dice-d20"></i> Iniciativa <small>({{s.initiative}})</small></button><button type="button" data-action="rollSurpriseCard"><i class="fa-solid fa-eye"></i> Surpresa <small>(1d6)</small></button></div>{{/if}}{{/unless}}
+<nav class="ap-tabs tabs" data-group="sheet" aria-label="Seções da ficha">
     {{#each tabs as |tab|}}<a class="ap-tab-link {{tab.cssClass}}" data-action="tab" data-group="sheet" data-tab="{{tab.id}}"><i class="{{tab.icon}}" aria-hidden="true"></i><span>{{tab.label}}</span></a>{{/each}}
   </nav>
 

@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.1.6.2 - 2026-12-05
+
+- Botões e cards de iniciativa e surpresa nas duas fichas de aventureiro.
+- Instalação de tabelas I–V, macros e modelos de tesouro nativos; sorteio independente de cada chance.
+- Acesso pela ficha de criatura, tabelas personalizadas e recompensas arrastáveis no chat privado; moedas entram na bolsa.
+
 ## 0.1.6.1 - 2026-12-05
 
 - Cards ilustrados de iniciativa, surpresa, moral, proteção, dados de vida e tesouro do bestiário.

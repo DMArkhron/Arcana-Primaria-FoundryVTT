@@ -1,5 +1,5 @@
 <article class="ap-spell-card ap-monster-roll-card" aria-label="{{kind}}">
- <div class="ap-card-ribbon"><span>{{kind}}</span><span>Bestiário</span></div>
+ <div class="ap-card-ribbon"><span>{{kind}}</span><span>{{#if ribbon}}{{ribbon}}{{else}}Bestiário{{/if}}</span></div>
  <div class="ap-card-title"><img src="{{img}}" alt=""><div><h3>{{label}}</h3><small>{{actor}}</small></div></div>
  <div class="ap-card-meta"><div><small>{{primaryLabel}}</small><b>{{primary}}</b></div><div><small>{{secondaryLabel}}</small><b>{{secondary}}</b></div></div>
  <div class="ap-card-check ap-monster-result"><div><small>RESULTADO</small><b>{{total}}</b></div></div>

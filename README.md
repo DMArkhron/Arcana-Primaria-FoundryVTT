@@ -6,7 +6,7 @@ Arcana Primária é um RPG brasileiro de fantasia Old School criado por Alexandr
 
 - [Site do RPG](https://arcanaprimaria.com/)
 - **Foundry VTT:** V14
-- **Versão:** 0.1.6.1 (protótipo experimental)
+- **Versão:** 0.1.6.2 (protótipo experimental)
 - **Idioma:** Português brasileiro
 
 ## Recursos iniciais
@@ -23,6 +23,10 @@ Selecione um alvo no mapa e clique em Atacar para abrir o diálogo de ataque. Es
 ## Bestiário (0.1.6)
 
 Ao criar um ator do tipo monstro, o modelo Bestiário apresenta estatísticas, combate, descrição e tesouro. O mestre pode criar ataques naturais, rolar dados de vida, usar média e BN sugerido, testar moral, proteção e surpresa, e importar blocos de estatísticas do Guia mediante confirmação. Habilidades e magias utilizam os cards do sistema. Rolagens de estatísticas do mestre são privadas; configure a propriedade do ator para preservar suas informações.
+
+### Tesouros nativos do Foundry
+
+Na aba Tesouro de uma criatura, o mestre pode instalar as tabelas I–V, macros e modelos de itens do Guia do Aventureiro (p. 131). Cada chance é independente. Vincule pelo código TT ou escolha uma tabela personalizada do mundo. Abra a tabela ou sorteie pela ficha; os itens resultantes no chat privado e na pasta Tesouros sorteados são arrastáveis (moedas entram na bolsa dos aventureiros). Documentos existentes são preservados na reinstalação.
 
 ## Instalação
 

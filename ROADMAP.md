@@ -1,6 +1,6 @@
 # Roteiro
 
-**Última versão publicada:** 0.1.6.1  
+**Última versão publicada:** 0.1.6.2  
 **Marco ativo:** 0.1.6 — ficha de monstros e antagonistas.
 
 ## 0.1.x — fundação técnica
@@ -45,6 +45,9 @@ As etapas marcadas como concluídas representam implementação publicada. A val
 - [x] Habilidades especiais, magias, descrição, táticas e espólio.
 - [x] Importação revisada de blocos de estatísticas e rolagem de tesouro personalizada.
 - [ ] Validação visual e funcional em sessão real do Foundry V14.
+
+- [x] Tabelas de tesouro I–V, macros, seleção na ficha e recompensas arrastáveis.
+- [x] Cards e controles de iniciativa e surpresa para aventureiros.
 
 ## Próximas etapas
 
