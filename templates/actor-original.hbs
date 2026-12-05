@@ -45,10 +45,10 @@
           {{#if funnel}}
             <input name="system.profession" value="{{s.profession}}" aria-label="Ofício" title="Ofício" autocomplete="off" {{#unless canEdit}}readonly{{/unless}}>
           {{else}}
-            <input name="system.className" value="{{s.className}}" list="ap-original-classes-{{actor.id}}" aria-label="Classe" title="Classe" autocomplete="off" {{#unless canEdit}}readonly{{/unless}}>
+            <button type="button" class="ap-original-identity-select" data-action="openClassPicker" title="Selecionar classe" {{#unless canEdit}}disabled{{/unless}}>{{classInfo.name}}</button>
           {{/if}}
           <span aria-hidden="true">/</span>
-          <input name="system.ancestry" value="{{s.ancestry}}" list="ap-original-ancestries-{{actor.id}}" aria-label="Ancestralidade" title="Ancestralidade" autocomplete="off" {{#unless canEdit}}readonly{{/unless}}>
+          <button type="button" class="ap-original-identity-select" data-action="openAncestryPicker" title="Selecionar ancestralidade" {{#unless canEdit}}disabled{{/unless}}>{{classInfo.ancestryName}}</button>
         </div>
         <datalist id="ap-original-classes-{{actor.id}}">{{#each classes}}<option value="{{this}}"></option>{{/each}}</datalist>
         <datalist id="ap-original-ancestries-{{actor.id}}">{{#each ancestries}}<option value="{{this}}"></option>{{/each}}</datalist>

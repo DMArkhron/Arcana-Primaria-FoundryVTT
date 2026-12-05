@@ -102,8 +102,8 @@ export function createOriginalSheet(BaseSheet) {
       }
     };
     static TABS={sheet:{initial:"overview",tabs:[
-      {id:"overview",label:"Aventureiro",icon:"fa-solid fa-scroll"},
-      {id:"class",label:"Classe/Ancestralidade",icon:"fa-solid fa-helmet-safety"},
+      {id:"overview",label:"Atributos",icon:"fa-solid fa-scroll"},
+      {id:"class",label:"Classe / Ancestralidade",icon:"fa-solid fa-helmet-safety"},
       {id:"magic",label:"Magias",icon:"fa-solid fa-book"},
       {id:"manage",label:"Gerenciar",icon:"fa-solid fa-list"}
     ]}};

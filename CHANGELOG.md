@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.1.7.2.2 - 2026-12-05
+
+- Seletor de classe acessível diretamente pelo cabeçalho e pela aba Classe/Ancestralidade.
+- Rolagem de DV atualiza PV atuais e máximos, com opções explícitas para definir totais ou acrescentar o ganho de nível.
+- Card de PV no chat, inclusive na geração de personagem; aba Atributos e novas gravuras de navegação.
+
 ## 0.1.7.2.1 - 2026-12-05
 
 - Aba Classe/Ancestralidade com seletores em janelas acessíveis pelos cartões de identificação, sem seção de troca de classe.

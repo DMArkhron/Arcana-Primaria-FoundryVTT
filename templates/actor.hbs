@@ -9,7 +9,7 @@
       <div class="ap-identity-fields ap-identity-career {{#if funnel}}ap-identity-funnel{{/if}}">
         <div class="ap-identity-select-field"><span>Ancestralidade</span><button type="button" data-action="openAncestryPicker" title="{{classInfo.ancestryName}}" {{#unless canEdit}}disabled{{/unless}}><b>{{classInfo.ancestryName}}</b><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>
         {{#if funnel}}<label>Ofício<input name="system.profession" value="{{s.profession}}"></label>{{else}}
-        <div class="ap-identity-select-field"><span>Classe</span><button type="button" data-action="openClassTab" title="Consultar {{classInfo.name}}"><b>{{classInfo.name}}</b><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>
+        <div class="ap-identity-select-field"><span>Classe</span><button type="button" data-action="openClassPicker" title="Selecionar classe" {{#unless canEdit}}disabled{{/unless}}><b>{{classInfo.name}}</b><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>
         <label class="ap-narrow">Nível<input type="number" name="system.level" value="{{s.level}}" min="1"></label>
         <label class="ap-narrow">XP<input type="number" name="system.xp" value="{{s.xp}}"></label>
         {{/if}}
