@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.1.7.2.3 - 2026-12-05
+
+- Efeitos nativos de ancestralidade, macros oficiais, card de uso e configuração de modificadores personalizados.
+- Aba Efeitos em aventureiros, fichas clássicas e monstros, com controles de gerenciamento.
+- Oito novas gravuras de navegação e abas de altura uniforme.
+
 ## 0.1.7.2.2 - 2026-12-05
 
 - Seletor de classe acessível diretamente pelo cabeçalho e pela aba Classe/Ancestralidade.

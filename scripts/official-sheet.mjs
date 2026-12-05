@@ -105,6 +105,7 @@ export function createOriginalSheet(BaseSheet) {
       {id:"overview",label:"Atributos",icon:"fa-solid fa-scroll"},
       {id:"class",label:"Classe / Ancestralidade",icon:"fa-solid fa-helmet-safety"},
       {id:"magic",label:"Magias",icon:"fa-solid fa-book"},
+      {id:"effects",label:"Efeitos",icon:"fa-solid fa-wand-sparkles"},
       {id:"manage",label:"Gerenciar",icon:"fa-solid fa-list"}
     ]}};
     static PARTS={main:{template:"systems/arcana-primaria/templates/actor-original.hbs"}};

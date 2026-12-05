@@ -6,7 +6,7 @@ Arcana Primária é um RPG brasileiro de fantasia Old School criado por Alexandr
 
 - [Site do RPG](https://arcanaprimaria.com/)
 - **Foundry VTT:** V14
-- **Versão:** 0.1.7.2.2 (protótipo experimental)
+- **Versão:** 0.1.7.2.3 (protótipo experimental)
 - **Idioma:** Português brasileiro
 
 ## Recursos iniciais
@@ -45,6 +45,10 @@ O terceiro compêndio contém 152 habilidades e características com identifica�
 ### Aba Classe (0.1.7.2)
 
 Os dois modelos de aventureiro incluem uma aba Classe com seleção visual, PV, experiência, tabela de progressão, habilidades disponíveis, recursos e referência de conjuração. A inclusão de habilidades é manual e não duplica registros identificados. Alterar classe ou XP não redefine PV ou nível automaticamente.
+
+### Efeitos e características ancestrais (0.1.7.2.3)
+
+A aba Efeitos gerencia Active Effects nativos (criar, editar, ativar, desativar e excluir). As características ancestrais com modificadores explícitos são sincronizadas com a ancestralidade atual, sem duplicação. Sono reduzido de elfos e meio-elfos está integrado; ele não altera o requisito de repouso protegido. Características narrativas têm cards, sem bônus inventados. As macros oficiais são disponibilizadas automaticamente para o mestre, e seu uso por jogadores depende das permissões de macros do Foundry.
 
 ## Instalação
 

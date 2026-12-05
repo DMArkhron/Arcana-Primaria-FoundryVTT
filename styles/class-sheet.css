@@ -63,3 +63,23 @@
 .ap-hp-roll-card .ap-card-check b{font-size:17px;white-space:nowrap}.ap-hp-roll-card .ap-card-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 
 .arcana .ap-original-tab.active::before{filter:invert(1);mix-blend-mode:screen}
+
+/* Eight equal cells and equal label baselines, including the selected tab. */
+.arcana .ap-paper-sheet.ap-actor:not(.ap-bestiary) .ap-tabs{grid-template-columns:repeat(8,minmax(0,1fr));align-items:stretch;grid-auto-rows:86px}
+.arcana .ap-bestiary .ap-tabs{grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;grid-auto-rows:86px}
+.arcana .ap-paper-sheet .ap-tab-link,.arcana .ap-paper-sheet .ap-tab-link.active{box-sizing:border-box;height:86px;min-height:86px;max-height:86px;display:grid;grid-template-rows:40px 28px;align-content:center;align-items:center;justify-items:center;gap:4px;padding:5px 2px 7px;border-width:1px 1px 3px;border-style:solid;border-color:transparent transparent #333;min-width:0}
+.arcana .ap-paper-sheet .ap-tab-link.active{border-color:#111;border-bottom-style:double}
+.arcana .ap-paper-sheet .ap-tab-link span{display:flex;align-items:center;justify-content:center;height:28px;width:100%;font-size:11px;line-height:1.1;text-align:center;white-space:normal;word-break:normal;overflow-wrap:normal}
+.arcana .ap-paper-sheet .ap-tab-link[data-tab="class"] span{font-size:10.5px;line-height:1.1;overflow-wrap:normal}
+.arcana .ap-paper-sheet .ap-tab-link:not([data-tab="combat"]):not([data-tab="loot"])::before,.arcana .ap-original-tab::before{background-image:url("../assets/sheet/tab-art-v2.jpg");background-size:400% 200%;width:40px;height:40px}
+.arcana .ap-paper-sheet .ap-tab-link[data-tab="effects"],.arcana .ap-original-tab[data-tab="effects"]{--ap-icon-x:33.333333%;--ap-icon-y:100%}
+.arcana .ap-paper-sheet .ap-tab-link[data-tab="notes"],.arcana .ap-paper-sheet .ap-tab-link[data-tab="lore"]{--ap-icon-x:66.666667%;--ap-icon-y:100%}
+.arcana .ap-paper-sheet .ap-tab-link[data-tab="settings"],.arcana .ap-original-tab[data-tab="manage"]{--ap-icon-x:100%;--ap-icon-y:100%}
+.arcana .ap-original-tab::before{width:27px;height:27px}.arcana .ap-original-tab.active::before{filter:invert(1);mix-blend-mode:screen}
+.arcana .ap-paper-sheet.ap-actor{container-type:inline-size}
+@container (max-width:690px){.arcana .ap-paper-sheet.ap-actor:not(.ap-bestiary) .ap-tabs{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:8px}}
+/* Efeitos nativos */
+.arcana .ap-effects-dashboard{display:flex;flex-direction:column;gap:12px;background:#fff;color:#111;font:13px/1.4 Georgia;padding:10px 3px;min-width:0}
+.arcana .ap-effects-header{display:flex;gap:12px;align-items:center;padding:12px;border:3px double #222;background:#f7f5ef}.arcana .ap-effects-header>img{width:48px;height:48px;object-fit:contain;border:0;filter:grayscale(1)}.arcana .ap-effects-header>div{flex:1;min-width:0}.arcana .ap-effects-header h2{font:bold 24px Georgia;color:#111!important;margin:0}.arcana .ap-effects-header p{font:12px Georgia;color:#444!important;margin:5px 0 0}.arcana .ap-effects-count{font:bold 12px Georgia;border:1px solid #28633b;color:#28633b;padding:6px 8px;white-space:nowrap}
+.arcana .ap-effect-toolbar,.arcana .ap-effect-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.arcana .ap-effects-dashboard button{border:1px solid #777;background:white;color:#111;border-radius:0;min-height:28px;height:auto;font:bold 12px Georgia;padding:5px 7px}.arcana .ap-effects-dashboard button:hover{background:#111;color:#fff}
+.arcana .ap-effect-panel{border:3px double #222;background:white;padding:9px;min-width:0}.arcana .ap-effect-panel h3{font:bold 16px Georgia;margin:0 0 8px;padding:6px 8px;background:#111;color:#fff!important}.arcana .ap-effect-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:8px 3px;border-bottom:1px solid #aaa;min-width:0}.arcana .ap-effect-row:last-child{border:0}.arcana .ap-effect-row>img{width:36px;height:36px;object-fit:contain;border:0}.arcana .ap-effect-info{flex:1;min-width:125px;overflow-wrap:anywhere}.arcana .ap-effect-info>b{font:bold 14px Georgia;display:block}.arcana .ap-effect-info small{display:block;color:#555;font:11px Georgia;margin:3px 0}.arcana .ap-effect-change{display:inline-flex;gap:5px;align-items:center;border:1px solid #bbb;padding:3px 5px;margin:3px 3px 0 0;font:11px Georgia}.arcana .ap-effect-label{color:#333;border:1px solid #888;padding:3px 5px;font:bold 10px Georgia}.arcana .ap-effect-hint{font:11px/1.5 Georgia;color:#555!important}.ap-ancestry-effect-list>div{display:flex;justify-content:space-between;gap:6px;padding:6px;border-bottom:1px solid #999}

@@ -35,7 +35,7 @@ export function createMonsterSheet(Base){
  return class ArcanaMonsterSheet extends Base {
  static DEFAULT_OPTIONS={classes:['arcana','actor','arcana-bestiary'],position:{width:760,height:760},actions:{monsterHp:this.rollHp,monsterBn:this.setBn,monsterMorale:this.morale,monsterSave:this.save,monsterInitiative:this.initiative,monsterSurprise:this.surprise,monsterAdd:this.add,monsterDelete:this.remove,monsterImport:this.importBlock,monsterReset:this.reset,monsterLoot:this.loot,monsterLootOpen:this.lootOpen,monsterLootTier:this.lootTier,monsterLootRow:this.lootRow,monsterLootEditRow:this.lootEditRow,monsterLootModel:this.lootModel,monsterLootMacro:this.lootMacro,monsterLootRefresh:this.lootRefresh,monsterLootNew:this.lootNew}};
  static PARTS={main:{template:root+'templates/monster.hbs'}};
- static TABS={sheet:{initial:'overview',tabs:[{id:'overview',label:'Estatísticas',icon:'fa-solid fa-skull'},{id:'combat',label:'Combate',icon:'fa-solid fa-shield-halved'},{id:'lore',label:'Descrição',icon:'fa-solid fa-feather-pointed'},{id:'loot',label:'Tesouro',icon:'fa-solid fa-coins'}]}};
+ static TABS={sheet:{initial:'overview',tabs:[{id:'overview',label:'Estatísticas',icon:'fa-solid fa-skull'},{id:'combat',label:'Combate',icon:'fa-solid fa-shield-halved'},{id:'effects',label:'Efeitos',icon:'fa-solid fa-wand-sparkles'},{id:'lore',label:'Descrição',icon:'fa-solid fa-feather-pointed'},{id:'loot',label:'Tesouro',icon:'fa-solid fa-coins'}]}};
  async _prepareContext(options){
  const c=await super._prepareContext(options),a=this.document,s=a.system,dv=hitDice(s.hd);
  const rows=items=>items.map(i=>({...i,description:a.items.get(i.id)?.system.description??'',hasRange:!!i.range}));
