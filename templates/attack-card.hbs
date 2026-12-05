@@ -1,9 +1,14 @@
-<article class="ap-spell-card ap-attack-card" aria-label="Card de ataque">
-  <div class="ap-card-ribbon"><span>Ataque</span><span>{{attackType}}</span></div>
-  <div class="ap-card-title"><img src="{{img}}" alt=""><div><h3>{{name}}</h3><small>{{caster}}</small></div></div>
-  <div class="ap-card-meta ap-attack-meta"><div><small>Alcance</small><b>{{range}}</b></div><div><small>Tipo</small><b>{{attackType}}</b></div></div>
-  <div class="ap-card-check"><div><small>ATAQUE</small><b>{{attackTotal}}</b></div><div><small>DANO</small><b>{{#if hasDamage}}{{damageTotal}}{{else}}—{{/if}}</b></div></div>
-  {{#if fumble}}<div class="ap-card-status ap-card-failed">✕ Falha crítica · Sem dano</div>{{else}}<div class="ap-card-status ap-card-success">◆ {{#if critical}}Acerto crítico{{else}}Ataque realizado{{/if}}</div>{{/if}}
-  <div class="ap-card-footer"><span>Rolagem de combate</span><span>{{#if critical}}Dano crítico{{else}}Arcana Primária{{/if}}</span></div>
-  <details class="ap-card-roll-details"><summary><i class="fa-solid fa-dice-d20"></i> Dados da rolagem</summary><div class="ap-card-dice"><small>Ataque</small>{{{attackHtml}}}{{#if hasDamage}}<small>Dano</small>{{{damageHtml}}}{{/if}}</div></details>
+<article class="ap-spell-card ap-attack-card" aria-label="Ataque">
+ <div class="ap-card-ribbon"><span>Ataque</span><span>{{attackType}}</span></div>
+ <div class="ap-card-title"><img src="{{img}}" alt=""><div><h3>{{name}}</h3><small>{{caster}}</small></div></div>
+ <div class="ap-card-meta"><div><small>Alvo</small><b>{{#if targetName}}{{targetName}}{{else}}—{{/if}}</b></div><div><small>Alcance</small><b>{{range}}</b></div></div>
+ <div class="ap-card-check"><div><small>ACERTO · D20 {{natural}}</small><b>{{total}}</b></div><div><small>DANO</small><b>{{#if hasDamage}}{{damage}}{{else}}—{{/if}}</b></div></div>
+ <div class="ap-card-status {{#if hit}}ap-card-success{{else}}{{#if miss}}ap-card-failed{{else}}ap-combat-pending{{/if}}{{/if}}">{{statusLabel}}</div>
+ {{#if nonlethal}}<p class="ap-combat-note">Dano não letal · Inconsciência a 0 PV</p>{{/if}}
+ {{#if noDamage}}<p class="ap-combat-note">Manobra sem dano; o mestre resolve o efeito.</p>{{/if}}
+ <div class="ap-combat-actions">{{#if pending}}<button type="button" data-ap-combat="resolve"><i class="fa-solid fa-shield-halved"></i> Resolver contra CA</button>{{/if}}
+ {{#if canDamage}}<button type="button" data-ap-combat="damage"><i class="fa-solid fa-dice"></i> Rolar dano</button>{{/if}}
+ {{#if canApply}}<button type="button" data-ap-combat="apply"><i class="fa-solid fa-heart-crack"></i> Aplicar dano</button>{{/if}}
+ {{#if applied}}<span class="ap-combat-applied">✓ {{appliedAmount}} dano aplicado</span>{{/if}}</div>
+ <details class="ap-card-roll-details"><summary>Dados da rolagem</summary><div class="ap-card-dice"><small>Ataque</small>{{{attackHtml}}}{{#if hasDamage}}<small>Dano</small>{{{damageHtml}}}{{/if}}</div></details>
 </article>

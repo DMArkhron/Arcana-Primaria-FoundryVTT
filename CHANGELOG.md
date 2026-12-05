@@ -1,5 +1,13 @@
 # Histórico de alterações
 
+## 0.1.5 - 2026-12-05
+
+- Diálogo de ataques com alvo, alcance, cobertura, manobras, condições e ajustes de acerto/dano.
+- Resolução de ataques pendentes pelo mestre sem apresentar a CA, dano separado e aplicação confirmada.
+- Críticos com dado adicional e bônus aplicado uma vez; falhas críticas sem dano automático.
+- Consumo opcional de munição e cargas mágicas; iniciativa individual ou em grupos, renovação por rodada e opção de manter rolagem inicial.
+- Validação integrada em sessão real ainda pendente.
+
 ## 0.1.4 - 2026-12-05
 
 - Início da etapa de inventário: editores visuais de armas, armaduras e escudos, com modelos de equipamento do Guia, dados de dano, empunhadura, material e controles rápidos.
