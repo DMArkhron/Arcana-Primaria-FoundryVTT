@@ -1,8 +1,14 @@
 <section class="ap-sheet ap-item-sheet ap-item-ledger {{#if feature}}ap-feature-sheet{{/if}} {{#if spell}}ap-spell-editor{{/if}}">
-  <header class="ap-header"><img class="ap-portrait" src="{{#if spell}}{{spellIcon}}{{else}}{{item.img}}{{/if}}" data-edit="img" alt="Ícone" title="Alterar imagem"><div><span class="ap-kicker">ARCANA PRIMÁRIA ◆ {{typeLabel}}</span><label>Nome<input class="ap-name" name="name" value="{{item.name}}" aria-label="Nome"></label></div></header>
+  <header class="ap-header"><img class="ap-portrait" src="{{spellIcon}}" data-edit="img" alt="Ícone" title="Alterar imagem"><div><span class="ap-kicker">ARCANA PRIMÁRIA ◆ {{typeLabel}}</span><label>Nome<input class="ap-name" name="name" value="{{item.name}}" aria-label="Nome"></label></div></header>
   {{#if feature}}
-  <div class="ap-section-heading"><h3>Detalhes da habilidade</h3></div>
-  <div class="ap-grid ap-fields ap-feature-detail"><label>Alcance (se aplicável)<input name="system.range" value="{{s.range}}"></label></div>
+  <div class="ap-feature-summary"><span><i class="fa-solid fa-star"></i> {{featureCategoryLabel}}</span><span><i class="fa-solid fa-bolt"></i> {{featureActivationLabel}}</span></div>
+  <div class="ap-section-heading"><h3><i class="fa-solid fa-scroll"></i> Classificação</h3></div>
+  <div class="ap-feature-panel"><label>Origem da habilidade <small>Classifique para facilitar a consulta.</small></label><div class="ap-feature-picker">{{#each featureCategories}}<button type="button" data-action="featureChoice" data-field="featureCategory" data-value="{{value}}" aria-pressed="{{active}}">{{label}}</button>{{/each}}</div>
+  <label>Ativação <small>Como a habilidade é utilizada.</small></label><div class="ap-feature-picker">{{#each featureActivations}}<button type="button" data-action="featureChoice" data-field="featureActivation" data-value="{{value}}" aria-pressed="{{active}}">{{label}}</button>{{/each}}</div></div>
+  <div class="ap-section-heading"><h3><i class="fa-solid fa-dice-d20"></i> Uso e requisitos</h3></div>
+  <div class="ap-feature-panel"><label>Alcance (se aplicável)<input name="system.range" value="{{s.range}}" placeholder="Ex.: 15 pés"></label><div class="ap-feature-presets"><button type="button" data-action="featurePreset" data-field="range" data-value="Pessoal">Pessoal</button><button type="button" data-action="featurePreset" data-field="range" data-value="Toque">Toque</button><button type="button" data-action="featurePreset" data-field="range" data-value="">Limpar</button></div>
+  <label>Frequência / limite de uso<input name="system.featureFrequency" value="{{s.featureFrequency}}" placeholder="Ex.: uma vez por rodada"></label><div class="ap-feature-presets"><button type="button" data-action="featurePreset" data-field="featureFrequency" data-value="À vontade">À vontade</button><button type="button" data-action="featurePreset" data-field="featureFrequency" data-value="1 vez por rodada">1/rodada</button><button type="button" data-action="featurePreset" data-field="featureFrequency" data-value="1 vez por dia">1/dia</button><button type="button" data-action="featurePreset" data-field="featureFrequency" data-value="">Limpar</button></div>
+  <label>Requisitos e condições<input name="system.featureRequirement" value="{{s.featureRequirement}}" placeholder="Ex.: empunhar escudo"></label><small>Campos descritivos, sem alterar as regras ou consumir recursos automaticamente.</small></div>
   {{else}}
   {{#unless spell}}
   <div class="ap-section-heading"><h3>Propriedades</h3></div><div class="ap-grid ap-fields">

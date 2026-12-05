@@ -24,3 +24,5 @@ O logotipo `assets/sheet/official-logo.png` e os arquivos `assets/fonts/benguiat
 ## Ficha clássica (0.1.3.9)
 
 O modelo alternativo utiliza o PDF `Arcana Primária Ficha Editável v2.pdf` fornecido pelo mestre, obtido no pacote oficial de fichas das Edições Arcanas. O projeto distribui somente o código de renderização e a ligação dos campos; não inclui o PDF nem seus fundos ilustrados. A arte, marcas e diagramação originais permanecem sob os direitos de seus titulares. O arquivo é armazenado na pasta do mundo para utilização pelos participantes daquela mesa.
+
+A imagem de apresentação do Guia do Aventureiro no manifesto é vinculada diretamente à página oficial das Edições Arcanas; não foi copiada para o repositório. Mantém-se a titularidade original.

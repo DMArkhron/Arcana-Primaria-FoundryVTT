@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 0.1.3.13 - 2026-12-05
+
+- Editor de habilidades com classificação, ativação, frequência, alcance e requisitos; card de chat apresenta esses dados.
+- Controles nativos das janelas preservados; logotipo oficial no pause e capa do Guia do Aventureiro vinculada ao manifesto.
+
 ## 0.1.3.12 - 2026-12-05
 
 - Editor visual de magia com botões de círculo, atributo, CD, sugestões de alcance/duração/área e estados integrados ao grimório.

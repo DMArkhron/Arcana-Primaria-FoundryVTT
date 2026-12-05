@@ -1,6 +1,7 @@
 <article class="ap-spell-card ap-feature-card" aria-label="Card de habilidade">
-  <div class="ap-card-ribbon"><span>Habilidade</span><span>Talento</span></div>
+  <div class="ap-card-ribbon"><span>Habilidade</span><span>{{category}}</span></div>
   <div class="ap-card-title"><img src="{{img}}" alt=""><div><h3>{{name}}</h3><small>{{caster}}</small></div></div>
+  <div class="ap-feature-chat-meta"><span><b>Ativação</b> {{activation}}</span>{{#if range}}<span><b>Alcance</b> {{range}}</span>{{/if}}{{#if frequency}}<span><b>Frequência</b> {{frequency}}</span>{{/if}}{{#if requirement}}<span><b>Requisito</b> {{requirement}}</span>{{/if}}</div>
   {{#if description}}<div class="ap-card-description">{{description}}</div>{{else}}<div class="ap-card-description">Nenhuma descrição registrada.</div>{{/if}}
   <div class="ap-card-footer"><span>Habilidade</span><span>Arcana Primária</span></div>
 </article>

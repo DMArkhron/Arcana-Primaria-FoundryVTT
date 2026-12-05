@@ -54,8 +54,8 @@
 .arcana .ap-readout {display:flex;flex-direction:column;gap:3px;min-width:0;}
 .arcana .ap-readout strong {font-size:16px;}
 .arcana .ap-readout small {font-size:10px;color:var(--ap-muted);}
-.arcana button {font-family:Georgia,serif;color:var(--ap-ink);background:var(--ap-wash);border:1px solid var(--ap-rule);border-radius:3px;min-height:29px;box-shadow:none;padding:4px 8px;font-size:12px;}
-.arcana button:hover {background:var(--ap-rust);color:#fff7e8;box-shadow:none;}
+.arcana .ap-sheet button,.arcana .ap-original-sheet button {font-family:Georgia,serif;color:var(--ap-ink);background:var(--ap-wash);border:1px solid var(--ap-rule);border-radius:3px;min-height:29px;box-shadow:none;padding:4px 8px;font-size:12px;}
+.arcana .ap-sheet button:hover,.arcana .ap-original-sheet button:hover {background:var(--ap-rust);color:#fff7e8;box-shadow:none;}
 .arcana .ap-roll-label {font-weight:bold;padding:4px 2px;background:var(--ap-ink);border-color:var(--ap-ink);color:var(--ap-light);letter-spacing:.7px;}
 .arcana .ap-roll-label:hover {background:var(--ap-rust);}
 .arcana .ap-actions {display:flex;gap:8px;align-items:end;flex-wrap:wrap;}
